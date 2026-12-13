@@ -14,7 +14,7 @@ The planned work for RateCraft, its order, and which task satisfies each accepta
 | T004 | [Verify PDF capture in all supported browsers](T004-verify-pdf-capture.md) | Prove the riskiest technical decision before the full report is built | Completed | T002, T003 |
 | T005 | [Implement financial calculations and recommendations](T005-financial-calculations.md) | Build and prove every formula, rounding rule, and recommendation as pure functions | Completed | T002 |
 | T006 | [Implement input validation](T006-input-validation.md) | Turn typed text into valid values or clear errors, using shared limits | Completed | T005 |
-| T007 | [Implement session state, results, and recovery](T007-session-state-and-recovery.md) | Hold the session, derive results from it, and restore it after a refresh | In Progress | T005, T006, T003 |
+| T007 | [Implement session state, results, and recovery](T007-session-state-and-recovery.md) | Hold the session, derive results from it, and restore it after a refresh | Completed | T005, T006, T003 |
 | T008 | [Build the home page and the first wizard step](T008-home-page-and-wizard-start.md) | Let a freelancer start and see a sustainable hourly rate | Planned | T003, T007 |
 | T009 | [Build the project and offer steps](T009-project-and-offer-steps.md) | Price a project and evaluate an optional offer in steps 2 and 3 | Planned | T008 |
 | T010 | [Build the financial report and editing](T010-financial-report.md) | Show the complete result, with or without an offer, and let the user correct it | Blocked | T009 |

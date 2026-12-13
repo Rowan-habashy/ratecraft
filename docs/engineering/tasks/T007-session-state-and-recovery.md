@@ -1,6 +1,6 @@
 # T007 — Implement session state, results, and recovery
 
-**Status:** In Progress
+**Status:** Completed
 
 ## What
 
@@ -83,7 +83,7 @@ Losing figures on a refresh is frustrating (US-11), and a simulation that change
 - [x] **8.** A result is absent whenever one of its inputs is missing or invalid, and is never zero or outdated (INV-13).
 - [x] **9.** The same amount as original and simulated offer gives identical results, and a simulation equal to the original is not active, including 2000 and 2000.00.
 - [x] **10.** Financial data is written only to Session Storage.
-- [ ] **11.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
+- [x] **11.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
 
 ## Testing and Verification
 
@@ -252,6 +252,15 @@ There are no open questions.
 **Next action:** `finalize-task`.
 
 ## Finalization Record
+
+### 2026-12-13 — FINALIZED
+
+**Pull request:** [Rowan-habashy/ratecraft#11](https://github.com/Rowan-habashy/ratecraft/pull/11), merged with the owner's approval on 2026-12-13 as `45d0b38`
+**Preview:** <https://ratecraft-git-feat-t007-session-state-rowans-projects-7a8d847a.vercel.app>, commit `28c1246`: loads, all three theme settings, Inter, and 360 px correct. A stored session with an invalid input reopened at that step, and damaged data was removed
+**Production:** <https://ratecraft-one.vercel.app>, deployment of `45d0b38` succeeded. It serves the same files as the reviewed build. The checks of the preview were repeated with the same results; no console errors
+**Definition of Done:** all checks passed, except DOD-03 (no screen uses the session yet), which is not applicable
+**Story status:** none changed. The stories that use the session need the screens of T008 to T013
+**Follow-ups:** None. [T008](T008-home-page-and-wizard-start.md) shows the notices
 
 ### 2026-12-13 — READY_FOR_PR
 
