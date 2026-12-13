@@ -2,7 +2,7 @@
 
 These stories turn the [Jobs To Be Done](jobs-to-be-done.md) of the [App Roles](app-roles.md) into testable capabilities. Rule and decision identifiers (BR, BD, UX, OQ, INV) are defined in the [PRD](PRDs/README.md). Both roles can use every capability; each story names the role that needs it most.
 
-**US-01 is implemented. Every other story is currently: Not implemented.**
+**US-01, US-03, US-04, US-06, and US-10 are implemented. Every other story is currently: Not implemented.**
 
 ## Reference example
 
@@ -25,14 +25,14 @@ Unless a criterion says otherwise, it uses these inputs and results.
 | --- | --- | --- | --- | --- | --- |
 | US-01 | Calculate a sustainable hourly rate | ROLE-01 | JTBD-01 | FR-01 | Implemented |
 | US-02 | Reassess pricing after a change | ROLE-02 | JTBD-02 | FR-01, FR-06 | Not implemented |
-| US-03 | Estimate a project price | ROLE-01 | JTBD-03 | FR-02 | Not implemented |
-| US-04 | Price a project with an existing rate | ROLE-02 | JTBD-02, JTBD-03 | FR-02 | Not implemented |
+| US-03 | Estimate a project price | ROLE-01 | JTBD-03 | FR-02 | Implemented |
+| US-04 | Price a project with an existing rate | ROLE-02 | JTBD-02, JTBD-03 | FR-02 | Implemented |
 | US-05 | See the real earnings of an offer | ROLE-02 | JTBD-04 | FR-03 | Not implemented |
-| US-06 | Get an explained recommendation | ROLE-01 | JTBD-04 | FR-04 | Not implemented |
+| US-06 | Get an explained recommendation | ROLE-01 | JTBD-04 | FR-04 | Implemented |
 | US-07 | Know the minimum acceptable offer | ROLE-02 | JTBD-05 | FR-05 | Not implemented |
 | US-08 | Get a report without an offer | ROLE-01 | JTBD-03 | FR-03, FR-04, FR-07 | Not implemented |
 | US-09 | Be guided through the calculation | ROLE-01 | JTBD-01, JTBD-03 | FR-06 | Not implemented |
-| US-10 | Be protected from invalid inputs | ROLE-01 | JTBD-01, JTBD-03 | FR-01, FR-02, FR-03, FR-06 | Not implemented |
+| US-10 | Be protected from invalid inputs | ROLE-01 | JTBD-01, JTBD-03 | FR-01, FR-02, FR-03, FR-06 | Implemented |
 | US-11 | Recover a session after refresh | ROLE-02 | JTBD-03, JTBD-04 | FR-06 | Not implemented |
 | US-12 | Cancel or start over safely | ROLE-01 | JTBD-07 | FR-06 | Not implemented |
 | US-13 | Understand the full financial picture | ROLE-02 | JTBD-04 | FR-07 | Not implemented |
@@ -75,7 +75,7 @@ As an Established Freelancer, I want to change one financial input and see every
 
 As a Beginner Freelancer, I want a project price with a clear breakdown, so that I can quote an amount I can justify.
 
-**Role:** ROLE-01 · **Job:** JTBD-03 · **Requirements:** FR-02 · **Rules:** BR-03 to BR-07 · **Status:** Not implemented
+**Role:** ROLE-01 · **Job:** JTBD-03 · **Requirements:** FR-02 · **Rules:** BR-03 to BR-07 · **Status:** Implemented
 
 - **AC-03.1 (breakdown):** Given the reference inputs, when the price is calculated, then labor $2,037.20, contingency $203.72, and expense recovery $222.23 are shown and add up exactly to **$2,463.15**.
 - **AC-03.2 (contingency on labor only):** Given the reference inputs, when project expenses change from $200 to $0, then contingency stays $203.72 and the price becomes **$2,240.92**.
@@ -89,7 +89,7 @@ As a Beginner Freelancer, I want a project price with a clear breakdown, so that
 
 As an Established Freelancer, I want to price a project with the rate I already charge, so that I can see whether it still meets my financial target.
 
-**Role:** ROLE-02 · **Job:** JTBD-02, JTBD-03 · **Requirements:** FR-02 · **Rules:** BR-03, BR-15 · **Decisions:** BD-07, OQ-05 · **Status:** Not implemented
+**Role:** ROLE-02 · **Job:** JTBD-02, JTBD-03 · **Requirements:** FR-02 · **Rules:** BR-03, BR-15 · **Decisions:** BD-07, OQ-05 · **Status:** Implemented
 
 - **AC-04.1 (gross meaning):** Given the existing rate field, when the user reads it, then it is described as the rate customers pay before commission.
 - **AC-04.2 (higher rate):** Given an existing rate of $60.00, when the price is calculated, then labor is $2,400.00, contingency $240.00, and the price **$2,862.23**, with no warning.
@@ -114,7 +114,7 @@ As an Established Freelancer, I want to see what I would keep from a customer of
 
 As a Beginner Freelancer, I want a recommendation with its reasons, so that I can avoid work that harms my finances and still decide for myself.
 
-**Role:** ROLE-01 · **Job:** JTBD-04 · **Requirements:** FR-04 · **Rules:** BR-12, BR-13 · **Status:** Not implemented
+**Role:** ROLE-01 · **Job:** JTBD-04 · **Requirements:** FR-04 · **Rules:** BR-12, BR-13 · **Status:** Implemented
 
 Each case uses the reference inputs; only the offer changes.
 
@@ -177,7 +177,7 @@ As a Beginner Freelancer, I want to complete the calculation in clear steps, so 
 
 As a Beginner Freelancer, I want clear messages when a value cannot be used, so that I can correct it and trust the results.
 
-**Role:** ROLE-01 · **Job:** JTBD-01, JTBD-03 · **Requirements:** FR-01, FR-02, FR-03, FR-06 · **Decisions:** BD-08, BD-09, OQ-03 · **Status:** Not implemented
+**Role:** ROLE-01 · **Job:** JTBD-01, JTBD-03 · **Requirements:** FR-01, FR-02, FR-03, FR-06 · **Decisions:** BD-08, BD-09, OQ-03 · **Status:** Implemented
 
 | Criterion | Input | Accepted at the limits | Rejected just outside |
 | --- | --- | --- | --- |

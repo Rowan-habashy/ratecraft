@@ -1,6 +1,6 @@
 # T009 — Build the project and offer steps
 
-**Status:** In Progress
+**Status:** Completed
 
 ## What
 
@@ -74,7 +74,7 @@ This delivers the main decisions of the product: what to quote, and whether an o
 - [x] **8.** Required, message, blocking, and recovery behavior hold for all nine fields (AC-10.12 to AC-10.15).
 - [x] **9.** Refreshing a partly completed step 2 with one invalid value restores it with the same error (AC-11.1). A new, unrelated tab shows no session (AC-11.5).
 - [x] **10.** Both steps meet the [interface checklist](../design-system/accessibility-and-review.md#review-checklist) in both themes, with $80,002,000,000.00 not clipped at 360 px.
-- [ ] **11.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
+- [x] **11.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
 
 ## Testing and Verification
 
@@ -315,6 +315,15 @@ Each new test for CR-001, CR-003, and the narrow screen of CR-002 failed before 
 **Next action:** `implement-task` corrects CR-001 and CR-002. The owner then performs the VoiceOver and Lighthouse checks on the corrected version, and the task is reviewed again.
 
 ## Finalization Record
+
+### 2026-12-14 — FINALIZED
+
+**Pull request:** [Rowan-habashy/ratecraft#17](https://github.com/Rowan-habashy/ratecraft/pull/17), merged by the owner as `23f9f0a`
+**Preview:** <https://ratecraft-git-feat-t009-project-6caf6e-rowans-projects-7a8d847a.vercel.app>, commit `8c08125`: all three steps with the reference example, both warnings, an offer one cent below the minimum, refresh, the temporary report page, and 360 px correct
+**Production:** <https://ratecraft-one.vercel.app>, deployment of `23f9f0a` succeeded. It serves the same files as the reviewed build. At 360 px: the early rate warning, the documented price of $2,463.15, an offer of $2,000.00 with its recommendation, and the report page correct; no console errors
+**Definition of Done:** all checks passed
+**Story status:** US-03, US-04, US-06, and US-10 changed to Implemented: all their criteria are verified and in production, those of US-10 together with [T006](T006-input-validation.md). US-05, US-07, US-08, US-09, and US-11 need later tasks
+**Follow-ups:** [T010](T010-financial-report.md) replaces the temporary report page
 
 ### 2026-12-14 — READY_FOR_PR
 
