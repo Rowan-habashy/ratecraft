@@ -15,7 +15,7 @@ test("T003 criterion 9: an unexpected error shows an explanation and a working r
   vi.stubGlobal("location", { reload });
 
   render(
-    <ErrorBoundary>
+    <ErrorBoundary onStartOver={vi.fn()}>
       <FailingComponent />
     </ErrorBoundary>,
   );
@@ -32,7 +32,7 @@ test("T003 criterion 9: an unexpected error shows an explanation and a working r
 
 test("shows its content when nothing fails", () => {
   render(
-    <ErrorBoundary>
+    <ErrorBoundary onStartOver={vi.fn()}>
       <p>Content</p>
     </ErrorBoundary>,
   );
