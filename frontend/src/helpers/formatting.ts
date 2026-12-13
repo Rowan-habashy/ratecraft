@@ -1,6 +1,8 @@
 import type { Decimal } from "decimal.js";
 
+import { RECOMMENDATION_TITLES } from "@/constants/recommendation-titles";
 import { roundToNearestCent } from "@/helpers/decimal";
+import type { OfferEvaluation } from "@/types/financial";
 
 const MINUS_SIGN = "−";
 const CENT_PLACES = 2;
@@ -82,4 +84,12 @@ export function formatDate(date: Date): string {
 
 export function formatHours(hours: Decimal): string {
   return `${formatNumber(hours)} ${hours.equals("1") ? "hour" : "hours"}`;
+}
+
+/** The outcome of an offer in short, for screen readers. */
+export function describeOutcome({
+  results,
+  recommendation,
+}: OfferEvaluation): string {
+  return `Net project earnings: ${formatMoney(results.netEarnings)}. Effective hourly earnings: ${formatMoney(results.effectiveHourlyEarnings)}. Recommendation: ${RECOMMENDATION_TITLES[recommendation.decision]}.`;
 }

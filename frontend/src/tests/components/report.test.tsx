@@ -86,6 +86,7 @@ test("AC-09.3, AC-13.1: a valid step 3 opens the report with all its sections", 
     "Earnings from this offer",
     "Target achievement",
     "Recommendation",
+    "Negotiation simulator",
   ]);
   expect(
     getSection("Summary")
