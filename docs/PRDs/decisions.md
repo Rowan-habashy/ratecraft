@@ -67,6 +67,7 @@ OQ-01 to OQ-27 were approved by the product owner on 2026-12-13. **OQ-28 and OQ-
 | OQ-27 | May one component be a class? | Yes, only the application error boundary, because React offers no other way to catch rendering errors | A further dependency |
 | OQ-30 | Where is the application in the repository? | In `frontend/`, separate from documentation and workflows, without monorepo tools | At the repository root |
 | OQ-31 | Is branch coverage alone enough for financial and validation files? | No. These files also need 100% of functions, because a formula without conditions has no branches and would pass untested. Extends OQ-20 | Branches only |
+| OQ-32 | How wide is the PDF layout, and how large are its margins? | 800 px wide, with 0.5 inch margins on every side. Normal text prints at about 10.8 pt and the smallest at about 8 pt. Extends OQ-08 | 720 px: larger text, more pages; 1024 px: text too small to read comfortably |
 
 #### Still open
 

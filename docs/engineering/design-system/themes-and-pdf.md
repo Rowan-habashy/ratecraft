@@ -45,6 +45,7 @@ flowchart TD
 
 - The export version is marked as Light on its own, so the visible page does not change or flicker during export.
 - It uses the same tokens, Inter font, wordmark, cards, and charts as the Light report, at a fixed width.
+- Page numbers are the only exception to Inter. They use Helvetica, a standard PDF font, so that no second font file is needed.
 - The page is white (Surface), not Background, to save ink. Shadows and motion are off.
 - Buttons, the theme switch, tooltips, and focus rings are left out.
 - Simulated results keep their badge, dashed edge, and tint, so they remain clear in black-and-white print.
