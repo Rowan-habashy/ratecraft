@@ -9,9 +9,10 @@ import { useSessionDispatch } from "@/hooks/useSessionDispatch";
 import { createDrafts } from "@/tests/setup/input-drafts";
 import { renderApp } from "@/tests/setup/render-app";
 import { blockStorage, fillStorage } from "@/tests/setup/storage-failures";
+import { storeSession } from "@/tests/setup/stored-session";
 import type { OfferEvaluation } from "@/types/financial";
 import type { InputDrafts, InputName } from "@/types/inputs";
-import type { SessionAction, SessionState } from "@/types/session";
+import type { SessionAction } from "@/types/session";
 
 /** Opens the application's session, like loading the page. */
 function openSession({ isStrict = false } = {}) {
@@ -39,21 +40,6 @@ function openSession({ isStrict = false } = {}) {
       return openSession({ isStrict });
     },
   };
-}
-
-function storeSession(changes: Partial<SessionState> = {}) {
-  sessionStorage.setItem(
-    SESSION_STORAGE_KEY,
-    JSON.stringify({
-      version: 1,
-      session: {
-        screen: "report",
-        isOpenedFromReport: false,
-        inputs: createDrafts(),
-        ...changes,
-      },
-    }),
-  );
 }
 
 /** Opens a stored report with the reference inputs and the given changes. */
