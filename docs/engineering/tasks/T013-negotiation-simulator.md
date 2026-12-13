@@ -1,6 +1,6 @@
 # T013 — Build the negotiation simulator
 
-**Status:** In Progress
+**Status:** Completed
 
 ## What
 
@@ -70,7 +70,7 @@ It lets a freelancer negotiate from known consequences (JTBD-05, JTBD-06). Clear
 - [x] **7.** Changing a wizard value resets the simulation; opening a step without a change keeps it (AC-02.5).
 - [x] **8.** Refreshing with an active simulation at $2,400.00 restores the same report and simulation (AC-11.2). Changing the theme changes no input, result, or simulation (AC-18.6).
 - [x] **9.** The simulator meets the [interface checklist](../design-system/accessibility-and-review.md#review-checklist) in both themes.
-- [ ] **10.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
+- [x] **10.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
 
 ## Testing and Verification
 
@@ -212,6 +212,15 @@ Twelve deliberate mistakes were all caught by the tests.
 **Next action:** `finalize-task`
 
 ## Finalization Record
+
+### 2026-12-14 — FINALIZED
+
+**Pull request:** [Rowan-habashy/ratecraft#25](https://github.com/Rowan-habashy/ratecraft/pull/25), merged with the owner's approval as `d172737`
+**Preview:** <https://ratecraft-git-feat-t013-simulator-rowans-projects-7a8d847a.vercel.app>, commit `d0b2b08`: simulation, refresh, and Reset correct at 360 px in Dark
+**Production:** <https://ratecraft-one.vercel.app>, deployment of `d172737` succeeded. It serves the same files as the reviewed build. At 1280 px in Light: $2,400.00 gives the expected outcome, and the rest of the report stays the same. The simulation is kept after a refresh and after a step without a change, and reset by a changed income. "abc" shows the error, and Reset brings back 2000; no console errors
+**Definition of Done:** all checks passed
+**Story status:** US-02, US-11, and US-14 changed to Implemented: all their criteria are verified and in production, together with [T008](T008-home-page-and-wizard-start.md), [T009](T009-project-and-offer-steps.md), and [T010](T010-financial-report.md). US-18 still needs [T015](T015-release-verification.md)
+**Follow-ups:** with an offer of $100,000,000.00 and text at 200%, the amount in "Your inputs" leaves its card at 1024 px
 
 ### 2026-12-14 — READY_FOR_PR
 
