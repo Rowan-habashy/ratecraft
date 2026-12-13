@@ -5,6 +5,7 @@ import { createRoot } from "react-dom/client";
 
 import { App } from "@/App";
 import { ErrorBoundary } from "@/components/layout/ErrorBoundary";
+import { removeStoredSession } from "@/context/session-storage";
 import { SessionProvider } from "@/context/SessionProvider";
 import { ThemeProvider } from "@/context/ThemeProvider";
 
@@ -16,7 +17,7 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <ErrorBoundary>
+    <ErrorBoundary onStartOver={removeStoredSession}>
       <ThemeProvider>
         <SessionProvider>
           <App />

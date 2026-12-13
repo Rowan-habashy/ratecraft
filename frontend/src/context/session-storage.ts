@@ -39,10 +39,15 @@ export function readStoredSession(): StoredSession {
     : { status: "damaged" };
 }
 
+/** Returns whether the stored session is gone. */
+export function removeStoredSession(): boolean {
+  return removeStoredText("session", SESSION_STORAGE_KEY);
+}
+
 /** Makes storage match the session, and returns whether that worked. Home has no session, so nothing stays stored. */
 export function saveSession(session: SessionState): boolean {
   if (session.screen === "home") {
-    return removeStoredText("session", SESSION_STORAGE_KEY);
+    return removeStoredSession();
   }
 
   const isSaved = writeStoredText(
@@ -53,7 +58,7 @@ export function saveSession(session: SessionState): boolean {
 
   if (!isSaved) {
     // Full storage keeps the older session, which would bring back outdated figures after a refresh.
-    removeStoredText("session", SESSION_STORAGE_KEY);
+    removeStoredSession();
   }
 
   return isSaved;

@@ -13,6 +13,7 @@ import { Recommendation } from "@/components/report/Recommendation";
 import { ReportHeader } from "@/components/report/ReportHeader";
 import { ReportInputs } from "@/components/report/ReportInputs";
 import { ReportSection } from "@/components/report/ReportSection";
+import { StartOver } from "@/components/report/StartOver";
 import { SummaryCards } from "@/components/report/SummaryCards";
 import { TargetAchievement } from "@/components/report/TargetAchievement";
 import { createReportCharts } from "@/helpers/chart-data";
@@ -50,7 +51,10 @@ export function ReportPage({ titleRef }: ReportPageProps) {
 
   return (
     <div className="flex flex-col gap-section">
-      <ReportHeader titleRef={titleRef} creationDate={creationDate} />
+      <div className="flex flex-col items-start gap-4 sm:flex-row sm:justify-between">
+        <ReportHeader titleRef={titleRef} creationDate={creationDate} />
+        <StartOver />
+      </div>
       <ReportSection title="Your inputs">
         <ReportInputs
           inputs={pricingInputs}
