@@ -23,7 +23,7 @@ The planned work for RateCraft, its order, and which task satisfies each accepta
 | T013 | [Build the negotiation simulator](T013-negotiation-simulator.md) | Evaluate other offers beside the original without changing it | Planned | T011 |
 | T014 | [Export the report as a PDF](T014-pdf-export.md) | Download the complete report, created on the device | Planned | T004, T013 |
 | T015 | [Verify the complete application for release](T015-release-verification.md) | Prove privacy, browser support, accessibility, and speed on the finished product | Planned | T012, T014 |
-| T016 | [Give the wizard its own full-screen layout](T016-full-screen-wizard.md) | Remove distractions from the wizard, and let users leave it safely | In Progress | T008 |
+| T016 | [Give the wizard its own full-screen layout](T016-full-screen-wizard.md) | Remove distractions from the wizard, and let users leave it safely | Completed | T008 |
 
 Statuses: Planned, Blocked, Ready, In Progress, Completed, Superseded.
 
