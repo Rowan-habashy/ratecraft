@@ -1,6 +1,6 @@
 # T004 — Verify PDF capture in all supported browsers
 
-**Status:** In Progress
+**Status:** Completed
 
 ## What
 
@@ -76,7 +76,7 @@ This is the largest unproven technical risk. Finding a problem now costs one tas
 - [x] **5.** The initial page load contains neither PDF library, and export makes no request to another address.
 - [x] **6.** The production build does not contain the sample page.
 - [x] **7.** TDR-08 and the PDF design state the actual result.
-- [ ] **8.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
+- [x] **8.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
 
 ## Testing and Verification
 
@@ -317,6 +317,15 @@ Criteria 2, 3, 5, and 6 passed in the first review, and nothing they cover has c
 **Next action:** the owner exports the sample in Safari and Edge. `implement-task` records the results and updates TDR-08, followed by a short re-review.
 
 ## Finalization Record
+
+### 2026-12-13 — FINALIZED
+
+**Pull request:** [Rowan-habashy/ratecraft#5](https://github.com/Rowan-habashy/ratecraft/pull/5), merged with the owner's approval on 2026-12-13 as `990ff5c`
+**Preview:** <https://ratecraft-git-feat-t004-pdf-capture-rowans-projects-7a8d847a.vercel.app>, commit `a54dd5d`: Light and Dark, Inter, and 360 px correct; sample page absent
+**Production:** <https://ratecraft-one.vercel.app>, deployment of `990ff5c` succeeded. It serves the same files as the reviewed build. All three theme settings, Inter, and 360 px correct; no console errors; sample page absent
+**Definition of Done:** all checks passed, except DOD-02 (no financial logic) and DOD-03 (no user journey changes), which are not applicable
+**Story status:** none changed. US-15 needs the report and the export button (T010, T014)
+**Follow-ups:** Edge is needed for T014 and T015. CR-002 is left for T014
 
 ### 2026-12-13 — READY_FOR_PR
 
