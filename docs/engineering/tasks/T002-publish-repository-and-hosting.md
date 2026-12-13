@@ -63,12 +63,12 @@ All later work is delivered through pull requests with previews. Publishing the 
 
 ## Acceptance Criteria
 
-- [ ] **1.** Exactly one public repository exists in the confirmed account, and its `main` branch matches the local commit.
-- [ ] **2.** No committed file contains a credential, dependency folder, build output, or environment file, and the owner has approved any personal information that remains, including the commit name and email address.
-- [ ] **3.** The production address shows the base application from the latest commit on `main`, built from `frontend/` with Node.js 24.
-- [ ] **4.** A pull request receives a successful preview of its latest commit without manual steps.
-- [ ] **5.** Analytics, functions, and GitHub Actions are not enabled, and the production page requests files only from its own address.
-- [ ] **6.** The README contains the real repository and production addresses and the branch workflow, and local use still needs no account.
+- [x] **1.** Exactly one public repository exists in the confirmed account, and its `main` branch matches the local commit.
+- [x] **2.** No committed file contains a credential, dependency folder, build output, or environment file, and the owner has approved any personal information that remains, including the commit name and email address.
+- [x] **3.** The production address shows the base application from the latest commit on `main`, built from `frontend/` with Node.js 24.
+- [x] **4.** A pull request receives a successful preview of its latest commit without manual steps.
+- [x] **5.** Analytics, functions, and GitHub Actions are not enabled, and the production page requests files only from its own address.
+- [x] **6.** The README contains the real repository and production addresses and the branch workflow, and local use still needs no account.
 - [ ] **7.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
 
 ## Testing and Verification
@@ -112,7 +112,7 @@ Follow the [testing standards](../engineering-standards/testing.md).
 
 ## Implementation Record
 
-### 2026-12-13 — IMPLEMENTATION_INCOMPLETE
+### 2026-12-13 — READY_FOR_REVIEW
 
 **Started from:** Ready. No Git repository. The full local check passed.
 
@@ -157,8 +157,12 @@ Follow the [testing standards](../engineering-standards/testing.md).
 
 **Manual checks:** production and preview pages in the built-in Chromium browser. The preview also loads Vercel's own review tool, as TDR-11 expects. Production does not.
 
-**Vercel settings corrected:** the project first used Vercel's default install command and Node.js 26.x. With the owner's approval on 2026-12-13, they were changed to `npm ci` and 24.x, as TDR-11 requires.
+**Vercel settings corrected:** the project first used Vercel's default install command and Node.js 26.x. With the owner's approval on 2026-12-13, they were changed to `npm ci` and 24.x, as TDR-11 requires. The preview of `b842228` confirms both: its log shows `npm ci`, and its settings show Node.js 24.x. Production uses them from the next merge.
 
-**Remaining:** confirm both settings in the build log of a new preview.
+**Not executed:** other browsers; they are checked from T003, when there is something to compare.
+
+**Handoff checklist:** H1, H3, H5 to H9, H11, and H12 passed. Not applicable: H2 (no financial logic), H4 (no interface change), and H10 (no deviations).
+
+**Limitations and follow-ups:** transcripts still have to be added, after a check for private information.
 
 **For the reviewer:** the README, the Vercel settings, and the content of the first commit.
