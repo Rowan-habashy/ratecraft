@@ -1,6 +1,6 @@
 # T005 — Implement financial calculations and recommendations
 
-**Status:** In Progress
+**Status:** Completed
 
 ## What
 
@@ -79,7 +79,7 @@ An error here would mislead freelancers about real income and would appear on ev
 - [x] **7.** INV-01 to INV-11 hold for generated inputs that cover both ends of every limit.
 - [x] **8.** Formatting gives $2,463.15, −$20.00, $80,002,000,000.00, and "less than $0.01" for the documented cases (AC-17.6).
 - [x] **9.** All branches and functions in the Decimal, calculation, and recommendation files are covered, and these files import no React, storage, or schema.
-- [ ] **10.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
+- [x] **10.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
 
 ## Testing and Verification
 
@@ -261,6 +261,15 @@ There are no open questions.
 **Next action:** `finalize-task`. CR-001 may be corrected first, followed by a short re-review, or stay open.
 
 ## Finalization Record
+
+### 2026-12-13 — FINALIZED
+
+**Pull request:** [Rowan-habashy/ratecraft#7](https://github.com/Rowan-habashy/ratecraft/pull/7), merged with the owner's approval on 2026-12-13 as `558334b`
+**Preview:** <https://ratecraft-git-feat-t005-financi-ccf2eb-rowans-projects-7a8d847a.vercel.app>, commit `b51d5ad`: loads, all three theme settings, Inter, and 360 px correct
+**Production:** <https://ratecraft-one.vercel.app>, deployment of `558334b` succeeded. It serves the same files as the reviewed build. All three theme settings, Inter, and 360 px correct; no console errors
+**Definition of Done:** all checks passed, except DOD-03 (no user journey changes), which is not applicable
+**Story status:** none changed. US-01 to US-07 need the screens that show these results (T008 to T010)
+**Follow-ups:** the tests of T006 write the input limits out, because no test notices a wrong limit yet
 
 ### 2026-12-13 — READY_FOR_PR
 
