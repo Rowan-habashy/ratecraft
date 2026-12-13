@@ -48,7 +48,10 @@ Run `npm run check` before every review.
 
 ## Hosting
 
-RateCraft will be published as static files on Vercel; nothing is connected yet. The Vercel project needs these settings:
+- **Application:** https://ratecraft-one.vercel.app
+- **Repository:** https://github.com/Rowan-habashy/ratecraft
+
+Vercel publishes `main` as static files and builds a preview for each pull request. Using RateCraft on your own computer needs no account. The Vercel project uses these settings:
 
 | Setting          | Value                                                    |
 | ---------------- | -------------------------------------------------------- |
@@ -58,6 +61,15 @@ RateCraft will be published as static files on Vercel; nothing is connected yet.
 | Build Command    | `npm run build`                                          |
 | Output Directory | `dist`                                                   |
 | Node.js Version  | 24.x, which matches `engines` in `frontend/package.json` |
+
+## Workflow
+
+1. Create one short-lived branch for each task from the latest `main`, for example `feat/T003-design-foundation`.
+2. Run `npm run check` in `frontend/`.
+3. Open a pull request into `main`, and check its Vercel preview.
+4. Merge only after the code review and the owner's approval. Merging publishes the change.
+
+`main` accepts no direct commits. Completed tasks are recorded through a small pull request of their own.
 
 ## Documentation
 

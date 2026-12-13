@@ -63,12 +63,12 @@ All later work is delivered through pull requests with previews. Publishing the 
 
 ## Acceptance Criteria
 
-- [ ] **1.** Exactly one public repository exists in the confirmed account, and its `main` branch matches the local commit.
-- [ ] **2.** No committed file contains a credential, dependency folder, build output, or environment file, and the owner has approved any personal information that remains, including the commit name and email address.
-- [ ] **3.** The production address shows the base application from the latest commit on `main`, built from `frontend/` with Node.js 24.
-- [ ] **4.** A pull request receives a successful preview of its latest commit without manual steps.
-- [ ] **5.** Analytics, functions, and GitHub Actions are not enabled, and the production page requests files only from its own address.
-- [ ] **6.** The README contains the real repository and production addresses and the branch workflow, and local use still needs no account.
+- [x] **1.** Exactly one public repository exists in the confirmed account, and its `main` branch matches the local commit.
+- [x] **2.** No committed file contains a credential, dependency folder, build output, or environment file, and the owner has approved any personal information that remains, including the commit name and email address.
+- [x] **3.** The production address shows the base application from the latest commit on `main`, built from `frontend/` with Node.js 24.
+- [x] **4.** A pull request receives a successful preview of its latest commit without manual steps.
+- [x] **5.** Analytics, functions, and GitHub Actions are not enabled, and the production page requests files only from its own address.
+- [x] **6.** The README contains the real repository and production addresses and the branch workflow, and local use still needs no account.
 - [ ] **7.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
 
 ## Testing and Verification
@@ -109,3 +109,60 @@ Follow the [testing standards](../engineering-standards/testing.md).
 - **Decisions:** none needed for the plan. The owner's confirmations are listed under Open Questions.
 - **Definition of Ready:** no check failed. Not applicable: P3 (no financial rule), TR6 (no input), and D1, D3 to D6 (no interface change).
 - **Remaining:** the owner's confirmations at the start.
+
+## Implementation Record
+
+### 2026-12-13 — READY_FOR_REVIEW
+
+**Started from:** Ready. No Git repository. The full local check passed.
+
+**Summary:** the code is in one public GitHub repository, `main` is live on Vercel, and the first pull request received a preview.
+
+**Files**
+
+| File | Change | Responsibility |
+| --- | --- | --- |
+| `README.md` | Modified | Real addresses and branch workflow |
+| `.nvmrc` | Restored | Node.js version; see below |
+
+**Created outside this computer**
+
+- Repository: https://github.com/Rowan-habashy/ratecraft, public. First commit on `main`: `d2f979e`, 106 files.
+- Vercel project `ratecraft`, created by the owner and connected to the repository: https://ratecraft-one.vercel.app
+- [Pull request 1](https://github.com/Rowan-habashy/ratecraft/pull/1) with the README change.
+
+**Confirmed by the owner on 2026-12-13:** repository name, public visibility, commit name and email address, and that transcripts follow later.
+
+**Decisions applied:** TDR-11, OQ-22, OQ-25, OQ-30
+
+**Found on the way:** `.nvmrc` was missing from the project root. It had disappeared after the first review of T001, and the cause is unknown. It was restored unchanged with the owner's approval. The re-review of T001 and the grooming of this task had not noticed it.
+
+**Approved deviations:** None.
+
+**Acceptance criteria**
+
+| Criterion | Method | Actual result | Status |
+| --- | --- | --- | --- |
+| 1 | Compared visibility, names, and commits | One public repository; the first commit was the same on both sides | Passed |
+| 2 | Searched all files before the commit; compared the remote file count and author | No credential, generated, or environment file, and no personal information in the files; commit identity approved by the owner | Passed |
+| 3 | Deployment details, build log, and the page | Built from `d2f979e` in `frontend/` with Node.js 24.x; heading shown, no console messages; the same files as the local build. Repeat after the merge | Passed |
+| 4 | Pull request 1 | Preview of `24a84c8` built without manual steps; page opened | Passed |
+| 5 | Project settings, deployment page, repository workflows, and network requests | Web Analytics and Speed Insights not enabled; no functions; no workflows; production requested files only from its own address | Passed |
+| 6 | Read the README and opened both addresses | Present and correct | Passed |
+| 7 | Confirmed at finalization | — | Not Executed |
+
+**Tests added or updated:** None; the application did not change.
+
+**Commands run:** `npm run check` passed before the first commit and before the pull request.
+
+**Manual checks:** production and preview pages in the built-in Chromium browser. The preview also loads Vercel's own review tool, as TDR-11 expects. Production does not.
+
+**Vercel settings corrected:** the project first used Vercel's default install command and Node.js 26.x. With the owner's approval on 2026-12-13, they were changed to `npm ci` and 24.x, as TDR-11 requires. The preview of `b842228` confirms both: its log shows `npm ci`, and its settings show Node.js 24.x. Production uses them from the next merge.
+
+**Not executed:** other browsers; they are checked from T003, when there is something to compare.
+
+**Handoff checklist:** H1, H3, H5 to H9, H11, and H12 passed. Not applicable: H2 (no financial logic), H4 (no interface change), and H10 (no deviations).
+
+**Limitations and follow-ups:** transcripts still have to be added, after a check for private information.
+
+**For the reviewer:** the README, the Vercel settings, and the content of the first commit.
