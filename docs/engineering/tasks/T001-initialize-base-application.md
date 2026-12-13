@@ -1,6 +1,6 @@
 # T001 — Initialize the base React application
 
-**Status:** In Progress
+**Status:** Completed
 
 ## What
 
@@ -78,7 +78,7 @@ All quality rules depend on this setup. Strict checks are cheap to start with an
 - [x] **7.** The README commands work exactly as written.
 - [x] **8.** A shadcn/ui component added with the project configuration is created in `frontend/src/components/ui/`, in its Radix UI form.
 - [x] **9.** `docs/`, `.claude/`, and `transcripts/` are unchanged by the setup and the check command, except for this task's own records.
-- [ ] **10.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
+- [x] **10.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
 
 ## Testing and Verification
 
@@ -374,3 +374,20 @@ All checks were made on 2026-12-13 with Node.js 24.16.0. "Copy" means a temporar
 **Remaining risks and limitations:** only the built-in Chromium browser was used.
 
 **Next action:** the owner decides on CR-001 and CR-002. Then `implement-task` fixes them, followed by a re-review.
+
+## Finalization Record
+
+### 2026-12-13 — FINALIZED
+
+**Review approval:** re-review of 2026-12-13. The application and its configuration have not changed since they were first committed in `d2f979e`.
+
+**Acceptance criteria:** 1 to 9 Passed, with evidence reused from the approved review. Criterion 10 Passed: the Definition of Done is confirmed below.
+
+**Final verification:** in a fresh clone of `main`, `npm ci` reported 0 vulnerabilities and `npm run check` passed with 1 test.
+
+**Pull request:** Not applicable. The application was published in the first commit of the repository, `d2f979e`, through [T002](T002-publish-repository-and-hosting.md).
+**Preview:** Not applicable, for the same reason.
+**Production:** https://ratecraft-one.vercel.app, deployed from `d535851` with `npm ci` and Node.js 24.x. The heading is shown without console errors, the page requests files only from its own address, and its files are identical to a build from a fresh clone of `main`.
+**Definition of Done:** DOD-01, DOD-04 to DOD-10, DOD-14 to DOD-16, and DOD-18 passed. For DOD-14, `main` contains the first commit. Not applicable: DOD-02 (no financial logic), DOD-03 (no user journey), DOD-11 to DOD-13 (first commit), and DOD-17 (no story).
+**Story status:** unchanged; this task covers no user story.
+**Follow-ups:** CR-003 (Low) stays open: a covered financial file that contains only constants passes without a test.

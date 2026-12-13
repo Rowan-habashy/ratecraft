@@ -1,6 +1,6 @@
 # T002 — Set up the GitHub repository and Vercel hosting
 
-**Status:** In Progress
+**Status:** Completed
 
 ## What
 
@@ -69,7 +69,7 @@ All later work is delivered through pull requests with previews. Publishing the 
 - [x] **4.** A pull request receives a successful preview of its latest commit without manual steps.
 - [x] **5.** Analytics, functions, and GitHub Actions are not enabled, and the production page requests files only from its own address.
 - [x] **6.** The README contains the real repository and production addresses and the branch workflow, and local use still needs no account.
-- [ ] **7.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
+- [x] **7.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
 
 ## Testing and Verification
 
@@ -166,3 +166,74 @@ Follow the [testing standards](../engineering-standards/testing.md).
 **Limitations and follow-ups:** transcripts still have to be added, after a check for private information.
 
 **For the reviewer:** the README, the Vercel settings, and the content of the first commit.
+
+## Code Review Record
+
+### 2026-12-13 — APPROVED
+
+**Scope:** first review, of `main` at `d2f979e` and pull request 1 at `0038b23`, from a fresh clone of the public repository. The same session implemented this task, so this review is not fully independent.
+
+**Files reviewed:** the README and task changes in the pull request; the names and content of all files in all five commits; the Vercel build settings; the live and preview pages.
+
+**Findings**
+
+#### CR-001 — The finalization guide looks for deployments where Vercel does not report them
+- **Severity:** Low · **Blocking:** No · **Type:** Confirmed defect · **Category:** Documentation · **Status:** Open
+- **Location:** `.claude/skills/finalize-task/references/git-and-deployment.md`, section 7
+- **Problem and evidence:** The guide reads the repository's deployments through the GitHub interface. For this repository that list is empty, although Vercel deployed every commit. Vercel reports through the commit status and its comment on the pull request.
+- **Impact:** Someone who follows only that step could conclude that nothing was deployed. `gh pr checks`, named in the same section, works.
+- **Source:** None broken; the guide was written before the repository existed.
+- **Recommended fix:** Name the commit status as the source for both preview and production.
+- **Verify by:** Find the production deployment after the next merge with the corrected step.
+
+#### CR-002 — Nothing prevents a direct commit to `main`
+- **Severity:** Suggestion · **Blocking:** No · **Type:** Suggestion · **Category:** Reliability · **Status:** Open
+- **Location:** GitHub repository settings
+- **Problem and evidence:** The README says that `main` accepts no direct commits. This is an agreement only: the branch has no protection.
+- **Impact:** A commit made on `main` by mistake would be published at once.
+- **Recommended fix:** Protect `main` against direct and forced pushes. This is a repository setting, so it needs the owner's approval.
+- **Verify by:** Read the protection settings.
+
+**Acceptance criteria**
+
+| Criterion | Method | Actual result | Status |
+| --- | --- | --- | --- |
+| 1 | GitHub settings and a fresh clone | Public, one repository, `main` at the recorded commit | Passed |
+| 2 | Searched every version of every file | No credential, generated or environment file, email address, or home folder path. Commits show the approved identity | Passed |
+| 3 | Compared live files with a build from the clone; build details from this session's implementation evidence | Identical; built from `frontend/` with Node.js 24.x | Passed |
+| 4 | Pull request checks and preview page | Successful for the latest commit `0038b23`; heading shown | Passed |
+| 5 | Workflows, network requests, and storage; analytics and functions from this session's implementation evidence | No workflows; the live page contacted only its own address and stored nothing | Passed |
+| 6 | Followed the README in the clone | Addresses open; installation and all checks work without an account | Passed |
+| 7 | Confirmed at finalization | — | Not Executed |
+
+**Independent verification**
+
+| Check or command | Result | Status |
+| --- | --- | --- |
+| `npm ci` and `npm run check` in the fresh clone | 0 vulnerabilities; 1 test passed; everything clean | Passed |
+| Vercel build settings | Root Directory `frontend`, `npm ci`, Node.js 24.x, Vite | Passed |
+
+**Approval checklist:** A1, A2, A4, A5, A11, and A13 to A16 passed. Not applicable: A3, A6 to A10, and A12, because the application did not change.
+
+**Approved deviations:** None.
+
+**Remaining risks and limitations:** which repositories Vercel can access was not checked; the owner manages it, and the same account also hosts other projects. Preview pages need a Vercel sign-in. Only the built-in Chromium browser was used.
+
+**Next action:** `finalize-task`, with the owner's approval to merge pull request 1.
+
+## Finalization Record
+
+### 2026-12-13 — FINALIZED
+
+**Review approval:** 2026-12-13, at `0038b23`. The merge added no other change.
+
+**Acceptance criteria:** 1 to 6 Passed. 1, 3, and 5 were checked again after the merge; 2, 4, and 6 reuse evidence from the approved review. Criterion 7 Passed: the Definition of Done is confirmed below.
+
+**Final verification:** in a fresh clone of `main`, `npm ci` reported 0 vulnerabilities and `npm run check` passed with 1 test.
+
+**Pull request:** [1](https://github.com/Rowan-habashy/ratecraft/pull/1), merged by the owner on 2026-12-13 as `d535851`. The Code Review Record was not part of it and is added together with this entry.
+**Preview:** https://ratecraft-git-docs-t002-hosting-784ccc-rowans-projects-7a8d847a.vercel.app, for `0038b23`; successful, and the heading was shown.
+**Production:** https://ratecraft-one.vercel.app, deployed from `d535851` with `npm ci` and Node.js 24.x. The heading is shown without console errors, the page requests files only from its own address, and its files are identical to a build from a fresh clone of `main`.
+**Definition of Done:** DOD-01, DOD-04 to DOD-16, and DOD-18 passed. Not applicable: DOD-02 (no financial logic), DOD-03 (no user journey), and DOD-17 (no story completed).
+**Story status:** US-16 stays "Not implemented"; this task only prepares it.
+**Follow-ups:** CR-001 (Low) and CR-002 (Suggestion) stay open. The AI session transcripts still have to be added, after a check for private information.
