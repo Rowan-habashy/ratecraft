@@ -1,13 +1,24 @@
 import type { Ref } from "react";
 
-import { Button } from "@/components/ui/button";
 import { GoalsStep } from "@/components/wizard/GoalsStep";
+import { OfferStep } from "@/components/wizard/OfferStep";
+import { ProjectStep } from "@/components/wizard/ProjectStep";
+import type { StepProps } from "@/components/wizard/StepForm";
 import { WizardFrame } from "@/components/wizard/WizardFrame";
 import { useFinancialResults } from "@/hooks/useFinancialResults";
 import { useSession } from "@/hooks/useSession";
 import { useSessionDispatch } from "@/hooks/useSessionDispatch";
 import { useStepErrors } from "@/hooks/useStepErrors";
 import type { WizardStep } from "@/types/session";
+
+const PURPOSES = {
+  "step-1":
+    "Enter what you want to earn, what your business costs, and how much you work. Your rate appears as you type.",
+  "step-2":
+    "Describe the project. Its price and the lowest offer that you can accept appear as you type.",
+  "step-3":
+    "If a customer made an offer, see what you would really earn and whether it meets your target.",
+};
 
 interface WizardPageProps {
   step: WizardStep;
@@ -18,42 +29,39 @@ export function WizardPage({ step, titleRef }: WizardPageProps) {
   const { inputs } = useSession().session;
   const { dispatch } = useSessionDispatch();
   const errors = useStepErrors(step);
-  const { rates } = useFinancialResults();
+  const { rates, lowRate, pricingInputs, pricing, originalOffer } =
+    useFinancialResults();
 
-  if (step === "step-1") {
-    return (
-      <WizardFrame
-        step={step}
-        titleRef={titleRef}
-        purpose="Enter what you want to earn, what your business costs, and how much you work. Your rate appears as you type."
-      >
-        <GoalsStep
-          inputs={inputs}
-          errors={errors}
-          rates={rates}
-          onInputChange={(name, text) =>
-            dispatch({ type: "input-changed", name, text })
-          }
-          onContinue={() => dispatch({ type: "continued" })}
-        />
-      </WizardFrame>
-    );
-  }
+  const stepProps: StepProps = {
+    inputs,
+    errors,
+    onInputChange: (name, text) =>
+      dispatch({ type: "input-changed", name, text }),
+    onContinue: () => dispatch({ type: "continued" }),
+  };
+  const onBack = () => dispatch({ type: "went-back" });
 
-  // T009 replaces this with steps 2 and 3.
   return (
-    <WizardFrame
-      step={step}
-      titleRef={titleRef}
-      purpose="This step is not available yet. Your figures from step 1 are kept in this tab."
-    >
-      <Button
-        variant="secondary"
-        onClick={() => dispatch({ type: "went-back" })}
-        className="sm:self-start"
-      >
-        Back
-      </Button>
+    <WizardFrame step={step} titleRef={titleRef} purpose={PURPOSES[step]}>
+      {step === "step-1" && <GoalsStep {...stepProps} rates={rates} />}
+      {step === "step-2" && (
+        <ProjectStep
+          {...stepProps}
+          onBack={onBack}
+          pricingInputs={pricingInputs}
+          pricing={pricing}
+          lowRate={lowRate}
+        />
+      )}
+      {step === "step-3" && (
+        <OfferStep
+          {...stepProps}
+          onBack={onBack}
+          pricingInputs={pricingInputs}
+          pricing={pricing}
+          evaluation={originalOffer}
+        />
+      )}
     </WizardFrame>
   );
 }

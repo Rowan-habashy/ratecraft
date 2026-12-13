@@ -1,18 +1,11 @@
-import { type SubmitEvent, useState } from "react";
-
-import { Button } from "@/components/ui/button";
-import { TextField } from "@/components/ui/text-field";
+import { MissingInputs } from "@/components/wizard/MissingInputs";
 import { RateSummary } from "@/components/wizard/RateSummary";
-import type { RateInputs, RateResults } from "@/types/financial";
-import type { FieldError, InputDrafts, InputName } from "@/types/inputs";
-
-interface StepField {
-  name: keyof RateInputs;
-  label: string;
-  prefix?: string;
-  suffix?: string;
-  help: string;
-}
+import {
+  type StepField,
+  StepForm,
+  type StepProps,
+} from "@/components/wizard/StepForm";
+import type { RateResults } from "@/types/financial";
 
 const FIELDS: StepField[] = [
   {
@@ -41,70 +34,23 @@ const FIELDS: StepField[] = [
   },
 ];
 
-interface GoalsStepProps {
-  inputs: InputDrafts;
-  errors: FieldError[];
+interface GoalsStepProps extends StepProps {
   rates: RateResults | undefined;
-  onInputChange: (name: InputName, text: string) => void;
-  onContinue: () => void;
 }
 
-export function GoalsStep({
-  inputs,
-  errors,
-  rates,
-  onInputChange,
-  onContinue,
-}: GoalsStepProps) {
-  const [isSubmitted, setIsSubmitted] = useState(false);
-
-  function findError(name: InputName) {
-    return errors.find((error) => error.name === name)?.message;
-  }
-
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
-    const [firstError] = errors;
-
-    if (!firstError) {
-      onContinue();
-      return;
-    }
-
-    setIsSubmitted(true);
-    const field = event.currentTarget.elements.namedItem(firstError.name);
-
-    if (field instanceof HTMLElement) {
-      field.focus();
-    }
-  }
-
+export function GoalsStep({ rates, ...stepProps }: GoalsStepProps) {
   return (
-    <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
-      {FIELDS.map((field) => (
-        <TextField
-          key={field.name}
-          {...field}
-          value={inputs[field.name]}
-          error={findError(field.name)}
-          isSubmitted={isSubmitted}
-          onChange={(text) => onInputChange(field.name, text)}
-        />
-      ))}
+    <StepForm fields={FIELDS} {...stepProps}>
       <RateSummary
         rates={rates}
-        neededFields={FIELDS.filter(({ name }) => findError(name)).map(
-          ({ label }) => label,
-        )}
+        hint={
+          <MissingInputs
+            result="your rate"
+            fields={FIELDS}
+            errors={stepProps.errors}
+          />
+        }
       />
-      <Button
-        type="submit"
-        // Leaving a field can show an error, which moves this button away before the click is complete.
-        onMouseDown={(event) => event.preventDefault()}
-        className="sm:self-end"
-      >
-        Continue
-      </Button>
-    </form>
+    </StepForm>
   );
 }

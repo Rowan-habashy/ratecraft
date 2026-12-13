@@ -1,6 +1,8 @@
 import { useId } from "react";
 
 import { Card } from "@/components/ui/card";
+import { cn } from "@/helpers/class-names";
+import { isLongAmount } from "@/helpers/formatting";
 
 interface KeyAmountProps {
   label: string;
@@ -18,8 +20,14 @@ export function KeyAmount({ label, amount, explanation }: KeyAmountProps) {
       <p id={labelId} className="text-card-title">
         {label}
       </p>
-      {/* With very large text on a small screen, a smaller size keeps a long amount on one line. */}
-      <p className="my-1 text-key-amount whitespace-nowrap tabular-nums @max-[12rem]:text-label @max-[12rem]:font-semibold">
+      {/* A smaller size keeps the amount on one line when the card is narrow or the text is very large. */}
+      <p
+        className={cn(
+          "my-1 text-key-amount whitespace-nowrap tabular-nums @max-[12rem]:text-label @max-[12rem]:font-semibold",
+          isLongAmount(amount) &&
+            "@max-[20rem]:text-section-title @max-[12rem]:text-caption",
+        )}
+      >
         {amount}
       </p>
       <p className="text-small text-muted-foreground">{explanation}</p>

@@ -63,9 +63,17 @@ export interface OfferEvaluation {
   recommendation: Recommendation;
 }
 
+/** An existing rate that is below the minimum (BR-15). */
+export interface LowRate {
+  existingRate: Decimal;
+  minimumHourlyRate: Decimal;
+}
+
 /** Each part is undefined when an input that it needs is missing or invalid (INV-13). */
 export interface FinancialResults {
   rates: RateResults | undefined;
+  /** Present only when the rate is too low. Needs no input about the project. */
+  lowRate: LowRate | undefined;
   pricingInputs: PricingInputs | undefined;
   pricing: PricingResults | undefined;
   originalOffer: OfferEvaluation | undefined;

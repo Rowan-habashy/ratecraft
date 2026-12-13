@@ -52,6 +52,14 @@ export function calculateRateResults(inputs: RateInputs): RateResults {
   };
 }
 
+/** BR-15. Needs no project input, so the warning can appear as soon as the rate is entered. */
+export function isRateBelowMinimum(
+  hourlyRate: Decimal,
+  minimumHourlyRate: Decimal,
+): boolean {
+  return hourlyRate.lessThan(minimumHourlyRate);
+}
+
 // BR-11, written with a single division. The shorter form with the target can add a false cent (AC-07.6).
 function calculateMinimumAcceptableOffer(inputs: PricingInputs): Decimal {
   const { billableHours, projectHours, projectExpenses } = inputs;
@@ -100,7 +108,10 @@ export function calculatePricingResults(inputs: PricingInputs): PricingResults {
     estimatedProjectPrice,
     minimumAcceptableOffer,
     // BR-15
-    isRateBelowMinimum: appliedHourlyRate.lessThan(minimumHourlyRate),
+    isRateBelowMinimum: isRateBelowMinimum(
+      appliedHourlyRate,
+      minimumHourlyRate,
+    ),
     isPriceBelowMinimumOffer: estimatedProjectPrice.lessThan(
       minimumAcceptableOffer,
     ),

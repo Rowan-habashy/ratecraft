@@ -5,6 +5,7 @@ import {
   calculateOfferResults,
   calculatePricingResults,
   calculateRateResults,
+  isRateBelowMinimum,
 } from "@/helpers/calculations";
 import { getRecommendation } from "@/helpers/recommendation";
 import { useSession } from "@/hooks/useSession";
@@ -16,9 +17,11 @@ import {
 } from "@/schemas/input-schemas";
 import type {
   FinancialResults,
+  LowRate,
   OfferEvaluation,
   PricingInputs,
   PricingResults,
+  RateResults,
 } from "@/types/financial";
 import type { InputDrafts } from "@/types/inputs";
 
@@ -34,16 +37,31 @@ function evaluateOffer(
   return { results, recommendation: getRecommendation(pricing, results) };
 }
 
+function findLowRate(
+  { minimumHourlyRate }: RateResults,
+  existingRateText: string,
+): LowRate | undefined {
+  const rate = validateField("existingRate", existingRateText);
+
+  return rate.isValid &&
+    rate.value &&
+    isRateBelowMinimum(rate.value, minimumHourlyRate)
+    ? { existingRate: rate.value, minimumHourlyRate }
+    : undefined;
+}
+
 function deriveOriginalResults(drafts: InputDrafts): OriginalResults {
   const rateInputs = validateInputs(rateInputsSchema, drafts);
   const rates = rateInputs.isValid
     ? calculateRateResults(rateInputs.values)
     : undefined;
+  const lowRate = rates && findLowRate(rates, drafts.existingRate);
   const inputs = validateInputs(pricingInputsSchema, drafts);
 
   if (!inputs.isValid) {
     return {
       rates,
+      lowRate,
       pricingInputs: undefined,
       pricing: undefined,
       originalOffer: undefined,
@@ -56,6 +74,7 @@ function deriveOriginalResults(drafts: InputDrafts): OriginalResults {
 
   return {
     rates,
+    lowRate,
     pricingInputs,
     pricing,
     originalOffer:

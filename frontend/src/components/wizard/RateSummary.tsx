@@ -1,25 +1,33 @@
-import { Announcement } from "@/components/ui/announcement";
-import { Card } from "@/components/ui/card";
+import type { ReactNode } from "react";
+
 import { KeyAmount } from "@/components/ui/key-amount";
+import { StepResults } from "@/components/wizard/StepResults";
 import { formatMoney, formatTargetHourlyEarnings } from "@/helpers/formatting";
 import type { RateResults } from "@/types/financial";
 
 interface RateSummaryProps {
   /** Undefined while an input is missing or invalid. */
   rates: RateResults | undefined;
-  /** Labels of the fields that still need a valid value. */
-  neededFields: string[];
+  hint: ReactNode;
 }
 
-export function RateSummary({ rates, neededFields }: RateSummaryProps) {
+export function RateSummary({ rates, hint }: RateSummaryProps) {
   const target =
     rates && formatTargetHourlyEarnings(rates.targetHourlyEarnings);
   const minimumRate = rates && formatMoney(rates.minimumHourlyRate);
+  const hasResults = target !== undefined && minimumRate !== undefined;
 
   return (
-    <section className="flex flex-col gap-4">
-      <h2 className="text-section-title">Your rate</h2>
-      {target && minimumRate ? (
+    <StepResults
+      title="Your rate"
+      hint={hint}
+      announcement={
+        hasResults
+          ? `Target hourly earnings: ${target}. Minimum gross hourly rate: ${minimumRate}.`
+          : ""
+      }
+    >
+      {hasResults ? (
         <div className="grid grid-cols-1 gap-card sm:grid-cols-2">
           <KeyAmount
             label="Target hourly earnings"
@@ -32,21 +40,7 @@ export function RateSummary({ rates, neededFields }: RateSummaryProps) {
             explanation="The lowest rate to charge customers, before commission, that meets your target."
           />
         </div>
-      ) : (
-        <Card>
-          <p>
-            To see your rate, enter a valid value for:{" "}
-            <span className="font-semibold">{neededFields.join(", ")}</span>
-          </p>
-        </Card>
-      )}
-      <Announcement
-        text={
-          target && minimumRate
-            ? `Target hourly earnings: ${target}. Minimum gross hourly rate: ${minimumRate}.`
-            : ""
-        }
-      />
-    </section>
+      ) : undefined}
+    </StepResults>
   );
 }
