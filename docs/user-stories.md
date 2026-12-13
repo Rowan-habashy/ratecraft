@@ -2,7 +2,7 @@
 
 These stories turn the [Jobs To Be Done](jobs-to-be-done.md) of the [App Roles](app-roles.md) into testable capabilities. Rule and decision identifiers (BR, BD, UX, OQ, INV) are defined in the [PRD](PRDs/README.md). Both roles can use every capability; each story names the role that needs it most.
 
-**US-01, US-03 to US-07, US-09, and US-10 are implemented. Every other story is currently: Not implemented.**
+**US-01, US-03 to US-10, and US-13 are implemented. Every other story is currently: Not implemented.**
 
 ## Reference example
 
@@ -30,12 +30,12 @@ Unless a criterion says otherwise, it uses these inputs and results.
 | US-05 | See the real earnings of an offer | ROLE-02 | JTBD-04 | FR-03 | Implemented |
 | US-06 | Get an explained recommendation | ROLE-01 | JTBD-04 | FR-04 | Implemented |
 | US-07 | Know the minimum acceptable offer | ROLE-02 | JTBD-05 | FR-05 | Implemented |
-| US-08 | Get a report without an offer | ROLE-01 | JTBD-03 | FR-03, FR-04, FR-07 | Not implemented |
+| US-08 | Get a report without an offer | ROLE-01 | JTBD-03 | FR-03, FR-04, FR-07 | Implemented |
 | US-09 | Be guided through the calculation | ROLE-01 | JTBD-01, JTBD-03 | FR-06 | Implemented |
 | US-10 | Be protected from invalid inputs | ROLE-01 | JTBD-01, JTBD-03 | FR-01, FR-02, FR-03, FR-06 | Implemented |
 | US-11 | Recover a session after refresh | ROLE-02 | JTBD-03, JTBD-04 | FR-06 | Not implemented |
 | US-12 | Cancel or start over safely | ROLE-01 | JTBD-07 | FR-06 | Not implemented |
-| US-13 | Understand the full financial picture | ROLE-02 | JTBD-04 | FR-07 | Not implemented |
+| US-13 | Understand the full financial picture | ROLE-02 | JTBD-04 | FR-07 | Implemented |
 | US-14 | Simulate alternative offers | ROLE-02 | JTBD-05, JTBD-06 | FR-08 | Not implemented |
 | US-15 | Export the report as a PDF | ROLE-02 | JTBD-07 | FR-09 | Not implemented |
 | US-16 | Keep financial information private | ROLE-01 | JTBD-07 | FR-06, FR-09 | Not implemented |
@@ -151,7 +151,7 @@ As an Established Freelancer, I want to know the lowest offer that meets my targ
 
 As a Beginner Freelancer, I want a complete pricing report before I have an offer, so that I can prepare a quote.
 
-**Role:** ROLE-01 · **Job:** JTBD-03 · **Requirements:** FR-03, FR-04, FR-07 · **Rules:** BR-16 · **Decisions:** BD-05 · **Status:** Not implemented
+**Role:** ROLE-01 · **Job:** JTBD-03 · **Requirements:** FR-03, FR-04, FR-07 · **Rules:** BR-16 · **Decisions:** BD-05 · **Status:** Implemented
 
 - **AC-08.1 (skip):** Given valid steps 1 and 2, when the user leaves the offer blank in step 3 and continues, then a pricing-only report is created without an error.
 - **AC-08.2 (included):** Given a pricing-only report, when it is shown, then it contains the inputs, hourly results, price breakdown and composition chart, and minimum acceptable offer.
@@ -229,7 +229,7 @@ As a Beginner Freelancer, I want to be asked before my inputs are discarded, so 
 
 As an Established Freelancer, I want one report with results, breakdowns, and charts, so that I can judge an offer at a glance and check the details.
 
-**Role:** ROLE-02 · **Job:** JTBD-04 · **Requirements:** FR-07 · **Rules:** BR-07, BR-09, BR-13, BR-14 · **Status:** Not implemented
+**Role:** ROLE-02 · **Job:** JTBD-04 · **Requirements:** FR-07 · **Rules:** BR-07, BR-09, BR-13, BR-14 · **Status:** Implemented
 
 - **AC-13.1 (contents):** Given an offer of $2,500.00, when the report opens, then it shows inputs, summary cards, price breakdown and composition, price and offer comparison, earnings breakdown, target achievement, recommendation with reasons, and minimum acceptable offer.
 - **AC-13.2 (composition):** Given the reference inputs, when the composition chart is shown, then its parts are labor $2,037.20, contingency $203.72, and expense recovery $222.23.

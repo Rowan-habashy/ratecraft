@@ -1,6 +1,6 @@
 # T011 — Add charts and target achievement to the report
 
-**Status:** In Progress
+**Status:** Completed
 
 ## What
 
@@ -83,7 +83,7 @@ Calculations, session, and validation do not change.
 - [x] **6.** Every chart value is always visible as text, each chart has a title and text summary, and no meaning depends on color (AC-13.7).
 - [x] **7.** Values at the input limits remain readable without overlap or clipping at 360 px (AC-13.9).
 - [x] **8.** Charts meet the [interface checklist](../design-system/accessibility-and-review.md#review-checklist) in both themes, including 200% text.
-- [ ] **9.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
+- [x] **9.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
 
 ## Testing and Verification
 
@@ -297,6 +297,15 @@ There are no open questions.
 **Next action:** `implement-task` for CR-001, and for CR-002 if the owner wants it fixed now. Then a re-review.
 
 ## Finalization Record
+
+### 2026-12-14 — FINALIZED
+
+**Pull request:** [Rowan-habashy/ratecraft#21](https://github.com/Rowan-habashy/ratecraft/pull/21), merged with the owner's approval as `f083c03`
+**Preview:** <https://ratecraft-git-feat-t011-report-charts-rowans-projects-7a8d847a.vercel.app>, commit `949d238`: pricing-only report, offers of $2,500.00 and $200.00, 360 px in Dark, and 1280 px in Light correct; no console errors
+**Production:** <https://ratecraft-one.vercel.app>, deployment of `f083c03` succeeded. It serves the same files as the reviewed build. At 360 px in Light: an offer of $0 is refused, the pricing-only report has two charts, all five documented percentages and the documented amounts are correct; no console errors
+**Definition of Done:** all checks passed
+**Story status:** US-08 and US-13 changed to Implemented: all their criteria are verified and in production, together with [T009](T009-project-and-offer-steps.md) (AC-08.6) and [T010](T010-financial-report.md) (AC-08.1, AC-08.3, AC-08.5, AC-13.8)
+**Follow-ups:** the charts could load only when the report opens, to make the first page smaller
 
 ### 2026-12-14 — READY_FOR_PR
 
