@@ -116,21 +116,56 @@ Follow the [testing standards](../engineering-standards/testing.md).
 
 **Started from:** Ready. No Git repository. The full local check passed.
 
-**Summary:** the public GitHub repository exists and contains the first commit. Vercel waits for the owner's sign-in.
+**Summary:** the code is in one public GitHub repository, `main` is live on Vercel, and the first pull request received a preview. One Vercel setting still differs from TDR-11.
 
-**Done**
+**Files**
 
-- The owner confirmed the repository name, public visibility, commit name and email address, and that transcripts follow later.
-- `.nvmrc` was missing from the project root. It had disappeared after the first review of T001, and the cause is unknown. It was restored unchanged with the owner's approval. The re-review of T001 and the grooming of this task had not noticed it.
-- First commit on `main`: `d2f979e`, 106 files. The remote commit and file count are the same as the local ones.
-
-**Acceptance criteria so far**
-
-| Criterion | Actual result | Status |
+| File | Change | Responsibility |
 | --- | --- | --- |
-| 1 | One public repository; `main` matches the local commit | Passed |
-| 2 | No credential, generated, or environment file; no personal information in the files; commit identity approved by the owner | Passed |
-| 3 to 6 | Need the Vercel project | Not Executed |
-| 7 | Confirmed at finalization | Not Executed |
+| `README.md` | Modified | Real addresses and branch workflow |
+| `.nvmrc` | Restored | Node.js version; see below |
 
-**Remaining:** connect Vercel, check production, and open the README pull request.
+**Created outside this computer**
+
+- Repository: https://github.com/Rowan-habashy/ratecraft, public. First commit on `main`: `d2f979e`, 106 files.
+- Vercel project `ratecraft`, created by the owner and connected to the repository: https://ratecraft-one.vercel.app
+- [Pull request 1](https://github.com/Rowan-habashy/ratecraft/pull/1) with the README change.
+
+**Confirmed by the owner on 2026-12-13:** repository name, public visibility, commit name and email address, and that transcripts follow later.
+
+**Decisions applied:** TDR-11, OQ-22, OQ-25, OQ-30
+
+**Found on the way:** `.nvmrc` was missing from the project root. It had disappeared after the first review of T001, and the cause is unknown. It was restored unchanged with the owner's approval. The re-review of T001 and the grooming of this task had not noticed it.
+
+**Approved deviations:** None.
+
+**Acceptance criteria**
+
+| Criterion | Method | Actual result | Status |
+| --- | --- | --- | --- |
+| 1 | Compared visibility, names, and commits | One public repository; the first commit was the same on both sides | Passed |
+| 2 | Searched all files before the commit; compared the remote file count and author | No credential, generated, or environment file, and no personal information in the files; commit identity approved by the owner | Passed |
+| 3 | Deployment details, build log, and the page | Built from `d2f979e` in `frontend/` with Node.js 24.x; heading shown, no console messages; the same files as the local build. Repeat after the merge | Passed |
+| 4 | Pull request 1 | Preview of `24a84c8` built without manual steps; page opened | Passed |
+| 5 | Project settings, deployment page, repository workflows, and network requests | Web Analytics and Speed Insights not enabled; no functions; no workflows; production requested files only from its own address | Passed |
+| 6 | Read the README and opened both addresses | Present and correct | Passed |
+| 7 | Confirmed at finalization | — | Not Executed |
+
+**Tests added or updated:** None; the application did not change.
+
+**Commands run:** `npm run check` passed before the first commit and before the pull request.
+
+**Manual checks:** production and preview pages in the built-in Chromium browser. The preview also loads Vercel's own review tool, as TDR-11 expects. Production does not.
+
+**Settings that differ from TDR-11**
+
+| Setting | TDR-11 | Vercel | Effect |
+| --- | --- | --- | --- |
+| Install Command | `npm ci` | Vercel's default | The build works, but exact installation from the lockfile is not guaranteed |
+| Node.js Version | 24.x | 26.x | None: `engines` in `frontend/package.json` selects 24.x, as the deployment shows |
+
+**Handoff checklist:** H3 failed until these settings are corrected. H1, H5 to H9, H11, and H12 passed. Not applicable: H2, H4, and H10.
+
+**Remaining:** correct the two settings with the owner's approval, and confirm them with a new deployment.
+
+**For the reviewer:** the README, the Vercel settings, and the content of the first commit.
