@@ -1,6 +1,6 @@
 # T010 — Build the financial report and editing
 
-**Status:** In Progress
+**Status:** Completed
 
 ## What
 
@@ -82,7 +82,7 @@ The reducer, session, validation, and existing calculations do not change.
 - [x] **6.** An invalid edit stays on the step, the error is shown, and no outdated or partial report appears (AC-02.6).
 - [x] **7.** The report states USD and before taxes (AC-13.8), and shows the current date of the device. No date is stored (OQ-29).
 - [x] **8.** Both forms, and steps opened from the report, meet the [interface checklist](../design-system/accessibility-and-review.md#review-checklist) in both themes, with amounts in the billions not clipped at 360 px.
-- [ ] **9.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
+- [x] **9.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
 
 ## Testing and Verification
 
@@ -282,6 +282,15 @@ The owner performed the two open checks. No application code changed.
 **Next action:** `implement-task` corrects the findings, and then a re-review.
 
 ## Finalization Record
+
+### 2026-12-14 — FINALIZED
+
+**Pull request:** [Rowan-habashy/ratecraft#19](https://github.com/Rowan-habashy/ratecraft/pull/19), merged by the owner as `ceb71f3`
+**Preview:** <https://ratecraft-git-feat-t010-financi-c89e93-rowans-projects-7a8d847a.vercel.app>, commit `c6cd64d`: pricing-only report, offers of $2,000.00 and $2,500.00, editing the income, an emptied field, refresh, 360 px in Dark, and 1280 px in Light correct; no console errors
+**Production:** <https://ratecraft-one.vercel.app>, deployment of `ceb71f3` succeeded. It serves the same files as the reviewed build. At 360 px in Light: pricing-only report, an added offer of $2,000.00 with its recommendation and missing $259.26, and the documented amounts after changing the income correct; no console errors
+**Definition of Done:** all checks passed
+**Story status:** US-05, US-07, and US-09 changed to Implemented: all their criteria are verified and in production, together with [T005](T005-financial-calculations.md), [T008](T008-home-page-and-wizard-start.md), and [T009](T009-project-and-offer-steps.md). US-02, US-08, and US-13 need later tasks
+**Follow-ups:** [T011](T011-report-charts.md) adds the charts. CR-003 stays open as a Low finding
 
 ### 2026-12-14 — READY_FOR_PR
 

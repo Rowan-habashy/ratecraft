@@ -2,7 +2,7 @@
 
 These stories turn the [Jobs To Be Done](jobs-to-be-done.md) of the [App Roles](app-roles.md) into testable capabilities. Rule and decision identifiers (BR, BD, UX, OQ, INV) are defined in the [PRD](PRDs/README.md). Both roles can use every capability; each story names the role that needs it most.
 
-**US-01, US-03, US-04, US-06, and US-10 are implemented. Every other story is currently: Not implemented.**
+**US-01, US-03 to US-07, US-09, and US-10 are implemented. Every other story is currently: Not implemented.**
 
 ## Reference example
 
@@ -27,11 +27,11 @@ Unless a criterion says otherwise, it uses these inputs and results.
 | US-02 | Reassess pricing after a change | ROLE-02 | JTBD-02 | FR-01, FR-06 | Not implemented |
 | US-03 | Estimate a project price | ROLE-01 | JTBD-03 | FR-02 | Implemented |
 | US-04 | Price a project with an existing rate | ROLE-02 | JTBD-02, JTBD-03 | FR-02 | Implemented |
-| US-05 | See the real earnings of an offer | ROLE-02 | JTBD-04 | FR-03 | Not implemented |
+| US-05 | See the real earnings of an offer | ROLE-02 | JTBD-04 | FR-03 | Implemented |
 | US-06 | Get an explained recommendation | ROLE-01 | JTBD-04 | FR-04 | Implemented |
-| US-07 | Know the minimum acceptable offer | ROLE-02 | JTBD-05 | FR-05 | Not implemented |
+| US-07 | Know the minimum acceptable offer | ROLE-02 | JTBD-05 | FR-05 | Implemented |
 | US-08 | Get a report without an offer | ROLE-01 | JTBD-03 | FR-03, FR-04, FR-07 | Not implemented |
-| US-09 | Be guided through the calculation | ROLE-01 | JTBD-01, JTBD-03 | FR-06 | Not implemented |
+| US-09 | Be guided through the calculation | ROLE-01 | JTBD-01, JTBD-03 | FR-06 | Implemented |
 | US-10 | Be protected from invalid inputs | ROLE-01 | JTBD-01, JTBD-03 | FR-01, FR-02, FR-03, FR-06 | Implemented |
 | US-11 | Recover a session after refresh | ROLE-02 | JTBD-03, JTBD-04 | FR-06 | Not implemented |
 | US-12 | Cancel or start over safely | ROLE-01 | JTBD-07 | FR-06 | Not implemented |
@@ -102,7 +102,7 @@ As an Established Freelancer, I want to price a project with the rate I already 
 
 As an Established Freelancer, I want to see what I would keep from a customer offer, so that I can judge the project on real earnings rather than the headline amount.
 
-**Role:** ROLE-02 · **Job:** JTBD-04 · **Requirements:** FR-03 · **Rules:** BR-08, BR-09, BR-10 · **Status:** Not implemented
+**Role:** ROLE-02 · **Job:** JTBD-04 · **Requirements:** FR-03 · **Rules:** BR-08, BR-09, BR-10 · **Status:** Implemented
 
 - **AC-05.1 (positive):** Given an offer of $2,500.00, when it is evaluated, then commission is $250.00, net project earnings **$2,050.00**, and effective hourly earnings **$51.25**.
 - **AC-05.2 (negative is valid):** Given an offer of $200.00, when it is evaluated, then net project earnings are **−$20.00** and effective hourly earnings **−$0.50**, shown as valid results and not as an error.
@@ -138,7 +138,7 @@ Each case uses the reference inputs; only the offer changes.
 
 As an Established Freelancer, I want to know the lowest offer that meets my target, so that I can negotiate without going below it.
 
-**Role:** ROLE-02 · **Job:** JTBD-05 · **Requirements:** FR-05 · **Rules:** BR-11 · **Status:** Not implemented
+**Role:** ROLE-02 · **Job:** JTBD-05 · **Requirements:** FR-05 · **Rules:** BR-11 · **Status:** Implemented
 
 - **AC-07.1 (value):** Given the reference inputs, when results are shown, then the minimum acceptable offer is **$2,259.26**.
 - **AC-07.2 (truly the minimum):** Given any valid inputs, when the minimum is used as the offer, then the recommendation is *Consider accepting*. When the offer is $0.01 lower, it is not.
@@ -164,7 +164,7 @@ As a Beginner Freelancer, I want a complete pricing report before I have an offe
 
 As a Beginner Freelancer, I want to complete the calculation in clear steps, so that I am not overwhelmed and always know what is left.
 
-**Role:** ROLE-01 · **Job:** JTBD-01, JTBD-03 · **Requirements:** FR-06 · **Status:** Not implemented
+**Role:** ROLE-01 · **Job:** JTBD-01, JTBD-03 · **Requirements:** FR-06 · **Status:** Implemented
 
 - **AC-09.1 (start):** Given the home page, when the user starts, then a full-screen wizard opens at step 1 of 3.
 - **AC-09.2 (progress):** Given any step, when it is shown, then the current step number, its name, and the completed steps are visible and announced to assistive technology.
