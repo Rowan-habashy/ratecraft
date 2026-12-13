@@ -29,4 +29,4 @@
 | Text wordmark (OQ-18) | Sharp everywhere, no logo to maintain | Less distinctive |
 | Tokens only, no theme-specific styles | Both themes stay correct automatically | shadcn/ui components need adjusting when added |
 
-OQ-11 to OQ-18 were approved by the product owner on 2026-12-13. One design question is open: OQ-28, the text color of a Destructive button on hover ([decisions](../../PRDs/decisions.md#still-open)).
+OQ-11 to OQ-18, OQ-28, and OQ-33 were approved by the product owner on 2026-12-13.

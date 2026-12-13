@@ -44,6 +44,7 @@ Light Muted Foreground and Destructive are slightly darker than first proposed (
 | Success Tint | `#E8F5EF` | `#14382D` | Success message background |
 | Warning Tint | `#FDF3E3` | `#3A2F14` | Warning message background |
 | Destructive Tint | `#FDECEC` | `#42211F` | Error message background |
+| Destructive Foreground | `#FFFFFF` | `#101918` | Text on Destructive: a Destructive button on hover (OQ-28) |
 | Information Tint | `#EAF0FE` | `#1A2E4D` | Notice and simulation background |
 | Overlay | Black at 50% | Black at 60% | Behind dialogs |
 
@@ -73,7 +74,7 @@ shadcn/ui expects its own token names. They point to RateCraft tokens, so its de
 | `secondary`, `secondary-foreground` | Surface, Foreground |
 | `muted`, `muted-foreground` | Hover, Muted Foreground |
 | `accent`, `accent-foreground` | Hover, Foreground |
-| `destructive` | Destructive |
+| `destructive`, `destructive-foreground` | Destructive, Destructive Foreground |
 | `border`, `input`, `ring` | Border, Input Border, Focus |
 | `chart-1` to `chart-5` | Labor, Contingency, Expenses, Commission, Net |
 
@@ -92,6 +93,7 @@ Calculated with the WCAG formula. Text needs 4.5:1. Field edges, focus rings, an
 | Success on Background, Surface, Hover, Success Tint | 4.5 | 4.89 | 6.69 |
 | Warning on Background, Surface, Hover, Warning Tint | 4.5 | 4.57 | 7.72 |
 | Destructive on Background, Surface, Hover, Destructive Tint | 4.5 | 5.02 | 4.66 |
+| Destructive Foreground on Destructive | 4.5 | 5.73 | 6.46 |
 | Information on Background, Surface, Hover, Information Tint | 4.5 | 5.87 | 5.07 |
 | Foreground on any status tint | 4.5 | 13.26 | 11.74 |
 | Input Border on Background, Surface, Hover | 3.0 | 3.22 | 3.46 |

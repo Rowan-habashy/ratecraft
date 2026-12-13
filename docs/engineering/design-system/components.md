@@ -27,7 +27,7 @@ There are no pop-up notifications that disappear by themselves: they are easy to
 | State | Appearance |
 | --- | --- |
 | Default | As defined by the variant |
-| Hover | Primary: Primary Hover. Secondary and Quiet: Hover. Destructive: filled with Destructive, with Surface-colored text in Light and Background-colored text in Dark |
+| Hover | Primary: Primary Hover. Secondary and Quiet: Hover. Destructive: filled with Destructive, with Destructive Foreground text |
 | Pressed | Primary: Primary Active. Others keep their hover appearance |
 | Keyboard focus | 2 px Focus ring with a 2 px gap, on every interactive element, never removed |
 | Disabled | Hover background, Disabled Text, no pointer effect |
@@ -43,6 +43,7 @@ Default button styles: **Primary** is filled with Primary. **Secondary** is Surf
 
 | Pattern | Rule |
 | --- | --- |
+| **Wizard screen** | Fills the window without the application header. A close button (X) at the top right is the Cancel action. Progress and content stay in one centered column (OQ-33) |
 | **Form step** | Title, short purpose, fields, live result, then actions. Back on the left, main action on the right; stacked on small screens |
 | **Amount with meaning** | Label, amount, then one line explaining what it includes |
 | **Recommendation** | Icon, title, reason with the exact gap, then the note that the freelancer decides |

@@ -311,7 +311,7 @@ Appearance is defined in the [Design System](engineering/design-system/themes-an
 
 - **AC-18.1 (first visit):** Given no saved choice and a device set to dark, when RateCraft opens, then the Dark theme is used. On a device set to light, the Light theme is used.
 - **AC-18.2 (follows the device):** Given System is selected, when the device setting changes, then RateCraft changes without a reload.
-- **AC-18.3 (choose):** Given any screen, when the user selects Light, Dark, or System, then it applies immediately to every part of that screen, including charts, dialogs, and messages.
+- **AC-18.3 (choose):** Given any screen with the theme switch, when the user selects Light, Dark, or System, then it applies immediately to every part of that screen, including charts, dialogs, and messages.
 - **AC-18.4 (remembered):** Given Dark was selected, when the browser is closed and RateCraft is opened again, then Dark is used, even if the device is set to light.
 - **AC-18.5 (no flash):** Given Dark is in use, when the page loads or refreshes, then the Light theme is never visible first.
 - **AC-18.6 (work unchanged):** Given a step with unfinished inputs, or a report with an active simulation, when the theme changes, then all inputs, results, and the simulation stay the same.

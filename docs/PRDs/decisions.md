@@ -34,7 +34,7 @@ Technical decisions TD-01 to TD-07 are recorded in the [Technical Decision Recor
 
 ### Open questions
 
-OQ-01 to OQ-27 were approved by the product owner on 2026-12-13. **OQ-28 and OQ-29 are still open.**
+OQ-01 to OQ-28 were approved by the product owner on 2026-12-13. **OQ-29 is still open.**
 
 | ID | Question | Approved decision | Alternative not chosen |
 | --- | --- | --- | --- |
@@ -65,15 +65,16 @@ OQ-01 to OQ-27 were approved by the product owner on 2026-12-13. **OQ-28 and OQ-
 | OQ-25 | Where is RateCraft kept and published? | Public GitHub repository and Vercel static hosting ([TDR-11](../TDRs/TDR-11-static-hosting-with-github-and-vercel.md)) | Private repository |
 | OQ-26 | Which figures appear in each wizard step and in the summary cards? | [Key figures](workflows-and-report.md#key-figures) | Recommendation only in the report; more summary cards |
 | OQ-27 | May one component be a class? | Yes, only the application error boundary, because React offers no other way to catch rendering errors | A further dependency |
+| OQ-28 | What color is the text of a Destructive button on hover? | A Destructive Foreground token with existing colors: `#FFFFFF` in Light and `#101918` in Dark | Primary Foreground; another hover style |
 | OQ-30 | Where is the application in the repository? | In `frontend/`, separate from documentation and workflows, without monorepo tools | At the repository root |
 | OQ-31 | Is branch coverage alone enough for financial and validation files? | No. These files also need 100% of functions, because a formula without conditions has no branches and would pass untested. Extends OQ-20 | Branches only |
 | OQ-32 | How wide is the PDF layout, and how large are its margins? | 800 px wide, with 0.5 inch margins on every side. Normal text prints at about 10.8 pt and the smallest at about 8 pt. Extends OQ-08 | 720 px: larger text, more pages; 1024 px: text too small to read comfortably |
+| OQ-33 | What surrounds the wizard? | Only a close button at the top right, which is Cancel. The header with the wordmark and theme switch is hidden, so that nothing distracts. The theme still applies and, with System, follows the device | The header on every screen |
 
 #### Still open
 
 | ID | Question | Options | Recommendation |
 | --- | --- | --- | --- |
-| OQ-28 | What color is the text of a Destructive button on hover? The Design System asks for a different color in each theme, but components may not check the theme, and no token covers it | Add a Destructive Foreground token with existing colors (`#FFFFFF` Light, `#101918` Dark); use Primary Foreground instead; give the button another hover style | Add the token |
 | OQ-29 | Which date is the report's creation date? It must be shown, but no date is part of the stored session | The device's current date when the report is shown or exported, with nothing stored; the date when the report was first created, stored with the session | The current date |
 
 ## Approved details

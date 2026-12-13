@@ -29,6 +29,7 @@
   --warning: #b45309;
   --warning-tint: #fdf3e3;
   --destructive: #c81e1e;
+  --destructive-foreground: #ffffff;
   --destructive-tint: #fdecec;
   --information: #1d4ed8;
   --information-tint: #eaf0fe;
@@ -68,6 +69,7 @@
   --warning: #fbbf24;
   --warning-tint: #3a2f14;
   --destructive: #f87171;
+  --destructive-foreground: #101918;
   --destructive-tint: #42211f;
   --information: #60a5fa;
   --information-tint: #1a2e4d;
@@ -148,6 +150,7 @@
   --color-warning: var(--warning);
   --color-warning-tint: var(--warning-tint);
   --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
   --color-destructive-tint: var(--destructive-tint);
   --color-information: var(--information);
   --color-information-tint: var(--information-tint);

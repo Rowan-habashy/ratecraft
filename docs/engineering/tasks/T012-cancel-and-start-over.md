@@ -1,6 +1,6 @@
 # T012 — Add cancel and start over with confirmation
 
-**Status:** Blocked
+**Status:** Planned
 
 ## What
 
@@ -10,12 +10,12 @@ Users need a way to leave or begin again, without losing work by accident or lea
 
 **In scope**
 
-- Confirmation dialog and Destructive button
-- Cancel in every wizard step, including while editing
-- Start over in the report and in the error boundary
+- Start over in the report and in the error boundary, with the confirmation from [T016](T016-full-screen-wizard.md)
+- Proof that Cancel and Start over leave nothing behind, also while editing
 
 **Out of scope**
 
+- Cancel in the wizard, the dialog, and the Destructive button: built by [T016](T016-full-screen-wizard.md)
 - Undoing a single edit: not chosen (OQ-07)
 
 ## Why
@@ -24,21 +24,21 @@ It protects against accidental loss (UX-01) and lets a freelancer clear private 
 
 ## How
 
-1. Add the dialog and Destructive button variant from shadcn/ui, adapted to tokens. The hover color follows the decision in OQ-28.
-2. Build one confirmation component. Its text states what will be lost: all inputs, or also the report when a step was opened from it.
+1. Reuse the dialog and Destructive button from [T016](T016-full-screen-wizard.md).
+2. Share one confirmation between Cancel and Start over. Its text states what will be lost: all inputs, or also the report when a step was opened from it.
 3. Focus the safe action first, hold focus in the dialog, return it on close, and treat Escape as declining.
 4. Send the existing Discard action once on confirmation. It already clears state and stored data ([T007](T007-session-state-and-recovery.md)).
-5. Place Cancel in the wizard frame and "Start over" in the report. Ask even when nothing was entered (DD-05).
+5. Place "Start over" in the report. Cancel is already in the wizard. Ask even when nothing was entered (DD-05).
 6. Add Start over, with the same confirmation, to the error boundary for a repeated failure ([TDR-05](../../TDRs/TDR-05-validation-with-zod-and-error-handling.md)). It removes the stored session through a function from `context/` and reloads.
 
 ## Documentation Impact
 
 | Document | Classification | Reason |
 | --- | --- | --- |
-| [Colors](../design-system/colors.md) | Blocked — Requires Clarification or Approval | The hover text of a Destructive button needs a color that no token provides (OQ-28) |
+| [Colors](../design-system/colors.md) | No Change Required | OQ-28 was decided, and the token is defined |
 | [Session behavior](../../PRDs/workflows-and-report.md#session-behavior) | No Change Required | Behavior is defined |
 
-**Approved changes made:** On 2026-12-13: OQ-28 recorded as open in the decisions and the design decisions.
+**Approved changes made:** On 2026-12-13: OQ-28 recorded as open in the decisions and the design decisions, and later decided. The dialog and Cancel moved to T016.
 
 **Source revision:** Git history not available; reviewed on 2026-12-13.
 
@@ -47,14 +47,14 @@ It protects against accidental loss (UX-01) and lets a freelancer clear private 
 - **Roles and jobs:** ROLE-01, JTBD-07
 - **Stories and criteria:** US-12; AC-18.9
 - **Requirements:** FR-06, NFR-04, NFR-06
-- **Decisions:** UX-01, OQ-07, OQ-28 (open), DD-05, [TDR-04](../../TDRs/TDR-04-state-with-context-usereducer-and-session-storage.md), [TDR-05](../../TDRs/TDR-05-validation-with-zod-and-error-handling.md)
+- **Decisions:** UX-01, OQ-07, OQ-28, DD-05, [TDR-04](../../TDRs/TDR-04-state-with-context-usereducer-and-session-storage.md), [TDR-05](../../TDRs/TDR-05-validation-with-zod-and-error-handling.md)
 - **Design System:** [Components](../design-system/components.md), [Colors](../design-system/colors.md), [Accessibility and review](../design-system/accessibility-and-review.md)
 - **Engineering Standards:** [Reliability and security](../engineering-standards/reliability-and-security.md)
 
 ## Dependencies
 
 - [T010](T010-financial-report.md): provides the report and editing, where both actions also apply
-- Blocking decision: OQ-28, the text color of a Destructive button on hover.
+- [T016](T016-full-screen-wizard.md): provides the dialog, the Destructive button, and Cancel
 
 ## Acceptance Criteria
 
@@ -84,6 +84,4 @@ Follow the [testing standards](../engineering-standards/testing.md).
 
 ## Open Questions
 
-**Blocking:** **OQ-28:** What color is the text of a Destructive button on hover? The Design System asks for Surface color in Light and Background color in Dark, but also forbids components from checking the theme. *Option A, recommended:* add a Destructive Foreground token with these existing values (`#FFFFFF` and `#101918`). *Option B:* use Primary Foreground, which avoids a new token but uses it for another purpose and needs a contrast check. *Option C:* define another hover style. The product owner decides.
-
-**Non-blocking:** None.
+There are no open questions.

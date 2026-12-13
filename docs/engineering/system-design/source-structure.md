@@ -29,7 +29,7 @@ src/
 ├── components/
 │   ├── ui/                  shadcn/ui components, customized with design tokens
 │   ├── layout/              Header with wordmark and theme switch; error boundary
-│   ├── wizard/              Progress, three steps, cancel dialog
+│   ├── wizard/              Progress, three steps, close button with the cancel dialog
 │   ├── report/              Report sections, charts, and the export version
 │   └── simulator/           Simulated offer, comparison, and reset
 ├── pages/                   HomePage, WizardPage, ReportPage
