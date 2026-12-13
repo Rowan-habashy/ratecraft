@@ -44,11 +44,16 @@ export function formatTargetAchievement(percent: Decimal): string {
   return `${getSign(percent)}${formatAbsolute(percent, ACHIEVEMENT_DECIMAL_PLACES)}%`;
 }
 
+/** For a number that the user can enter, which is never negative. It is shown without rounding. */
+export function formatNumber(value: Decimal): string {
+  return formatAbsolute(value);
+}
+
 /** For a percentage that the user entered. */
 export function formatPercent(percent: Decimal): string {
-  return `${formatAbsolute(percent)}%`;
+  return `${formatNumber(percent)}%`;
 }
 
 export function formatHours(hours: Decimal): string {
-  return `${formatAbsolute(hours)} ${hours.equals("1") ? "hour" : "hours"}`;
+  return `${formatNumber(hours)} ${hours.equals("1") ? "hour" : "hours"}`;
 }
