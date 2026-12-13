@@ -88,7 +88,7 @@ Privacy is the main promise of RateCraft (US-16), and a missed browser or keyboa
 | 5 | Complete the journey both ways | Manual |
 | 6 | Manual review, screen reader, and scan of every screen | Manual |
 | 7 | Performance recording of the production build on a typical laptop | Manual |
-| 8 | Switch on each screen, with a dialog and messages open | Component, Manual |
+| 8 | Switch on each screen, with a dialog and messages open. In the wizard, which has no theme switch (OQ-33), change the device setting | Component, Manual |
 | 9 | `npm audit`, with an assessment of each finding | Manual |
 | 10 | Compare the coverage table with test names and records | Manual |
 | 11 | The review checklist and all final checks are confirmed at finalization | Manual |

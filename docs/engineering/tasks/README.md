@@ -19,10 +19,11 @@ The planned work for RateCraft, its order, and which task satisfies each accepta
 | T009 | [Build the project and offer steps](T009-project-and-offer-steps.md) | Price a project and evaluate an optional offer in steps 2 and 3 | Planned | T008 |
 | T010 | [Build the financial report and editing](T010-financial-report.md) | Show the complete result, with or without an offer, and let the user correct it | Blocked | T009 |
 | T011 | [Add charts and target achievement to the report](T011-report-charts.md) | Visualize price, offer, earnings, and progress toward the target | Planned | T010, T004 |
-| T012 | [Add cancel and start over with confirmation](T012-cancel-and-start-over.md) | Let users discard their work safely and completely | Blocked | T010 |
+| T012 | [Add cancel and start over with confirmation](T012-cancel-and-start-over.md) | Let users discard their work safely and completely | Planned | T010, T016 |
 | T013 | [Build the negotiation simulator](T013-negotiation-simulator.md) | Evaluate other offers beside the original without changing it | Planned | T011 |
 | T014 | [Export the report as a PDF](T014-pdf-export.md) | Download the complete report, created on the device | Planned | T004, T013 |
 | T015 | [Verify the complete application for release](T015-release-verification.md) | Prove privacy, browser support, accessibility, and speed on the finished product | Planned | T012, T014 |
+| T016 | [Give the wizard its own full-screen layout](T016-full-screen-wizard.md) | Remove distractions from the wizard, and let users leave it safely | In Progress | T008 |
 
 Statuses: Planned, Blocked, Ready, In Progress, Completed, Superseded.
 
@@ -38,6 +39,8 @@ flowchart TB
   T006 --> T007[T007 Session]
   T003 --> T007
   T007 --> T008[T008 Home and step 1]
+  T008 --> T016[T016 Full-screen wizard]
+  T016 --> T012
   T008 --> T009[T009 Steps 2 and 3]
   T009 --> T010[T010 Report]
   T010 --> T011[T011 Charts]
@@ -50,7 +53,7 @@ flowchart TB
   T014 --> T015
 ```
 
-Recommended order: the identifiers, one after another. Some dependencies that follow from others are left out of the diagram.
+Recommended order: the identifiers, one after another, with [T016](T016-full-screen-wizard.md) before [T009](T009-project-and-offer-steps.md). Some dependencies that follow from others are left out of the diagram.
 
 - [T004](T004-verify-pdf-capture.md) comes early on purpose: it tests the riskiest decision before the report is built on it.
 - [T003](T003-design-foundation-and-themes.md) and [T005](T005-financial-calculations.md) do not depend on each other and could be done at the same time. So could [T011](T011-report-charts.md) and [T012](T012-cancel-and-start-over.md).
@@ -60,7 +63,6 @@ Recommended order: the identifiers, one after another. Some dependencies that fo
 
 | Decision | Blocks | Recorded in |
 | --- | --- | --- |
-| OQ-28: text color of a Destructive button on hover | [T012](T012-cancel-and-start-over.md) | [Decisions](../../PRDs/decisions.md#still-open) |
 | OQ-29: creation date of the report | [T010](T010-financial-report.md) | [Decisions](../../PRDs/decisions.md#still-open) |
 
 Work up to [T009](T009-project-and-offer-steps.md) is not affected.
@@ -82,7 +84,7 @@ Each of the 137 acceptance criteria belongs to exactly one task, the one after w
 | US-09 Be guided through the calculation | [T008](T008-home-page-and-wizard-start.md): .1; [T009](T009-project-and-offer-steps.md): .2, .4 to .6; [T010](T010-financial-report.md): .3 | T010 |
 | US-10 Be protected from invalid inputs | [T006](T006-input-validation.md): .1 to .11; [T009](T009-project-and-offer-steps.md): .12 to .15 | T009 |
 | US-11 Recover a session after refresh | [T008](T008-home-page-and-wizard-start.md): .3, .4; [T009](T009-project-and-offer-steps.md): .1, .5; [T013](T013-negotiation-simulator.md): .2 | T013 |
-| US-12 Cancel or start over safely | [T012](T012-cancel-and-start-over.md): .1 to .6 | T012 |
+| US-12 Cancel or start over safely | [T016](T016-full-screen-wizard.md): .1, .2; [T012](T012-cancel-and-start-over.md): .3 to .6 | T012 |
 | US-13 Understand the full financial picture | [T010](T010-financial-report.md): .8; [T011](T011-report-charts.md): .1 to .7, .9 | T011 |
 | US-14 Simulate alternative offers | [T013](T013-negotiation-simulator.md): .1 to .9 | T013 |
 | US-15 Export the report as a PDF | [T014](T014-pdf-export.md): .1 to .12 | T014 |
@@ -99,7 +101,7 @@ A story becomes "Implemented" only after all of its criteria are verified.
 | FR-03 Net earnings | [T005](T005-financial-calculations.md), [T009](T009-project-and-offer-steps.md), [T010](T010-financial-report.md) |
 | FR-04 Recommendation | [T005](T005-financial-calculations.md), [T009](T009-project-and-offer-steps.md) |
 | FR-05 Minimum counteroffer | [T005](T005-financial-calculations.md), [T009](T009-project-and-offer-steps.md), [T010](T010-financial-report.md) |
-| FR-06 Guided experience | [T003](T003-design-foundation-and-themes.md), [T006](T006-input-validation.md), [T007](T007-session-state-and-recovery.md), [T008](T008-home-page-and-wizard-start.md), [T009](T009-project-and-offer-steps.md), [T010](T010-financial-report.md), [T012](T012-cancel-and-start-over.md) |
+| FR-06 Guided experience | [T003](T003-design-foundation-and-themes.md), [T006](T006-input-validation.md), [T007](T007-session-state-and-recovery.md), [T008](T008-home-page-and-wizard-start.md), [T009](T009-project-and-offer-steps.md), [T010](T010-financial-report.md), [T012](T012-cancel-and-start-over.md), [T016](T016-full-screen-wizard.md) |
 | FR-07 Report | [T010](T010-financial-report.md), [T011](T011-report-charts.md) |
 | FR-08 Simulator | [T007](T007-session-state-and-recovery.md), [T013](T013-negotiation-simulator.md) |
 | FR-09 PDF export | [T004](T004-verify-pdf-capture.md), [T014](T014-pdf-export.md) |

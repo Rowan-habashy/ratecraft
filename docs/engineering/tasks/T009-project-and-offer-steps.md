@@ -19,7 +19,7 @@ After the hourly rate, freelancers need a project price they can justify and a c
 **Out of scope**
 
 - The report that opens after step 3: [T010](T010-financial-report.md)
-- Cancel: [T012](T012-cancel-and-start-over.md)
+- Cancel: [T016](T016-full-screen-wizard.md)
 
 ## Why
 

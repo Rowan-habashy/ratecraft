@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 
 import { Header } from "@/components/layout/Header";
 import { SessionNotices } from "@/components/layout/SessionNotices";
+import { CloseWizard } from "@/components/wizard/CloseWizard";
 import { WIZARD_STEP_NAMES } from "@/constants/wizard-steps";
 import { cn } from "@/helpers/class-names";
 import { useSession } from "@/hooks/useSession";
@@ -33,11 +34,17 @@ export function App() {
 
   return (
     <>
-      <Header />
+      {screen === "home" ? (
+        <Header />
+      ) : (
+        <header className="flex justify-end px-page-edge pt-3">
+          <CloseWizard />
+        </header>
+      )}
       <main
         className={cn(
-          "mx-auto px-page-edge py-section",
-          screen === "home" ? "max-w-content" : "max-w-form",
+          "mx-auto px-page-edge pb-section",
+          screen === "home" ? "max-w-content pt-section" : "max-w-form pt-4",
         )}
       >
         <SessionNotices

@@ -14,7 +14,7 @@
 | Saving | Only the choice is kept, in Local Storage. It contains no financial or personal data (OQ-13) |
 | Missing or unknown saved value | System |
 | Storage blocked | The choice works until the page is closed |
-| Location | Theme switch in the header of every screen, including the wizard |
+| Location | Theme switch in the header of every screen except the wizard, which has no header (OQ-33) |
 | Effect on work | None: inputs, results, simulation, focus, and scroll position do not change |
 | Cancel or Start over | Does not change the theme |
 
