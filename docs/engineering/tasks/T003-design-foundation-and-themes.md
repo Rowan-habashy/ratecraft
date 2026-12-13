@@ -1,6 +1,6 @@
 # T003 — Build the design foundation and themes
 
-**Status:** In Progress
+**Status:** Completed
 
 ## What
 
@@ -79,7 +79,7 @@ Every screen depends on these values. Adding the Dark theme later would mean rev
 - [x] **7.** Every contrast pair used here meets the verified values in both themes, and disabled, hover, pressed, and focus states match the Design System.
 - [x] **8.** The theme switch works by keyboard, announces the selected option, and the header fits at 360 px and at 200% text size.
 - [x] **9.** An unexpected rendering error shows an explanation and a working reload, without a technical message.
-- [ ] **10.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
+- [x] **10.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
 
 ## Testing and Verification
 
@@ -329,6 +329,17 @@ The owner was asked to perform these checks on their own computer, and reported 
 **Next action:** the owner performs the three checks, and CR-001 can be fixed at the same time. Then a short re-review.
 
 ## Finalization Record
+
+### 2026-12-13 — FINALIZED
+
+**Acceptance criteria:** 1 to 9 Passed, as recorded in the entry below. 10 Passed: the Definition of Done is confirmed here.
+
+**Pull request:** [3](https://github.com/Rowan-habashy/ratecraft/pull/3), merged on 2026-12-13 with the owner's approval as `628c99a`. The merge added no other change.
+**Preview:** https://ratecraft-git-feat-t003-design-40a7b6-rowans-projects-7a8d847a.vercel.app, for `9ab0366`; successful. Light, Dark, and System work at 360 px, and Dark is kept after a reload.
+**Production:** https://ratecraft-one.vercel.app, deployed from `628c99a`. The page requests the same script and style file names as the verified build. All three themes work at 360 px, Dark is kept after a reload, Inter is available, and the console shows no errors.
+**Definition of Done:** DOD-01, DOD-03 to DOD-16, and DOD-18 passed. Not applicable: DOD-02 (no financial logic) and DOD-17 (no story completed).
+**Story status:** US-18 stays "Not implemented". AC-18.3, AC-18.6, AC-18.7, and AC-18.9 belong to T012, T013, and T015.
+**Follow-ups:** the grooming of T012 must add installing `radix-ui`.
 
 ### 2026-12-13 — READY_FOR_PR
 
