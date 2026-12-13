@@ -48,7 +48,7 @@ Unless a criterion says otherwise, it uses these inputs and results.
 
 As a Beginner Freelancer, I want to calculate the hourly rate my goals require, so that I can charge enough to cover my expenses and reach my income.
 
-**Role:** ROLE-01 · **Job:** JTBD-01 · **Requirements:** FR-01 · **Rules:** BR-01, BR-02 · **Status:** Not implemented
+**Role:** ROLE-01 · **Job:** JTBD-01 · **Requirements:** FR-01 · **Rules:** BR-01, BR-02 · **Status:** Implemented
 
 - **AC-01.1 (both results):** Given the reference inputs for step 1, when they are valid, then target hourly earnings of **$45.83** and a minimum gross hourly rate of **$50.93** are both shown.
 - **AC-01.2 (meaning of the target):** Given the results are shown, when the user reads the target, then its description states that it is after commission and before taxes, and that it must cover monthly business expenses as well as income.
