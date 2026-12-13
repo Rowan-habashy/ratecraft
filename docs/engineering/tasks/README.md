@@ -10,7 +10,7 @@ The planned work for RateCraft, its order, and which task satisfies each accepta
 | --- | --- | --- | --- | --- |
 | T001 | [Initialize the base React application](T001-initialize-base-application.md) | Create the project with approved tools, folders, and one command for all checks | Completed | None |
 | T002 | [Set up the GitHub repository and Vercel hosting](T002-publish-repository-and-hosting.md) | Create the public repository, first commit, and automatic deployments | Completed | T001 |
-| T003 | [Build the design foundation and themes](T003-design-foundation-and-themes.md) | Add tokens, Inter, basic components, page shell, and the theme switch | Planned | T002 |
+| T003 | [Build the design foundation and themes](T003-design-foundation-and-themes.md) | Add tokens, Inter, basic components, page shell, and the theme switch | In Progress | T002 |
 | T004 | [Verify PDF capture in all supported browsers](T004-verify-pdf-capture.md) | Prove the riskiest technical decision before the full report is built | Planned | T002, T003 |
 | T005 | [Implement financial calculations and recommendations](T005-financial-calculations.md) | Build and prove every formula, rounding rule, and recommendation as pure functions | Planned | T002 |
 | T006 | [Implement input validation](T006-input-validation.md) | Turn typed text into valid values or clear errors, using shared limits | Planned | T005 |

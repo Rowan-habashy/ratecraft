@@ -4,6 +4,8 @@ import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 
 import { App } from "@/App";
+import { ErrorBoundary } from "@/components/layout/ErrorBoundary";
+import { ThemeProvider } from "@/context/ThemeProvider";
 
 const rootElement = document.getElementById("root");
 
@@ -13,6 +15,10 @@ if (!rootElement) {
 
 createRoot(rootElement).render(
   <StrictMode>
-    <App />
+    <ErrorBoundary>
+      <ThemeProvider>
+        <App />
+      </ThemeProvider>
+    </ErrorBoundary>
   </StrictMode>,
 );

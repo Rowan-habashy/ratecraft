@@ -1,0 +1,244 @@
+/*
+ * The only place where colors, sizes, shadows, and timing are defined.
+ * Values and their meaning: docs/engineering/design-system/.
+ */
+
+/* Light is the default. A part of the page marked as light stays Light in either theme, as the PDF needs. */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+
+  --background: #f8f7f2;
+  --surface: #ffffff;
+  --foreground: #102a2a;
+  --muted-foreground: #5b6b80;
+  --border: #e2e8f0;
+  --input-border: #7a8a99;
+  --hover: #f1f5f3;
+  --focus: #0f766e;
+  --disabled-text: #94a3b8;
+
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --primary-hover: #115e59;
+  --primary-active: #134e4a;
+  --primary-tint: #e3f2ef;
+
+  --success: #047857;
+  --success-tint: #e8f5ef;
+  --warning: #b45309;
+  --warning-tint: #fdf3e3;
+  --destructive: #c81e1e;
+  --destructive-tint: #fdecec;
+  --information: #1d4ed8;
+  --information-tint: #eaf0fe;
+
+  --chart-labor: #0d9488;
+  --chart-contingency: #7c3aed;
+  --chart-expenses: #d97706;
+  --chart-commission: #db2777;
+  --chart-net: #2563eb;
+
+  --overlay: rgb(0 0 0 / 50%);
+  --elevation-card: 0 1px 2px rgb(0 0 0 / 5%);
+  --elevation-raised: 0 8px 24px rgb(0 0 0 / 12%);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --background: #101918;
+  --surface: #1b2927;
+  --foreground: #f1f5f9;
+  --muted-foreground: #94a3b8;
+  --border: #334743;
+  --input-border: #6f8a84;
+  --hover: #243532;
+  --focus: #5eead4;
+  --disabled-text: #64807a;
+
+  --primary: #5eead4;
+  --primary-foreground: #102a2a;
+  --primary-hover: #99f6e4;
+  --primary-active: #2dd4bf;
+  --primary-tint: #1a3a35;
+
+  --success: #34d399;
+  --success-tint: #14382d;
+  --warning: #fbbf24;
+  --warning-tint: #3a2f14;
+  --destructive: #f87171;
+  --destructive-tint: #42211f;
+  --information: #60a5fa;
+  --information-tint: #1a2e4d;
+
+  --chart-labor: #1fa899;
+  --chart-contingency: #8e77e0;
+  --chart-expenses: #cc7a29;
+  --chart-commission: #db5c93;
+  --chart-net: #3d8bd4;
+
+  --overlay: rgb(0 0 0 / 60%);
+  --elevation-card: 0 0 rgb(0 0 0 / 0%);
+  --elevation-raised: 0 8px 24px rgb(0 0 0 / 40%);
+}
+
+/* Values that depend on the width of the screen. They start small and grow from 640 px and 1024 px. */
+:root {
+  --display-size: 1.875rem;
+  --display-line: 2.25rem;
+  --page-title-size: 1.5rem;
+  --page-title-line: 2rem;
+  --page-edge: 1rem;
+  --card-space: 1rem;
+  --section-space: 2rem;
+
+  --motion-fast: 150ms;
+  --motion-standard: 200ms;
+}
+
+@media (width >= 40rem) {
+  :root {
+    --display-size: 2.25rem;
+    --display-line: 2.5rem;
+    --page-title-size: 1.875rem;
+    --page-title-line: 2.25rem;
+    --page-edge: 1.5rem;
+    --card-space: 1.5rem;
+    --section-space: 3rem;
+  }
+}
+
+@media (width >= 64rem) {
+  :root {
+    --page-edge: 2rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-standard: 0ms;
+  }
+}
+
+/*
+ * Names that classes can use. "initial" removes Tailwind's own values, so only these exist.
+ * "inline" makes a class read the value where it is used, which a part marked as light depends on.
+ * New names for text, spacing, corners, or shadows must also be added to helpers/class-names.ts.
+ */
+@theme inline {
+  --color-*: initial;
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-foreground: var(--foreground);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input-border: var(--input-border);
+  --color-hover: var(--hover);
+  --color-focus: var(--focus);
+  --color-disabled-text: var(--disabled-text);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-tint: var(--primary-tint);
+  --color-success: var(--success);
+  --color-success-tint: var(--success-tint);
+  --color-warning: var(--warning);
+  --color-warning-tint: var(--warning-tint);
+  --color-destructive: var(--destructive);
+  --color-destructive-tint: var(--destructive-tint);
+  --color-information: var(--information);
+  --color-information-tint: var(--information-tint);
+  --color-chart-labor: var(--chart-labor);
+  --color-chart-contingency: var(--chart-contingency);
+  --color-chart-expenses: var(--chart-expenses);
+  --color-chart-commission: var(--chart-commission);
+  --color-chart-net: var(--chart-net);
+  --color-overlay: var(--overlay);
+
+  /* Names that shadcn/ui components expect. */
+  --color-card: var(--surface);
+  --color-card-foreground: var(--foreground);
+  --color-popover: var(--surface);
+  --color-popover-foreground: var(--foreground);
+  --color-secondary: var(--surface);
+  --color-secondary-foreground: var(--foreground);
+  --color-muted: var(--hover);
+  --color-accent: var(--hover);
+  --color-accent-foreground: var(--foreground);
+  --color-input: var(--input-border);
+  --color-ring: var(--focus);
+  --color-chart-1: var(--chart-labor);
+  --color-chart-2: var(--chart-contingency);
+  --color-chart-3: var(--chart-expenses);
+  --color-chart-4: var(--chart-commission);
+  --color-chart-5: var(--chart-net);
+
+  --font-sans: "Inter", system-ui, sans-serif;
+
+  --text-*: initial;
+  --text-display: var(--display-size);
+  --text-display--line-height: var(--display-line);
+  --text-display--font-weight: 700;
+  --text-page-title: var(--page-title-size);
+  --text-page-title--line-height: var(--page-title-line);
+  --text-page-title--font-weight: 600;
+  --text-key-amount: var(--page-title-size);
+  --text-key-amount--line-height: var(--page-title-line);
+  --text-key-amount--font-weight: 600;
+  --text-section-title: 1.25rem;
+  --text-section-title--line-height: 1.75rem;
+  --text-section-title--font-weight: 600;
+  --text-card-title: 1rem;
+  --text-card-title--line-height: 1.5rem;
+  --text-card-title--font-weight: 600;
+  --text-body: 1rem;
+  --text-body--line-height: 1.5rem;
+  --text-body--font-weight: 400;
+  --text-label: 0.875rem;
+  --text-label--line-height: 1.25rem;
+  --text-label--font-weight: 500;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.25rem;
+  --text-small--font-weight: 400;
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1rem;
+  --text-caption--font-weight: 400;
+
+  /* A number is a multiple of 4 px. Only the steps of the approved scale exist. */
+  --spacing: initial;
+  --spacing-0: 0;
+  --spacing-1: 0.25rem;
+  --spacing-2: 0.5rem;
+  --spacing-3: 0.75rem;
+  --spacing-4: 1rem;
+  --spacing-6: 1.5rem;
+  --spacing-8: 2rem;
+  --spacing-12: 3rem;
+  --spacing-16: 4rem;
+  --spacing-control: 2.75rem;
+  --spacing-icon-small: 1rem;
+  --spacing-icon: 1.25rem;
+  --spacing-icon-status: 1.5rem;
+  --spacing-page-edge: var(--page-edge);
+  --spacing-card: var(--card-space);
+  --spacing-section: var(--section-space);
+
+  --container-*: initial;
+  --container-content: 70rem;
+  --container-form: 40rem;
+  --container-text: 70ch;
+
+  --radius-*: initial;
+  --radius-control: 0.5rem;
+  --radius-card: 0.75rem;
+
+  --shadow-*: initial;
+  --shadow-card: var(--elevation-card);
+  --shadow-raised: var(--elevation-raised);
+
+  --default-transition-duration: var(--motion-fast);
+  --default-transition-timing-function: ease-out;
+}

@@ -8,6 +8,8 @@ export default defineConfig({
   test: {
     environment: "jsdom",
     setupFiles: "./src/tests/setup/setup-tests.ts",
+    // Style sheets are empty in tests by default. Tests of the design tokens need the real ones.
+    css: { include: /src\/styles\// },
     coverage: {
       provider: "v8",
       // Lists every application file, so files that no test loads are measured too.
