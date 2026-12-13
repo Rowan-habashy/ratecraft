@@ -4,6 +4,7 @@ import { createDecimal, divide } from "@/helpers/decimal";
 import {
   formatHours,
   formatMoney,
+  formatNumber,
   formatPercent,
   formatTargetAchievement,
   formatTargetHourlyEarnings,
@@ -55,4 +56,9 @@ test.each([
   ["1.00", "1 hour"],
 ])("formats %s hours as %s", (hours, expected) => {
   expect(formatHours(createDecimal(hours))).toBe(expected);
+});
+
+test("formats a number without a unit and without rounding", () => {
+  expect(formatNumber(createDecimal("10000"))).toBe("10,000");
+  expect(formatNumber(createDecimal("0.01"))).toBe("0.01");
 });
