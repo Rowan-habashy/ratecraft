@@ -5,6 +5,7 @@ import { createRoot } from "react-dom/client";
 
 import { App } from "@/App";
 import { ErrorBoundary } from "@/components/layout/ErrorBoundary";
+import { SessionProvider } from "@/context/SessionProvider";
 import { ThemeProvider } from "@/context/ThemeProvider";
 
 const rootElement = document.getElementById("root");
@@ -17,7 +18,9 @@ createRoot(rootElement).render(
   <StrictMode>
     <ErrorBoundary>
       <ThemeProvider>
-        <App />
+        <SessionProvider>
+          <App />
+        </SessionProvider>
       </ThemeProvider>
     </ErrorBoundary>
   </StrictMode>,
