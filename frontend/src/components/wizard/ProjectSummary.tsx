@@ -1,13 +1,12 @@
 import type { ReactNode } from "react";
 
+import { LowPriceWarning } from "@/components/report/LowPriceWarning";
 import { PriceBreakdown } from "@/components/report/PriceBreakdown";
 import { KeyAmount } from "@/components/ui/key-amount";
-import { Message } from "@/components/ui/message";
 import { StepResults } from "@/components/wizard/StepResults";
+import { LOW_PRICE_TITLE } from "@/constants/warning-titles";
 import { formatMoney } from "@/helpers/formatting";
 import type { PricingInputs, PricingResults } from "@/types/financial";
-
-const PRICE_WARNING = "This price is below your minimum acceptable offer";
 
 interface ProjectSummaryProps {
   /** Undefined while an input is missing or invalid, like the results. */
@@ -22,7 +21,7 @@ function describePricing(pricing: PricingResults): string {
   return [
     `Estimated project price: ${formatMoney(pricing.estimatedProjectPrice)}.`,
     `Minimum acceptable offer: ${formatMoney(pricing.minimumAcceptableOffer)}.`,
-    pricing.isPriceBelowMinimumOffer && `Warning: ${PRICE_WARNING}.`,
+    pricing.isPriceBelowMinimumOffer && `Warning: ${LOW_PRICE_TITLE}.`,
   ]
     .filter(Boolean)
     .join(" ");
@@ -49,18 +48,7 @@ export function ProjectSummary({
         <>
           <PriceBreakdown inputs={pricingInputs} pricing={pricing} />
           {pricing.isPriceBelowMinimumOffer && (
-            <Message
-              variant="warning"
-              title={PRICE_WARNING}
-              isAnnounced={false}
-            >
-              <p>
-                The estimated price is{" "}
-                {formatMoney(pricing.estimatedProjectPrice)}, but you need at
-                least {formatMoney(pricing.minimumAcceptableOffer)} to meet your
-                target.
-              </p>
-            </Message>
+            <LowPriceWarning pricing={pricing} />
           )}
           <KeyAmount
             label="Minimum acceptable offer"

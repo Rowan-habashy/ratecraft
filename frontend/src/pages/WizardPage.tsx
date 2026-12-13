@@ -26,7 +26,7 @@ interface WizardPageProps {
 }
 
 export function WizardPage({ step, titleRef }: WizardPageProps) {
-  const { inputs } = useSession().session;
+  const { inputs, isOpenedFromReport } = useSession().session;
   const { dispatch } = useSessionDispatch();
   const errors = useStepErrors(step);
   const { rates, lowRate, pricingInputs, pricing, originalOffer } =
@@ -37,7 +37,13 @@ export function WizardPage({ step, titleRef }: WizardPageProps) {
     errors,
     onInputChange: (name, text) =>
       dispatch({ type: "input-changed", name, text }),
-    onContinue: () => dispatch({ type: "continued" }),
+    onContinue:
+      isOpenedFromReport && step === "step-3"
+        ? undefined
+        : () => dispatch({ type: "continued" }),
+    onUpdateReport: isOpenedFromReport
+      ? () => dispatch({ type: "report-updated" })
+      : undefined,
   };
   const onBack = () => dispatch({ type: "went-back" });
 

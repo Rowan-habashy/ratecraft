@@ -118,6 +118,16 @@ export function calculatePricingResults(inputs: PricingInputs): PricingResults {
   };
 }
 
+/** What the customer would have to add to reach the minimum (AC-07.5). Undefined when nothing is missing. */
+export function calculateMissingAmount(
+  offer: Decimal,
+  minimumAcceptableOffer: Decimal,
+): Decimal | undefined {
+  return offer.lessThan(minimumAcceptableOffer)
+    ? minimumAcceptableOffer.minus(offer)
+    : undefined;
+}
+
 /** Used for the original offer and, unchanged, for a simulated one (BR-17). */
 export function calculateOfferResults(
   inputs: PricingInputs,

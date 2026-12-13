@@ -39,7 +39,7 @@ The PDF is the only lasting record (JTBD-07). It must be complete and correctly 
 | Document | Classification | Reason |
 | --- | --- | --- |
 | [PDF export](../system-design/pdf-export.md) | No Change Required | The workflow is defined; its settings are recorded by T004 |
-| [Report and PDF content](../../PRDs/workflows-and-report.md#report-and-pdf-content) | No Change Required | PDF content is defined. The date follows OQ-29 through T010 |
+| [Report and PDF content](../../PRDs/workflows-and-report.md#report-and-pdf-content) | No Change Required | PDF content is defined. The date is the day of export (OQ-29) |
 | [Themes and PDF](../design-system/themes-and-pdf.md) | No Change Required | Appearance is defined |
 
 **Approved changes made:** None. The existing approved documentation supports this task.

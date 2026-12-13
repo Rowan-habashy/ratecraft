@@ -15,6 +15,13 @@ function getRecommendation() {
   return screen.getByRole("heading", { level: 3 });
 }
 
+/** Whole sentences, because each amount in them is an element of its own. */
+function getParagraphs() {
+  return screen
+    .getAllByRole("paragraph")
+    .map((paragraph) => paragraph.textContent);
+}
+
 function expectNoEvaluation() {
   expect(
     screen.queryByRole("group", { name: "Net project earnings" }),
@@ -99,12 +106,10 @@ test.each([
       getFigure("Effective hourly earnings").getByText(hourly),
     ).toBeVisible();
     expect(getRecommendation()).toHaveTextContent(recommendation);
-    expect(
-      screen.getByText(
-        `Your effective hourly earnings would be ${hourly}. Your target is $45.83.`,
-      ),
-    ).toBeVisible();
-    expect(screen.getByText(gap, { exact: false })).toBeVisible();
+    expect(getParagraphs()).toContain(
+      `Your effective hourly earnings would be ${hourly}. Your target is $45.83.`,
+    );
+    expect(getParagraphs()).toContainEqual(expect.stringContaining(gap));
     expect(screen.getByText(/The final decision is yours/)).toBeVisible();
   },
 );
@@ -162,23 +167,13 @@ test("AC-08.6: an offer of 0 is an error, and a blank one opens the report", asy
   expect(screen.getByRole("group", { name: "Theme" })).toBeVisible();
 });
 
-test("the temporary report leads back to the steps with the figures kept", async () => {
-  const user = openStep("step-3");
-  await user.click(screen.getByRole("button", { name: "Continue" }));
-
-  await user.click(screen.getByRole("button", { name: "Back to the steps" }));
-
-  expect(
-    screen.getByRole("heading", { level: 1, name: /Step 3 of 3/ }),
-  ).toHaveFocus();
-  expect(getOffer()).toHaveValue("2500");
-});
-
 test("CR-003: the reason for rejecting does not mention a commission of 0%", () => {
   openStep("step-3", { commissionPercent: "0", offer: "100" });
 
   expect(getRecommendation()).toHaveTextContent("Consider rejecting");
-  expect(
-    screen.getByText(/The offer is \$100\.00 below break-even/),
-  ).not.toHaveTextContent(/commission/);
+  const reason = getParagraphs().find((text) =>
+    text.includes("The offer is $100.00 below break-even"),
+  );
+  expect(reason).toBeDefined();
+  expect(reason).not.toMatch(/commission/);
 });

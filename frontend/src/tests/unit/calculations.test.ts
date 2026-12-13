@@ -1,6 +1,7 @@
 import { expect, test } from "vitest";
 
 import {
+  calculateMissingAmount,
   calculateOfferResults,
   calculatePricingResults,
   calculateRateResults,
@@ -251,4 +252,19 @@ test("TDR-03 stops when billable or project hours are zero", () => {
   expect(() => getOfferAmounts("2500", { projectHours: "0" })).toThrow(
     "divided by zero",
   );
+});
+
+test.each([
+  ["2000", "259.26"],
+  ["200", "2059.26"],
+  ["2259.25", "0.01"],
+  ["2259.26", undefined],
+  ["2500", undefined],
+])("AC-07.5 an offer of %s misses %s", (offer, missing) => {
+  const amount = calculateMissingAmount(
+    createDecimal(offer),
+    createDecimal("2259.26"),
+  );
+
+  expect(amount?.toFixed(2)).toBe(missing);
 });

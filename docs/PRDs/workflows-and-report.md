@@ -37,7 +37,7 @@ stateDiagram-v2
   Report --> Home: Start over confirmed
 ```
 
-"Update report" appears only when a step was opened from the report. In step 3 it replaces Continue.
+"Update report" appears only when a step was opened from the report. It is the main action there (OQ-34). In steps 1 and 2, Continue stays beside it as a secondary action; in step 3 it replaces Continue.
 
 ## Session behavior
 
@@ -62,6 +62,8 @@ Approved as OQ-26. A figure appears only when every input it needs is valid (INV
 All other results appear in the report sections below the cards.
 
 ## Report and PDF content
+
+The creation date is the device's current date when the report is shown or exported (OQ-29).
 
 | Content | Offer report | Pricing-only | In the PDF |
 | --- | --- | --- | --- |
