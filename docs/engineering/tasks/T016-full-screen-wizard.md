@@ -1,6 +1,6 @@
 # T016 — Give the wizard its own full-screen layout
 
-**Status:** In Progress
+**Status:** Completed
 
 ## What
 
@@ -68,7 +68,7 @@ A focused screen helps a freelancer finish (FR-06). Without a way out, step 1 ca
 - [x] **4.** "Discard" removes the stored session and opens home with focus on its title. A new calculation starts empty, and the theme stays.
 - [x] **5.** Progress, fields, results, Continue, and Back work as before, and no file for calculations, validation, or state changes.
 - [x] **6.** Wizard and dialog meet the [interface checklist](../design-system/accessibility-and-review.md#review-checklist) in both themes.
-- [ ] **7.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
+- [x] **7.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
 
 ## Testing and Verification
 
@@ -225,6 +225,15 @@ The two open checks of criterion 6 were performed by the owner. CR-001 was corre
 **Next action:** the owner performs the two checks and accepts the missing grooming. Then a short re-review.
 
 ## Finalization Record
+
+### 2026-12-13 — FINALIZED
+
+**Pull request:** [Rowan-habashy/ratecraft#15](https://github.com/Rowan-habashy/ratecraft/pull/15), merged with the owner's approval on 2026-12-13 as `85425fe`
+**Preview:** <https://ratecraft-git-feat-t016-full-sc-b730dc-rowans-projects-7a8d847a.vercel.app>, commit `4a8234b`: header on home only, both results, Continue and Back, the dialog, Keep working, and Discard correct at 360 px in Dark
+**Production:** <https://ratecraft-one.vercel.app>, deployment of `85425fe` succeeded. It serves the same files as the reviewed build. The checks of the preview were repeated with the same results; no console errors
+**Definition of Done:** all checks passed
+**Story status:** none changed. US-12 needs [T012](T012-cancel-and-start-over.md)
+**Follow-ups:** CR-002, whether the close button stays visible in long steps, is for the owner to decide
 
 ### 2026-12-13 — READY_FOR_PR
 
