@@ -1,0 +1,24 @@
+# Dependencies
+node_modules
+
+# Build and test output
+dist
+coverage
+*.local
+*.tsbuildinfo
+
+# Environment files and hosting link
+.env
+.env.*
+.vercel/
+
+# Logs
+npm-debug.log*
+
+# System and editor files
+.DS_Store
+.idea
+.vscode
+
+# Personal Claude Code settings
+.claude/settings.local.json

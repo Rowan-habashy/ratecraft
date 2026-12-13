@@ -1,0 +1,102 @@
+# Product Decisions
+
+[← PRD index](README.md)
+
+## Decisions
+
+### Approved business decisions
+
+| ID | Decision | Rationale and trade-off | Applied in |
+| --- | --- | --- | --- |
+| BD-01 | Hourly rate from goals, monthly expenses, billable hours, and commission | Based on the user's own needs, not market data | BR-01, BR-02 |
+| BD-02 | Show gross rate and target hourly earnings | Separates what is charged from what is kept; two figures need clear labels | BR-01, BR-02 |
+| BD-03 | Gross up expense recovery for commission | Otherwise the freelancer pays part of the expenses | BR-06 |
+| BD-04 | Contingency on labor only | Uncertainty is in effort; overruns in expenses are not covered | BR-05 |
+| BD-05 | Offer is optional | Pricing is useful before an offer exists; adds a second report form | BR-16 |
+| BD-06 | Deterministic recommendation rules | Explainable and testable; ignores non-financial factors | BR-13 |
+| BD-07 | Existing rate allowed, target kept | Shows whether current pricing is sustainable; needs warnings | BR-03, BR-15 |
+| BD-08 | Fractional hours, up to two decimals | Matches how time is billed | [Inputs and limits](terminology-and-inputs.md#inputs-and-limits) |
+| BD-09 | Input limits proposed and approved | Approved as OQ-03 | [Inputs and limits](terminology-and-inputs.md#inputs-and-limits) |
+| BD-10 | Minimum prices round up; actual earnings and commission round to nearest | Never undercharges and reports earnings fairly | [Business rules and formulas](financial-rules.md#business-rules-and-formulas) |
+
+### Approved experience decisions
+
+| ID | Decision | Rationale and trade-off | Applied in |
+| --- | --- | --- | --- |
+| UX-01 | Confirm before discarding inputs | Prevents accidental loss at the cost of one more step | [Session behavior](workflows-and-report.md#session-behavior) |
+| UX-02 | Recover the session with Session Storage | Survives refresh without lasting storage | [Session behavior](workflows-and-report.md#session-behavior) |
+| UX-03 | Edit the relevant step, keep other inputs, recalculate, reset simulation | Fast correction; an old simulation would mislead | [Workflows](workflows-and-report.md#workflows) |
+| UX-04 | Separate original and simulated results, with reset | Hypothetical figures cannot be mistaken for the real offer | BR-17 |
+| UX-05 | PDF has the original report and any active simulation | Complete record, clearly labeled | [Report and PDF content](workflows-and-report.md#report-and-pdf-content) |
+| UX-06 | Direct PDF download | Predictable result without print settings | [Report and PDF content](workflows-and-report.md#report-and-pdf-content) |
+
+Technical decisions TD-01 to TD-07 are recorded in the [Technical Decision Records](../TDRs/README.md).
+
+### Open questions
+
+OQ-01 to OQ-27 were approved by the product owner on 2026-12-13. **OQ-28 and OQ-29 are still open.**
+
+| ID | Question | Approved decision | Alternative not chosen |
+| --- | --- | --- | --- |
+| OQ-01 | What does the target include? | Income **and** monthly expenses, per billable hour | Income only |
+| OQ-02 | Where does rounding happen, and what decides? | Exact target; prices rounded up; exact comparisons; achievement rounded down to 0.1% | Rounding the target first, which made the estimated price fall below the minimum offer in about 23% of 200,000 random cases |
+| OQ-03 | Input limits? | [Inputs and limits](terminology-and-inputs.md#inputs-and-limits) | Tighter limits; commission up to 90% |
+| OQ-04 | One commission or one per project? | One shared rate | Project override |
+| OQ-05 | What is an existing rate? | Gross customer rate, used as entered, with warnings | Net rate, grossed up |
+| OQ-06 | What can the simulator change, and when? | Offer only; available without an offer, starting empty; in the PDF only when active | Offer required; hours and expenses too |
+| OQ-07 | Edit, cancel, and recovery? | Edits return to the report; a changed value resets the simulation; refresh restores everything; Cancel and Start over discard everything after confirmation | Cancel undoes only the edit |
+| OQ-08 | PDF libraries? | `html2canvas-pro` and `jsPDF`, section by section, US Letter | `html-to-image`; `@react-pdf/renderer` |
+| OQ-09 | Supporting packages and router? | Listed packages approved; no router | React Router |
+| OQ-10 | Quality targets? | NFR-05 to NFR-07, US number format. The original light-theme-only part was replaced by OQ-12 | Lighter targets |
+| OQ-11 | Two palette colors with too little contrast? | Darken Light Muted Foreground to `#5B6B80` and Light Destructive to `#C81E1E` | Muted only; neither |
+| OQ-12 | Which theme on a first visit? | Follow the device; options are System, Light, and Dark | Always start Light |
+| OQ-13 | Where is the theme remembered? | Local Storage, theme only; financial data stays in Session Storage | Session Storage |
+| OQ-14 | Which theme do PDFs use? | Always Light | Match the active theme |
+| OQ-15 | Additional color tokens? | Supporting and chart colors in the [Design System](../engineering/design-system/colors.md#color-tokens) | Shades of teal for charts |
+| OQ-16 | How is Inter loaded? | Font file in `assets/` | Fontsource package |
+| OQ-17 | Overall style? | Shapes, sizes, spacing, and motion in the [Design System](../engineering/design-system/README.md) | Sharper and denser; softer and rounder |
+| OQ-18 | Brand mark? | Text wordmark | Wordmark with icon; supplied logo |
+| OQ-19 | Linting and formatting tools? | ESLint with typescript-eslint and the React Hooks rules, and Prettier | Also `jsx-a11y`; Biome |
+| OQ-20 | Test coverage requirement? | 100% of branches in financial and validation logic, measured with `@vitest/coverage-v8`; no percentage elsewhere | 80% everywhere; no measurement |
+| OQ-21 | Accessibility checks beyond manual testing? | Role-based component tests, plus Lighthouse or the axe browser extension | `jest-axe` |
+| OQ-22 | Where do quality checks run? | One local command | GitHub Actions; commit hooks |
+| OQ-23 | How is the session context structured? | Separate state and dispatch contexts | One combined context |
+| OQ-24 | Use React Compiler? | No; memoize by evidence | Yes |
+| OQ-25 | Where is RateCraft kept and published? | Public GitHub repository and Vercel static hosting ([TDR-11](../TDRs/TDR-11-static-hosting-with-github-and-vercel.md)) | Private repository |
+| OQ-26 | Which figures appear in each wizard step and in the summary cards? | [Key figures](workflows-and-report.md#key-figures) | Recommendation only in the report; more summary cards |
+| OQ-27 | May one component be a class? | Yes, only the application error boundary, because React offers no other way to catch rendering errors | A further dependency |
+| OQ-30 | Where is the application in the repository? | In `frontend/`, separate from documentation and workflows, without monorepo tools | At the repository root |
+| OQ-31 | Is branch coverage alone enough for financial and validation files? | No. These files also need 100% of functions, because a formula without conditions has no branches and would pass untested. Extends OQ-20 | Branches only |
+
+#### Still open
+
+| ID | Question | Options | Recommendation |
+| --- | --- | --- | --- |
+| OQ-28 | What color is the text of a Destructive button on hover? The Design System asks for a different color in each theme, but components may not check the theme, and no token covers it | Add a Destructive Foreground token with existing colors (`#FFFFFF` Light, `#101918` Dark); use Primary Foreground instead; give the button another hover style | Add the token |
+| OQ-29 | Which date is the report's creation date? It must be shown, but no date is part of the stored session | The device's current date when the report is shown or exported, with nothing stored; the date when the report was first created, stored with the session | The current date |
+
+## Approved details
+
+Writing testable criteria required these small details. All five were approved by the product owner on 2026-12-13.
+
+| ID | Detail | Follows from |
+| --- | --- | --- |
+| DD-01 | Required fields do not default to 0; the user enters 0 | No results from missing information |
+| DD-02 | Inputs accept digits and one decimal point only: no `$`, commas, or exponents | Avoids guessing what "1,50" means |
+| DD-03 | A target below half a cent shows "less than $0.01" | Never show a misleading $0.00 |
+| DD-04 | The PDF is named `ratecraft-report-YYYY-MM-DD.pdf` and contains no name | Privacy |
+| DD-05 | Cancel asks for confirmation even when nothing has been entered | One consistent rule |
+
+## Business trade-offs
+
+| Choice | Benefit | Cost |
+| --- | --- | --- |
+| Target includes monthly expenses (OQ-01) | Accepted offers sustain the business | The target is higher than take-home pay and needs explaining |
+| Minimum prices round up at each line | Never undercharges; lines add up exactly | The price is slightly above the exact need: up to a cent per project hour from the rounded rate, plus a few cents from the lines |
+| Decisions use exact values (OQ-02) | Minimum offer and recommendation always agree | Two amounts can look equal on screen while the recommendation differs; the explanation covers this |
+| Minimum offer excludes contingency | It is a true minimum | It leaves no margin for overruns |
+| One commission rate (OQ-04) | Simple, and consistent between steps | Users on several platforms must edit it for each case |
+| Cancel discards everything (OQ-07) | One predictable rule | A mistaken edit cannot be undone in one action |
+| Light and Dark themes (OQ-12) | Comfortable for more users and conditions | Every screen must be checked twice; PDFs stay Light |
+| No saved history | Privacy and simplicity | The PDF is the only lasting record, and it cannot be loaded back |
+| Deterministic rules, not market data | Explainable and private | Cannot say whether customers will accept a price |

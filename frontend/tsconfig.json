@@ -1,0 +1,11 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./tsconfig.app.json" },
+    { "path": "./tsconfig.node.json" }
+  ],
+  // The shadcn/ui tool reads the path alias from this file.
+  "compilerOptions": {
+    "paths": { "@/*": ["./src/*"] }
+  }
+}
