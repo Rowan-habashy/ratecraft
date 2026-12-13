@@ -4,6 +4,7 @@ import { roundToNearestCent } from "@/helpers/decimal";
 
 const MINUS_SIGN = "−";
 const CENT_PLACES = 2;
+const LONGEST_NORMAL_AMOUNT = 13;
 const ACHIEVEMENT_DECIMAL_PLACES = 1;
 
 /**
@@ -30,6 +31,11 @@ export function formatMoney(amount: Decimal): string {
   const rounded = roundToNearestCent(amount);
 
   return `${getSign(rounded)}$${formatAbsolute(rounded, CENT_PLACES)}`;
+}
+
+/** Longer than $1,000,000.00. Such an amount needs a smaller size in a narrow place. */
+export function isLongAmount(formattedAmount: string): boolean {
+  return formattedAmount.length > LONGEST_NORMAL_AMOUNT;
 }
 
 /** The target is never zero, so it is never shown as $0.00 (DD-03). Other amounts can be. */

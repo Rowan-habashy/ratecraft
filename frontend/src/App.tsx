@@ -8,21 +8,28 @@ import { cn } from "@/helpers/class-names";
 import { useSession } from "@/hooks/useSession";
 import { useSessionDispatch } from "@/hooks/useSessionDispatch";
 import { HomePage } from "@/pages/HomePage";
+import { ReportPage } from "@/pages/ReportPage";
 import { WizardPage } from "@/pages/WizardPage";
+
+const PAGE_TITLES = {
+  home: "RateCraft",
+  ...WIZARD_STEP_NAMES,
+  report: "Your report",
+};
 
 export function App() {
   const { session, notices } = useSession();
   const { dismissNotice } = useSessionDispatch();
   const titleRef = useRef<HTMLHeadingElement>(null);
-  // T010 adds the report. Nothing can open it before that.
-  const screen = session.screen === "report" ? "step-3" : session.screen;
+  const { screen } = session;
+  const isWizard = screen !== "home" && screen !== "report";
   const previousScreen = useRef(screen);
 
   useEffect(() => {
     document.title =
       screen === "home"
-        ? "RateCraft"
-        : `${WIZARD_STEP_NAMES[screen]} – RateCraft`;
+        ? PAGE_TITLES.home
+        : `${PAGE_TITLES[screen]} – RateCraft`;
 
     // Not when RateCraft opens, because the user has not moved anywhere yet.
     if (previousScreen.current !== screen) {
@@ -34,17 +41,17 @@ export function App() {
 
   return (
     <>
-      {screen === "home" ? (
-        <Header />
-      ) : (
+      {isWizard ? (
         <header className="flex justify-end px-page-edge pt-3">
           <CloseWizard />
         </header>
+      ) : (
+        <Header />
       )}
       <main
         className={cn(
           "mx-auto px-page-edge pb-section",
-          screen === "home" ? "max-w-content pt-section" : "max-w-form pt-4",
+          isWizard ? "max-w-form pt-4" : "max-w-content pt-section",
         )}
       >
         <SessionNotices
@@ -54,11 +61,9 @@ export function App() {
             titleRef.current?.focus();
           }}
         />
-        {screen === "home" ? (
-          <HomePage titleRef={titleRef} />
-        ) : (
-          <WizardPage step={screen} titleRef={titleRef} />
-        )}
+        {screen === "home" && <HomePage titleRef={titleRef} />}
+        {isWizard && <WizardPage step={screen} titleRef={titleRef} />}
+        {screen === "report" && <ReportPage titleRef={titleRef} />}
       </main>
     </>
   );

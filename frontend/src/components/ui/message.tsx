@@ -31,17 +31,27 @@ interface MessageProps {
   variant: keyof typeof MESSAGE_STYLES;
   title: string;
   children?: ReactNode;
+  /** False when the message follows from typing. Its text is then announced together with the results, after a pause. */
+  isAnnounced?: boolean;
   /** Adds a button that closes the message. */
   onDismiss?: () => void;
 }
 
 /** An error interrupts a screen reader. Other messages wait until it has finished speaking. */
-export function Message({ variant, title, children, onDismiss }: MessageProps) {
+export function Message({
+  variant,
+  title,
+  children,
+  isAnnounced = true,
+  onDismiss,
+}: MessageProps) {
   const { Icon, iconColor, background } = MESSAGE_STYLES[variant];
 
   return (
     <div
-      role={variant === "error" ? "alert" : "status"}
+      role={
+        isAnnounced ? (variant === "error" ? "alert" : "status") : undefined
+      }
       className={cn(
         "flex items-start gap-2 rounded-control p-4 text-foreground",
         background,
