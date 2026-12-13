@@ -235,7 +235,7 @@ As an Established Freelancer, I want one report with results, breakdowns, and ch
 - **AC-13.2 (composition):** Given the reference inputs, when the composition chart is shown, then its parts are labor $2,037.20, contingency $203.72, and expense recovery $222.23.
 - **AC-13.3 (comparison):** Given an offer of $2,500.00, when the comparison chart is shown, then it compares $2,463.15, $2,500.00, and $2,259.26 on one scale that starts at zero.
 - **AC-13.4 (earnings):** Given an offer of $2,500.00, when the earnings breakdown is shown, then it contains commission $250.00, project expenses $200.00, and net project earnings $2,050.00.
-- **AC-13.5 (negative earnings):** Given an offer of $200.00, when the earnings breakdown is shown, then net earnings of −$20.00 appear below a zero line and are not shown as a share of a whole.
+- **AC-13.5 (negative earnings):** Given an offer of $200.00, when the earnings breakdown is shown, then net earnings of −$20.00 appear on the negative side of a zero line and are not shown as a share of a whole.
 - **AC-13.6 (achievement):** Given offers of $2,000.00, $2,259.25, $2,259.26, and $2,500.00, when target achievement is shown, then it is **87.2%**, **99.9%**, **100.0%**, and **111.8%**. For $200.00 it is **−1.1%**.
 - **AC-13.7 (text equivalents):** Given any chart, when it is shown, then every value is also available as text and no meaning depends on color alone.
 - **AC-13.8 (taxes):** Given any report, when it is shown, then it states that all amounts are in USD and before taxes.

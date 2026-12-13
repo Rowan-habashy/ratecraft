@@ -16,7 +16,7 @@ flowchart LR
 | --- | --- | --- | --- |
 | Price composition | Labor, contingency, expense recovery | Stacked bar | Shown |
 | Price and offer comparison | Estimated price, offer, minimum acceptable offer | Bars from zero | Two bars, no offer |
-| Earnings breakdown | Commission, project expenses, net earnings | Signed bars around zero | Not shown |
+| Earnings breakdown | Commission, project expenses, net earnings | Horizontal bars around zero. A negative net amount is on the other side of the line (OQ-35) | Not shown |
 | Target achievement | Percentage of target | Progress bar, stopped at 0% and 100% | Not shown |
 
 Values become native numbers only to set bar lengths. Labels use the formatted Decimal values. Every chart has a text equivalent and does not rely on color alone. The progress bar stops at its ends, while its text always shows the true percentage, such as −1.1% or 111.8%.

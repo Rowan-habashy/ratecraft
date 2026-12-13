@@ -18,7 +18,7 @@ The planned work for RateCraft, its order, and which task satisfies each accepta
 | T008 | [Build the home page and the first wizard step](T008-home-page-and-wizard-start.md) | Let a freelancer start and see a sustainable hourly rate | Completed | T003, T006, T007 |
 | T009 | [Build the project and offer steps](T009-project-and-offer-steps.md) | Price a project and evaluate an optional offer in steps 2 and 3 | Completed | T008 |
 | T010 | [Build the financial report and editing](T010-financial-report.md) | Show the complete result, with or without an offer, and let the user correct it | Completed | T009 |
-| T011 | [Add charts and target achievement to the report](T011-report-charts.md) | Visualize price, offer, earnings, and progress toward the target | Planned | T010, T004 |
+| T011 | [Add charts and target achievement to the report](T011-report-charts.md) | Visualize price, offer, earnings, and progress toward the target | In Progress | T010, T004 |
 | T012 | [Add cancel and start over with confirmation](T012-cancel-and-start-over.md) | Let users discard their work safely and completely | Planned | T010, T016 |
 | T013 | [Build the negotiation simulator](T013-negotiation-simulator.md) | Evaluate other offers beside the original without changing it | Planned | T011 |
 | T014 | [Export the report as a PDF](T014-pdf-export.md) | Download the complete report, created on the device | Planned | T004, T013 |

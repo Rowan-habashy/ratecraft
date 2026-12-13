@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
 import { SESSION_STORAGE_KEY } from "@/constants/storage-keys";
+import { stubChartSize } from "@/tests/setup/chart-size";
 import { createDrafts } from "@/tests/setup/input-drafts";
 import { openStep } from "@/tests/setup/open-step";
 import { renderApp } from "@/tests/setup/render-app";
@@ -39,6 +40,23 @@ function getRows(name: string) {
     .map((term) => [term.textContent, term.nextElementSibling?.textContent]);
 }
 
+/** The names and amounts beside the bars. They are hidden from screen readers, which get the summary. */
+function getChartRows(section: string) {
+  return getSection(section)
+    .getAllByRole("listitem", { hidden: true })
+    .map((row) => row.textContent);
+}
+
+/** The start and end of each drawn bar, found by its color token. Bars of zero are not drawn. */
+function getDrawnBars(section: string) {
+  const region = screen.getByRole("region", { name: section });
+  return [...region.querySelectorAll("path[fill^='var(--']")].map((bar) => ({
+    fill: bar.getAttribute("fill"),
+    start: Number(bar.getAttribute("x")),
+    width: Number(bar.getAttribute("width")),
+  }));
+}
+
 function expectReport() {
   expect(
     screen.getByRole("heading", { level: 1, name: "Your report" }),
@@ -49,7 +67,7 @@ function getButton(name: string) {
   return screen.getByRole("button", { name });
 }
 
-test("AC-09.3: a valid step 3 opens the report with all its sections", async () => {
+test("AC-09.3, AC-13.1: a valid step 3 opens the report with all its sections", async () => {
   const user = openStep("step-3");
 
   await user.click(getButton("Continue"));
@@ -66,6 +84,7 @@ test("AC-09.3: a valid step 3 opens the report with all its sections", async () 
     "Project price",
     "Price, offer, and minimum",
     "Earnings from this offer",
+    "Target achievement",
     "Recommendation",
   ]);
   expect(
@@ -200,7 +219,11 @@ test("AC-08.1, AC-08.3, AC-08.5: a pricing-only report can be completed with an 
     ["Minimum acceptable offer", "$2,259.26"],
   ]);
   expect(screen.queryByText(/\$0\.00|NaN|undefined/)).toBeNull();
-  for (const name of ["Earnings from this offer", "Recommendation"]) {
+  for (const name of [
+    "Earnings from this offer",
+    "Target achievement",
+    "Recommendation",
+  ]) {
     expect(screen.queryByRole("region", { name })).toBeNull();
   }
   expect(
@@ -410,4 +433,150 @@ test("AC-13.8, OQ-29: the report states its date, currency, and taxes, and store
     screen.getByText("All amounts are in US dollars (USD) and before taxes."),
   ).toBeVisible();
   expect(sessionStorage.getItem(SESSION_STORAGE_KEY)).not.toMatch(/2026|date/i);
+});
+
+describe("charts", () => {
+  test("AC-13.1, AC-13.2: the price has a composition chart with all its parts", () => {
+    openReport();
+
+    const section = getSection("Project price");
+    expect(
+      section.getByRole("heading", {
+        level: 3,
+        name: "What the price is made of",
+      }),
+    ).toBeVisible();
+    expect(getChartRows("Project price")).toEqual([
+      "Labor$2,037.20",
+      "Contingency$203.72",
+      "Expense recovery$222.23",
+    ]);
+    expect(section.getByText(/^Bar chart/)).toHaveTextContent(
+      "add up to the estimated project price of $2,463.15.",
+    );
+  });
+
+  test.each([
+    ["2500", "$2,500.00", "reaches"],
+    ["2259.26", "$2,259.26", "reaches"],
+    ["2259.25", "$2,259.25", "is below"],
+  ])(
+    "AC-13.3: an offer of %s is compared with the price and minimum",
+    (offer, amount, relation) => {
+      openReport({ offer });
+
+      const title = "Price, offer, and minimum";
+      expect(getChartRows(title)).toEqual([
+        "Estimated project price$2,463.15",
+        `Customer offer${amount}`,
+        "Minimum acceptable offer$2,259.26",
+      ]);
+      expect(getSection(title).getByText(/^Bar chart/)).toHaveTextContent(
+        `the customer offer of ${amount} ${relation} the minimum acceptable offer of $2,259.26.`,
+      );
+    },
+  );
+
+  test("AC-08.2, AC-08.4: a pricing-only report has no offer in its charts", () => {
+    openReport({ offer: "" });
+
+    expect(getChartRows("Project price")).toHaveLength(3);
+    const title = "Price and minimum offer";
+    expect(getChartRows(title)).toEqual([
+      "Estimated project price$2,463.15",
+      "Minimum acceptable offer$2,259.26",
+    ]);
+    expect(getSection(title).getByText(/^Bar chart/)).not.toHaveTextContent(
+      /customer/,
+    );
+    expect(screen.queryByText("Where the offer goes")).toBeNull();
+    expect(screen.queryByRole("meter")).toBeNull();
+  });
+
+  test.each([
+    ["AC-13.4", "2500", "$250.00", "$2,050.00"],
+    ["AC-13.5", "200", "$20.00", "−$20.00"],
+    ["nothing left", "222.22", "$22.22", "$0.00"],
+  ])(
+    "%s: the earnings chart of an offer of %s",
+    (_criterion, offer, commission, net) => {
+      openReport({ offer });
+
+      expect(getChartRows("Earnings from this offer")).toEqual([
+        `Platform commission${commission}`,
+        "Project expenses$200.00",
+        `Net project earnings${net}`,
+      ]);
+      expect(
+        getSection("Earnings from this offer").getByText(/^Bar chart/),
+      ).toHaveTextContent(`net project earnings are ${net}.`);
+    },
+  );
+});
+
+test.each([
+  ["2000", "87.2%", "87.2"],
+  ["2259.25", "99.9%", "99.9"],
+  ["2259.26", "100.0%", "100"],
+  ["2500", "111.8%", "100"],
+  ["200", "−1.1%", "0"],
+])(
+  "AC-13.6: an offer of %s achieves %s, with a bar of %s percent",
+  (offer, achievement, fill) => {
+    openReport({ offer });
+
+    const section = getSection("Target achievement");
+    expect(section.getByText(achievement)).toBeVisible();
+    const meter = section.getByRole("meter", { name: "Target achievement" });
+    expect(meter).toHaveAttribute("aria-valuetext", achievement);
+    expect(meter).toHaveAttribute("aria-valuenow", fill);
+  },
+);
+
+describe("drawn bars", () => {
+  const CHART_WIDTH = 300;
+
+  beforeEach(() => {
+    stubChartSize(CHART_WIDTH, 248);
+  });
+
+  test("AC-13.2, CR-002: a small part of the price stays visible, with a gap on both sides", () => {
+    openReport({ existingRate: "45", contingencyPercent: "1" });
+
+    // $1,800.00, $18.00, and $222.23 on a scale up to $3K: 180, 1.8, and 22.223 px, less the gaps.
+    const [labor, contingency, expenses] = getDrawnBars("Project price");
+    expect(labor).toMatchObject({ fill: "var(--chart-labor)", start: 0 });
+    expect(labor?.width).toBeCloseTo(178);
+    expect(contingency?.start).toBeCloseTo(180);
+    expect(contingency?.width).toBeCloseTo(1.8);
+    expect(expenses?.start).toBeCloseTo(183.8);
+    expect(expenses?.width).toBeCloseTo(20.223);
+  });
+
+  test("AC-13.3: the comparison has one scale that starts at zero", () => {
+    openReport();
+
+    const bars = getDrawnBars("Price, offer, and minimum");
+    expect(bars.map(({ start }) => start)).toEqual([0, 0, 0]);
+    [246.315, 250, 225.926].forEach((width, index) => {
+      expect(bars[index]?.width).toBeCloseTo(width);
+    });
+  });
+
+  test("AC-13.5: negative earnings are on the other side of the zero line", () => {
+    openReport({ offer: "200" });
+
+    // The scale goes from −$100 to $200, so zero is at 100 px.
+    expect(getDrawnBars("Earnings from this offer")).toEqual([
+      { fill: "var(--chart-commission)", start: 100, width: 20 },
+      { fill: "var(--chart-expenses)", start: 100, width: 200 },
+      { fill: "var(--chart-net)", start: 100, width: -20 },
+    ]);
+  });
+
+  test("earnings of zero have no bar", () => {
+    openReport({ offer: "222.22" });
+
+    expect(getDrawnBars("Earnings from this offer")).toHaveLength(2);
+  });
 });

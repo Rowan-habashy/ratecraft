@@ -33,6 +33,19 @@ export function formatMoney(amount: Decimal): string {
   return `${getSign(rounded)}$${formatAbsolute(rounded, CENT_PLACES)}`;
 }
 
+const AXIS_FORMAT = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+  notation: "compact",
+  minimumFractionDigits: 0,
+  maximumSignificantDigits: 3,
+});
+
+/** Only for the scale of a chart, such as $40B. Every other amount is shown in full. */
+export function formatAxisAmount(amount: number): string {
+  return AXIS_FORMAT.format(amount).replace("-", MINUS_SIGN);
+}
+
 /** Longer than $1,000,000.00. Such an amount needs a smaller size in a narrow place. */
 export function isLongAmount(formattedAmount: string): boolean {
   return formattedAmount.length > LONGEST_NORMAL_AMOUNT;
