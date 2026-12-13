@@ -13,6 +13,7 @@ import type {
   InputName,
   InputsValidation,
 } from "@/types/inputs";
+import type { WizardStep } from "@/types/session";
 
 /** Digits with at most one decimal point. Signs, commas, symbols, and exponents are not accepted (DD-02). */
 const PLAIN_NUMBER = /^(\d+(\.\d*)?|\.\d+)$/;
@@ -146,6 +147,12 @@ export const pricingInputsSchema = rateInputsSchema.extend(
 export const allInputsSchema = pricingInputsSchema.extend(
   offerInputSchema.shape,
 );
+
+export const STEP_SCHEMAS: Record<WizardStep, z.ZodType> = {
+  "step-1": rateInputsSchema,
+  "step-2": projectInputsSchema,
+  "step-3": offerInputSchema,
+};
 
 const INPUT_NAMES = allInputsSchema.keyof().options;
 

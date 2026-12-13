@@ -56,3 +56,19 @@ export interface Recommendation {
   /** Distance between the offer and the threshold, never negative. */
   gap: Decimal;
 }
+
+/** An original or simulated offer with everything that follows from it. */
+export interface OfferEvaluation {
+  results: OfferResults;
+  recommendation: Recommendation;
+}
+
+/** Each part is undefined when an input that it needs is missing or invalid (INV-13). */
+export interface FinancialResults {
+  rates: RateResults | undefined;
+  pricingInputs: PricingInputs | undefined;
+  pricing: PricingResults | undefined;
+  originalOffer: OfferEvaluation | undefined;
+  /** Present only while a simulation is active (BR-17). */
+  simulatedOffer: OfferEvaluation | undefined;
+}

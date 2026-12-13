@@ -1,26 +1,18 @@
 import { act, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, test, vi } from "vitest";
+import { describe, expect, test } from "vitest";
 
 import indexHtml from "../../../index.html?raw";
 
 import { THEME_STORAGE_KEY } from "@/constants/storage-keys";
 import { stubDeviceTheme } from "@/tests/setup/device-theme";
 import { renderApp } from "@/tests/setup/render-app";
+import { blockStorage } from "@/tests/setup/storage-failures";
 
 const page = document.documentElement;
 
 function getOption(name: "System" | "Light" | "Dark") {
   return screen.getByRole("radio", { name });
-}
-
-function blockStorage() {
-  const blocked = () => {
-    throw new DOMException("Blocked", "SecurityError");
-  };
-  vi.spyOn(Storage.prototype, "getItem").mockImplementation(blocked);
-  vi.spyOn(Storage.prototype, "setItem").mockImplementation(blocked);
-  vi.spyOn(Storage.prototype, "removeItem").mockImplementation(blocked);
 }
 
 describe("theme choice", () => {
