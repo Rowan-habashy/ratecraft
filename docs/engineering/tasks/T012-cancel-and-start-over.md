@@ -1,6 +1,6 @@
 # T012 — Add cancel and start over with confirmation
 
-**Status:** In Progress
+**Status:** Completed
 
 ## What
 
@@ -65,7 +65,7 @@ It protects against accidental loss (UX-01) and lets a freelancer clear private 
 - [x] **5.** The theme choice remains after confirmation (AC-18.9).
 - [x] **6.** After a repeated unexpected error, the user can start over and reach a working home page.
 - [x] **7.** The dialog and button meet the [interface checklist](../design-system/accessibility-and-review.md#review-checklist) in both themes, with at least 4.5:1 contrast for the hover text.
-- [ ] **8.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
+- [x] **8.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
 
 ## Testing and Verification
 
@@ -199,6 +199,15 @@ Eight deliberate mistakes were all caught by the tests.
 **Next action:** `finalize-task`
 
 ## Finalization Record
+
+### 2026-12-14 — FINALIZED
+
+**Pull request:** [Rowan-habashy/ratecraft#23](https://github.com/Rowan-habashy/ratecraft/pull/23), merged with the owner's approval as `efc9f86`
+**Preview:** <https://ratecraft-git-feat-t012-start-over-rowans-projects-7a8d847a.vercel.app>, commit `c346c21`: Cancel while editing, and Start over declined and confirmed, correct at 360 px in Dark; no console errors
+**Production:** <https://ratecraft-one.vercel.app>, deployment of `efc9f86` succeeded. It serves the same files as the reviewed build. At 1280 px in Dark: the same journey correct, storage holds only the theme choice afterwards, a new calculation is empty, and a refresh opens home; no console errors
+**Definition of Done:** all checks passed
+**Story status:** US-12 changed to Implemented: all its criteria are verified and in production, together with [T016](T016-full-screen-wizard.md) (AC-12.1, AC-12.2). US-18 needs [T013](T013-negotiation-simulator.md) and [T015](T015-release-verification.md)
+**Follow-ups:** the step progress shows later steps as "Not started" while editing from the report
 
 ### 2026-12-14 — READY_FOR_PR
 
