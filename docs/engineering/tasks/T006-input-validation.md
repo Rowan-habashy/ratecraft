@@ -1,6 +1,6 @@
 # T006 — Implement input validation
 
-**Status:** In Progress
+**Status:** Completed
 
 ## What
 
@@ -74,7 +74,7 @@ Clear limits protect beginners from believable but wrong results (US-10). One de
 - [x] **4.** Blank is a required error for required inputs and an absence for the existing rate and offer. An offer of 0 gives an error that mentions $0.01 or leaving it blank.
 - [x] **5.** Changing a limit in `constants/` changes both the check and the message.
 - [x] **6.** All branches and functions in the schema files are covered.
-- [ ] **7.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
+- [x] **7.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
 
 ## Testing and Verification
 
@@ -250,6 +250,15 @@ There are no open questions.
 **Next action:** `finalize-task`. CR-001 may be corrected first, followed by a short re-review, or stay open.
 
 ## Finalization Record
+
+### 2026-12-13 — FINALIZED
+
+**Pull request:** [Rowan-habashy/ratecraft#9](https://github.com/Rowan-habashy/ratecraft/pull/9), merged with the owner's approval on 2026-12-13 as `ea21324`
+**Preview:** <https://ratecraft-git-feat-t006-input-v-3dc153-rowans-projects-7a8d847a.vercel.app>, commit `41c5b62`: loads, all three theme settings, Inter, and 360 px correct
+**Production:** <https://ratecraft-one.vercel.app>, deployment of `ea21324` succeeded. It serves the same files as the reviewed build. All three theme settings, Inter, and 360 px correct; no console errors
+**Definition of Done:** all checks passed, except DOD-03 (no user journey changes), which is not applicable
+**Story status:** none changed. US-10 needs the fields that show these errors (T008, T009)
+**Follow-ups:** None
 
 ### 2026-12-13 — READY_FOR_PR
 
