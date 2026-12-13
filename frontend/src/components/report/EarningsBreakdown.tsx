@@ -5,13 +5,18 @@ import type { OfferResults, PricingInputs } from "@/types/financial";
 interface EarningsBreakdownProps {
   inputs: PricingInputs;
   results: OfferResults;
+  offerLabel?: string;
 }
 
 /** The lines add up exactly to the net project earnings (INV-02). */
-export function EarningsBreakdown({ inputs, results }: EarningsBreakdownProps) {
+export function EarningsBreakdown({
+  inputs,
+  results,
+  offerLabel = "Customer offer",
+}: EarningsBreakdownProps) {
   return (
     <Breakdown>
-      <BreakdownRow label="Customer offer" value={formatMoney(results.offer)} />
+      <BreakdownRow label={offerLabel} value={formatMoney(results.offer)} />
       <BreakdownRow
         label="Less platform commission"
         value={formatMoney(results.commission)}

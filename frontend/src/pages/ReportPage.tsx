@@ -16,6 +16,7 @@ import { ReportSection } from "@/components/report/ReportSection";
 import { StartOver } from "@/components/report/StartOver";
 import { SummaryCards } from "@/components/report/SummaryCards";
 import { TargetAchievement } from "@/components/report/TargetAchievement";
+import { Simulator } from "@/components/simulator/Simulator";
 import { createReportCharts } from "@/helpers/chart-data";
 import { useFinancialResults } from "@/hooks/useFinancialResults";
 import { useSessionDispatch } from "@/hooks/useSessionDispatch";
@@ -31,6 +32,7 @@ export function ReportPage({ titleRef }: ReportPageProps) {
     pricing,
     lowRate,
     originalOffer: evaluation,
+    simulatedOffer: simulation,
   } = useFinancialResults();
   // The date is never stored. It is the day on which the report is shown (OQ-29).
   const [creationDate] = useState(() => new Date());
@@ -115,6 +117,14 @@ export function ReportPage({ titleRef }: ReportPageProps) {
           <Recommendation evaluation={evaluation} pricing={pricing} />
         </ReportSection>
       )}
+      <ReportSection title="Negotiation simulator">
+        <Simulator
+          inputs={pricingInputs}
+          pricing={pricing}
+          original={evaluation}
+          simulation={simulation}
+        />
+      </ReportSection>
     </div>
   );
 }

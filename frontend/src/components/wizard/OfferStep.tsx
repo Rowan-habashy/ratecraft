@@ -7,8 +7,11 @@ import {
 } from "@/components/wizard/StepForm";
 import { StepResults } from "@/components/wizard/StepResults";
 import { INPUT_LABELS } from "@/constants/input-labels";
-import { RECOMMENDATION_TITLES } from "@/constants/recommendation-titles";
-import { formatHours, formatMoney } from "@/helpers/formatting";
+import {
+  describeOutcome,
+  formatHours,
+  formatMoney,
+} from "@/helpers/formatting";
 import type {
   OfferEvaluation,
   PricingInputs,
@@ -31,13 +34,6 @@ interface OfferStepProps extends StepProps {
   evaluation: OfferEvaluation | undefined;
 }
 
-function describeEvaluation({
-  results,
-  recommendation,
-}: OfferEvaluation): string {
-  return `Net project earnings: ${formatMoney(results.netEarnings)}. Effective hourly earnings: ${formatMoney(results.effectiveHourlyEarnings)}. Recommendation: ${RECOMMENDATION_TITLES[recommendation.decision]}.`;
-}
-
 export function OfferStep({
   pricingInputs,
   pricing,
@@ -49,7 +45,7 @@ export function OfferStep({
       <StepResults
         title="Your earnings"
         hint="Enter an offer to see what you would earn and whether it meets your target. You can also continue without one."
-        announcement={evaluation ? describeEvaluation(evaluation) : ""}
+        announcement={evaluation ? describeOutcome(evaluation) : ""}
       >
         {pricingInputs && pricing && evaluation ? (
           <>
