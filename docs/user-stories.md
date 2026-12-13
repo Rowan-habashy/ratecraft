@@ -2,7 +2,7 @@
 
 These stories turn the [Jobs To Be Done](jobs-to-be-done.md) of the [App Roles](app-roles.md) into testable capabilities. Rule and decision identifiers (BR, BD, UX, OQ, INV) are defined in the [PRD](PRDs/README.md). Both roles can use every capability; each story names the role that needs it most.
 
-**Every story is currently: Not implemented.**
+**US-01 is implemented. Every other story is currently: Not implemented.**
 
 ## Reference example
 
@@ -23,7 +23,7 @@ Unless a criterion says otherwise, it uses these inputs and results.
 
 | ID | Story | Role | Job | Requirements | Status |
 | --- | --- | --- | --- | --- | --- |
-| US-01 | Calculate a sustainable hourly rate | ROLE-01 | JTBD-01 | FR-01 | Not implemented |
+| US-01 | Calculate a sustainable hourly rate | ROLE-01 | JTBD-01 | FR-01 | Implemented |
 | US-02 | Reassess pricing after a change | ROLE-02 | JTBD-02 | FR-01, FR-06 | Not implemented |
 | US-03 | Estimate a project price | ROLE-01 | JTBD-03 | FR-02 | Not implemented |
 | US-04 | Price a project with an existing rate | ROLE-02 | JTBD-02, JTBD-03 | FR-02 | Not implemented |
@@ -48,7 +48,7 @@ Unless a criterion says otherwise, it uses these inputs and results.
 
 As a Beginner Freelancer, I want to calculate the hourly rate my goals require, so that I can charge enough to cover my expenses and reach my income.
 
-**Role:** ROLE-01 · **Job:** JTBD-01 · **Requirements:** FR-01 · **Rules:** BR-01, BR-02 · **Status:** Not implemented
+**Role:** ROLE-01 · **Job:** JTBD-01 · **Requirements:** FR-01 · **Rules:** BR-01, BR-02 · **Status:** Implemented
 
 - **AC-01.1 (both results):** Given the reference inputs for step 1, when they are valid, then target hourly earnings of **$45.83** and a minimum gross hourly rate of **$50.93** are both shown.
 - **AC-01.2 (meaning of the target):** Given the results are shown, when the user reads the target, then its description states that it is after commission and before taxes, and that it must cover monthly business expenses as well as income.

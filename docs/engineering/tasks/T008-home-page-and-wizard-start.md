@@ -1,6 +1,6 @@
 # T008 — Build the home page and the first wizard step
 
-**Status:** In Progress
+**Status:** Completed
 
 ## What
 
@@ -78,7 +78,7 @@ This is the first complete value for ROLE-01 (JTBD-01). It also establishes the 
 - [x] **6.** After damaged data is discarded, home shows the notice (AC-11.3). With Session Storage blocked, the wizard works and shows the notice (AC-11.4).
 - [x] **7.** Home states that information is processed on the device and not sent anywhere (AC-16.4).
 - [x] **8.** Home and step 1 meet the [interface checklist](../design-system/accessibility-and-review.md#review-checklist) in both themes.
-- [ ] **9.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
+- [x] **9.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
 
 ## Testing and Verification
 
@@ -320,6 +320,15 @@ The two checks that were missing for criterion 8 were performed by the owner. No
 **Next action:** `implement-task` for CR-001, and CR-002 with it. The owner performs the two open checks after that, because CR-001 changes what a screen reader says.
 
 ## Finalization Record
+
+### 2026-12-13 — FINALIZED
+
+**Pull request:** [Rowan-habashy/ratecraft#13](https://github.com/Rowan-habashy/ratecraft/pull/13), merged with the owner's approval on 2026-12-13 as `78b4631`
+**Preview:** <https://ratecraft-git-feat-t008-home-an-1fe407-rowans-projects-7a8d847a.vercel.app>, commit `f29067b`: start, an invalid value, both results, refresh, Continue and Back, the notice for damaged data, all three theme settings, and 360 px correct
+**Production:** <https://ratecraft-one.vercel.app>, deployment of `78b4631` succeeded. It serves the same files as the reviewed build. The checks of the preview were repeated with the same results; no console errors
+**Definition of Done:** all checks passed
+**Story status:** US-01 changed to Implemented: AC-01.1 to AC-01.7 are verified and in production. US-09, US-11, and US-16 need later tasks
+**Follow-ups:** [T009](T009-project-and-offer-steps.md) replaces the temporary page of step 2. The owner also asked for a wizard without the application header, which is planned separately
 
 ### 2026-12-13 — READY_FOR_PR
 
