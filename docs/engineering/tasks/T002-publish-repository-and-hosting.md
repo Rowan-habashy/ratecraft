@@ -116,7 +116,7 @@ Follow the [testing standards](../engineering-standards/testing.md).
 
 **Started from:** Ready. No Git repository. The full local check passed.
 
-**Summary:** the code is in one public GitHub repository, `main` is live on Vercel, and the first pull request received a preview. One Vercel setting still differs from TDR-11.
+**Summary:** the code is in one public GitHub repository, `main` is live on Vercel, and the first pull request received a preview.
 
 **Files**
 
@@ -157,15 +157,8 @@ Follow the [testing standards](../engineering-standards/testing.md).
 
 **Manual checks:** production and preview pages in the built-in Chromium browser. The preview also loads Vercel's own review tool, as TDR-11 expects. Production does not.
 
-**Settings that differ from TDR-11**
+**Vercel settings corrected:** the project first used Vercel's default install command and Node.js 26.x. With the owner's approval on 2026-12-13, they were changed to `npm ci` and 24.x, as TDR-11 requires.
 
-| Setting | TDR-11 | Vercel | Effect |
-| --- | --- | --- | --- |
-| Install Command | `npm ci` | Vercel's default | The build works, but exact installation from the lockfile is not guaranteed |
-| Node.js Version | 24.x | 26.x | None: `engines` in `frontend/package.json` selects 24.x, as the deployment shows |
-
-**Handoff checklist:** H3 failed until these settings are corrected. H1, H5 to H9, H11, and H12 passed. Not applicable: H2, H4, and H10.
-
-**Remaining:** correct the two settings with the owner's approval, and confirm them with a new deployment.
+**Remaining:** confirm both settings in the build log of a new preview.
 
 **For the reviewer:** the README, the Vercel settings, and the content of the first commit.
