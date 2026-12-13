@@ -2,7 +2,7 @@
 
 These stories turn the [Jobs To Be Done](jobs-to-be-done.md) of the [App Roles](app-roles.md) into testable capabilities. Rule and decision identifiers (BR, BD, UX, OQ, INV) are defined in the [PRD](PRDs/README.md). Both roles can use every capability; each story names the role that needs it most.
 
-**US-01, US-03 to US-10, US-12, and US-13 are implemented. Every other story is currently: Not implemented.**
+**US-01 to US-14 are implemented. Every other story is currently: Not implemented.**
 
 ## Reference example
 
@@ -24,7 +24,7 @@ Unless a criterion says otherwise, it uses these inputs and results.
 | ID | Story | Role | Job | Requirements | Status |
 | --- | --- | --- | --- | --- | --- |
 | US-01 | Calculate a sustainable hourly rate | ROLE-01 | JTBD-01 | FR-01 | Implemented |
-| US-02 | Reassess pricing after a change | ROLE-02 | JTBD-02 | FR-01, FR-06 | Not implemented |
+| US-02 | Reassess pricing after a change | ROLE-02 | JTBD-02 | FR-01, FR-06 | Implemented |
 | US-03 | Estimate a project price | ROLE-01 | JTBD-03 | FR-02 | Implemented |
 | US-04 | Price a project with an existing rate | ROLE-02 | JTBD-02, JTBD-03 | FR-02 | Implemented |
 | US-05 | See the real earnings of an offer | ROLE-02 | JTBD-04 | FR-03 | Implemented |
@@ -33,10 +33,10 @@ Unless a criterion says otherwise, it uses these inputs and results.
 | US-08 | Get a report without an offer | ROLE-01 | JTBD-03 | FR-03, FR-04, FR-07 | Implemented |
 | US-09 | Be guided through the calculation | ROLE-01 | JTBD-01, JTBD-03 | FR-06 | Implemented |
 | US-10 | Be protected from invalid inputs | ROLE-01 | JTBD-01, JTBD-03 | FR-01, FR-02, FR-03, FR-06 | Implemented |
-| US-11 | Recover a session after refresh | ROLE-02 | JTBD-03, JTBD-04 | FR-06 | Not implemented |
+| US-11 | Recover a session after refresh | ROLE-02 | JTBD-03, JTBD-04 | FR-06 | Implemented |
 | US-12 | Cancel or start over safely | ROLE-01 | JTBD-07 | FR-06 | Implemented |
 | US-13 | Understand the full financial picture | ROLE-02 | JTBD-04 | FR-07 | Implemented |
-| US-14 | Simulate alternative offers | ROLE-02 | JTBD-05, JTBD-06 | FR-08 | Not implemented |
+| US-14 | Simulate alternative offers | ROLE-02 | JTBD-05, JTBD-06 | FR-08 | Implemented |
 | US-15 | Export the report as a PDF | ROLE-02 | JTBD-07 | FR-09 | Not implemented |
 | US-16 | Keep financial information private | ROLE-01 | JTBD-07 | FR-06, FR-09 | Not implemented |
 | US-17 | Use RateCraft on any supported device | ROLE-01 | JTBD-01, JTBD-04 | FR-06, FR-07 | Not implemented |
@@ -62,7 +62,7 @@ As a Beginner Freelancer, I want to calculate the hourly rate my goals require, 
 
 As an Established Freelancer, I want to change one financial input and see every dependent result update, so that I can tell whether my pricing still supports my goals.
 
-**Role:** ROLE-02 · **Job:** JTBD-02 · **Requirements:** FR-01, FR-06 · **Rules:** BR-01, BR-02, BR-17 · **Decisions:** UX-03, OQ-07 · **Status:** Not implemented
+**Role:** ROLE-02 · **Job:** JTBD-02 · **Requirements:** FR-01, FR-06 · **Rules:** BR-01, BR-02, BR-17 · **Decisions:** UX-03, OQ-07 · **Status:** Implemented
 
 - **AC-02.1 (edit from the report):** Given a completed report, when the user chooses to edit a section, then the matching wizard step opens with all existing values filled in.
 - **AC-02.2 (income change):** Given the reference report with a $2,500.00 offer (*Consider accepting*), when income is changed to $6,000 and the report is updated, then it shows target $54.17, gross rate $60.19, estimated price $2,870.59, minimum acceptable offer $2,629.63, and *Negotiate*.
@@ -204,7 +204,7 @@ Commas in this table are for reading only; see AC-10.11.
 
 As an Established Freelancer, I want my work restored if the page refreshes, so that I do not have to enter my figures again.
 
-**Role:** ROLE-02 · **Job:** JTBD-03, JTBD-04 · **Requirements:** FR-06 · **Decisions:** UX-02, OQ-07 · **Status:** Not implemented
+**Role:** ROLE-02 · **Job:** JTBD-03, JTBD-04 · **Requirements:** FR-06 · **Decisions:** UX-02, OQ-07 · **Status:** Implemented
 
 - **AC-11.1 (wizard):** Given a partly completed step 2, including one invalid value, when the page is refreshed, then step 2 reopens with every value as typed and the same validation result.
 - **AC-11.2 (report and simulation):** Given a report with an active simulation at $2,400.00, when the page is refreshed, then the same report and simulation return with identical results.
@@ -245,7 +245,7 @@ As an Established Freelancer, I want one report with results, breakdowns, and ch
 
 As an Established Freelancer, I want to try other offer amounts, so that I know the outcome of each before I reply to the customer.
 
-**Role:** ROLE-02 · **Job:** JTBD-05, JTBD-06 · **Requirements:** FR-08 · **Rules:** BR-17 · **Decisions:** UX-04, OQ-06 · **Status:** Not implemented
+**Role:** ROLE-02 · **Job:** JTBD-05, JTBD-06 · **Requirements:** FR-08 · **Rules:** BR-17 · **Decisions:** UX-04, OQ-06 · **Status:** Implemented
 
 - **AC-14.1 (simulate):** Given an original offer of $2,000.00 (*Negotiate*), when the user simulates $2,400.00, then the simulated results show net earnings $1,960.00, effective hourly earnings $49.00, target achievement 106.9%, and *Consider accepting*.
 - **AC-14.2 (isolation):** Given that simulation, when it is active, then every original input, result, chart, and recommendation is unchanged.
