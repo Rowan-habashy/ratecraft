@@ -109,3 +109,28 @@ Follow the [testing standards](../engineering-standards/testing.md).
 - **Decisions:** none needed for the plan. The owner's confirmations are listed under Open Questions.
 - **Definition of Ready:** no check failed. Not applicable: P3 (no financial rule), TR6 (no input), and D1, D3 to D6 (no interface change).
 - **Remaining:** the owner's confirmations at the start.
+
+## Implementation Record
+
+### 2026-12-13 — IMPLEMENTATION_INCOMPLETE
+
+**Started from:** Ready. No Git repository. The full local check passed.
+
+**Summary:** the public GitHub repository exists and contains the first commit. Vercel waits for the owner's sign-in.
+
+**Done**
+
+- The owner confirmed the repository name, public visibility, commit name and email address, and that transcripts follow later.
+- `.nvmrc` was missing from the project root. It had disappeared after the first review of T001, and the cause is unknown. It was restored unchanged with the owner's approval. The re-review of T001 and the grooming of this task had not noticed it.
+- First commit on `main`: `d2f979e`, 106 files. The remote commit and file count are the same as the local ones.
+
+**Acceptance criteria so far**
+
+| Criterion | Actual result | Status |
+| --- | --- | --- |
+| 1 | One public repository; `main` matches the local commit | Passed |
+| 2 | No credential, generated, or environment file; no personal information in the files; commit identity approved by the owner | Passed |
+| 3 to 6 | Need the Vercel project | Not Executed |
+| 7 | Confirmed at finalization | Not Executed |
+
+**Remaining:** connect Vercel, check production, and open the README pull request.
