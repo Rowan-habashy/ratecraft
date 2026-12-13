@@ -2,7 +2,7 @@
 
 These stories turn the [Jobs To Be Done](jobs-to-be-done.md) of the [App Roles](app-roles.md) into testable capabilities. Rule and decision identifiers (BR, BD, UX, OQ, INV) are defined in the [PRD](PRDs/README.md). Both roles can use every capability; each story names the role that needs it most.
 
-**Every story is currently: Not implemented.**
+**US-01 is implemented. Every other story is currently: Not implemented.**
 
 ## Reference example
 
@@ -23,7 +23,7 @@ Unless a criterion says otherwise, it uses these inputs and results.
 
 | ID | Story | Role | Job | Requirements | Status |
 | --- | --- | --- | --- | --- | --- |
-| US-01 | Calculate a sustainable hourly rate | ROLE-01 | JTBD-01 | FR-01 | Not implemented |
+| US-01 | Calculate a sustainable hourly rate | ROLE-01 | JTBD-01 | FR-01 | Implemented |
 | US-02 | Reassess pricing after a change | ROLE-02 | JTBD-02 | FR-01, FR-06 | Not implemented |
 | US-03 | Estimate a project price | ROLE-01 | JTBD-03 | FR-02 | Not implemented |
 | US-04 | Price a project with an existing rate | ROLE-02 | JTBD-02, JTBD-03 | FR-02 | Not implemented |
