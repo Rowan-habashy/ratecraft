@@ -6,6 +6,23 @@
     <link rel="icon" href="data:," />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>RateCraft</title>
+    <script>
+      // Applies the theme before the first paint, so that the wrong one never flashes.
+      // It repeats the key in src/constants/storage-keys.ts and the rules in src/context/ThemeProvider.tsx.
+      (() => {
+        let choice = null;
+        try {
+          choice = localStorage.getItem("ratecraft-theme");
+        } catch {
+          // Storage is blocked: follow the device.
+        }
+        const isDark =
+          choice === "dark" ||
+          (choice !== "light" &&
+            matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = isDark ? "dark" : "light";
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
