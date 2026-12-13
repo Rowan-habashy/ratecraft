@@ -2,7 +2,7 @@
 
 These stories turn the [Jobs To Be Done](jobs-to-be-done.md) of the [App Roles](app-roles.md) into testable capabilities. Rule and decision identifiers (BR, BD, UX, OQ, INV) are defined in the [PRD](PRDs/README.md). Both roles can use every capability; each story names the role that needs it most.
 
-**US-01, US-03 to US-10, and US-13 are implemented. Every other story is currently: Not implemented.**
+**US-01, US-03 to US-10, US-12, and US-13 are implemented. Every other story is currently: Not implemented.**
 
 ## Reference example
 
@@ -34,7 +34,7 @@ Unless a criterion says otherwise, it uses these inputs and results.
 | US-09 | Be guided through the calculation | ROLE-01 | JTBD-01, JTBD-03 | FR-06 | Implemented |
 | US-10 | Be protected from invalid inputs | ROLE-01 | JTBD-01, JTBD-03 | FR-01, FR-02, FR-03, FR-06 | Implemented |
 | US-11 | Recover a session after refresh | ROLE-02 | JTBD-03, JTBD-04 | FR-06 | Not implemented |
-| US-12 | Cancel or start over safely | ROLE-01 | JTBD-07 | FR-06 | Not implemented |
+| US-12 | Cancel or start over safely | ROLE-01 | JTBD-07 | FR-06 | Implemented |
 | US-13 | Understand the full financial picture | ROLE-02 | JTBD-04 | FR-07 | Implemented |
 | US-14 | Simulate alternative offers | ROLE-02 | JTBD-05, JTBD-06 | FR-08 | Not implemented |
 | US-15 | Export the report as a PDF | ROLE-02 | JTBD-07 | FR-09 | Not implemented |
@@ -216,7 +216,7 @@ As an Established Freelancer, I want my work restored if the page refreshes, so 
 
 As a Beginner Freelancer, I want to be asked before my inputs are discarded, so that I do not lose my work by accident.
 
-**Role:** ROLE-01 · **Job:** JTBD-07 · **Requirements:** FR-06 · **Decisions:** UX-01, OQ-07 · **Status:** Not implemented
+**Role:** ROLE-01 · **Job:** JTBD-07 · **Requirements:** FR-06 · **Decisions:** UX-01, OQ-07 · **Status:** Implemented
 
 - **AC-12.1 (confirm):** Given any wizard step, when the user selects Cancel, then a dialog states that all inputs will be discarded.
 - **AC-12.2 (keep working):** Given the dialog is open, when the user declines or presses Escape, then they return to the same step with nothing changed.

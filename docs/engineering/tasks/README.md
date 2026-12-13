@@ -19,7 +19,7 @@ The planned work for RateCraft, its order, and which task satisfies each accepta
 | T009 | [Build the project and offer steps](T009-project-and-offer-steps.md) | Price a project and evaluate an optional offer in steps 2 and 3 | Completed | T008 |
 | T010 | [Build the financial report and editing](T010-financial-report.md) | Show the complete result, with or without an offer, and let the user correct it | Completed | T009 |
 | T011 | [Add charts and target achievement to the report](T011-report-charts.md) | Visualize price, offer, earnings, and progress toward the target | Completed | T010, T004 |
-| T012 | [Add cancel and start over with confirmation](T012-cancel-and-start-over.md) | Let users discard their work safely and completely | In Progress | T010, T016 |
+| T012 | [Add cancel and start over with confirmation](T012-cancel-and-start-over.md) | Let users discard their work safely and completely | Completed | T010, T016 |
 | T013 | [Build the negotiation simulator](T013-negotiation-simulator.md) | Evaluate other offers beside the original without changing it | Planned | T011 |
 | T014 | [Export the report as a PDF](T014-pdf-export.md) | Download the complete report, created on the device | Planned | T004, T013 |
 | T015 | [Verify the complete application for release](T015-release-verification.md) | Prove privacy, browser support, accessibility, and speed on the finished product | Planned | T012, T014 |
