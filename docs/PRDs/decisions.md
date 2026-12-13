@@ -34,7 +34,7 @@ Technical decisions TD-01 to TD-07 are recorded in the [Technical Decision Recor
 
 ### Open questions
 
-OQ-01 to OQ-33 were approved by the product owner on 2026-12-13, except OQ-29. OQ-29 and OQ-34 were approved on 2026-12-14. No question is open.
+OQ-01 to OQ-33 were approved by the product owner on 2026-12-13, except OQ-29. OQ-29 and OQ-34 to OQ-37 were approved on 2026-12-14. No question is open.
 
 | ID | Question | Approved decision | Alternative not chosen |
 | --- | --- | --- | --- |
@@ -72,6 +72,9 @@ OQ-01 to OQ-33 were approved by the product owner on 2026-12-13, except OQ-29. O
 | OQ-32 | How wide is the PDF layout, and how large are its margins? | 800 px wide, with 0.5 inch margins on every side. Normal text prints at about 10.8 pt and the smallest at about 8 pt. Extends OQ-08 | 720 px: larger text, more pages; 1024 px: text too small to read comfortably |
 | OQ-33 | What surrounds the wizard? | Only a close button at the top right, which is Cancel. The header with the wordmark and theme switch is hidden, so that nothing distracts. The theme still applies and, with System, follows the device | The header on every screen |
 | OQ-34 | Which is the main action when a step was opened from the report? | "Update report", also for the Enter key. In steps 1 and 2, Continue is a secondary button beside it | Continue as the main action |
+| OQ-35 | Which direction do the bars of the earnings chart have? | Horizontal, like the other charts. A negative amount is on the other side of the zero line. AC-13.5 is worded accordingly | Vertical bars, with a negative amount below the line. Large values would not fit on a phone |
+| OQ-36 | Where are the name and value of a bar? | On a line directly above the bar, at every width | Beside the bar on wide screens, and above it on small ones |
+| OQ-37 | Do the charts have tooltips? | No. Every value is always visible | Tooltips that repeat the values, also on keyboard focus |
 
 ## Approved details
 

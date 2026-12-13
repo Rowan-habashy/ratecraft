@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 
 import { createDecimal, divide } from "@/helpers/decimal";
 import {
+  formatAxisAmount,
   formatDate,
   formatHours,
   formatMoney,
@@ -69,4 +70,15 @@ test.each([
   [new Date(2027, 0, 5, 23, 59), "January 5, 2027"],
 ])("formats the local day of %s as %s", (date, expected) => {
   expect(formatDate(date)).toBe(expected);
+});
+
+test.each([
+  [0, "$0"],
+  [0.005, "$0.005"],
+  [100, "$100"],
+  [2500, "$2.5K"],
+  [40_000_000_000, "$40B"],
+  [-1_000_000, "−$1M"],
+])("the scale of a chart shortens %s to %s", (amount, expected) => {
+  expect(formatAxisAmount(amount)).toBe(expected);
 });

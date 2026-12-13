@@ -1,6 +1,9 @@
-import { type Ref, useState } from "react";
+import { type Ref, useMemo, useState } from "react";
 
+import { ComparisonChart } from "@/components/report/ComparisonChart";
+import { CompositionChart } from "@/components/report/CompositionChart";
 import { EarningsBreakdown } from "@/components/report/EarningsBreakdown";
+import { EarningsChart } from "@/components/report/EarningsChart";
 import { LowPriceWarning } from "@/components/report/LowPriceWarning";
 import { LowRateWarning } from "@/components/report/LowRateWarning";
 import { OfferComparison } from "@/components/report/OfferComparison";
@@ -11,6 +14,8 @@ import { ReportHeader } from "@/components/report/ReportHeader";
 import { ReportInputs } from "@/components/report/ReportInputs";
 import { ReportSection } from "@/components/report/ReportSection";
 import { SummaryCards } from "@/components/report/SummaryCards";
+import { TargetAchievement } from "@/components/report/TargetAchievement";
+import { createReportCharts } from "@/helpers/chart-data";
 import { useFinancialResults } from "@/hooks/useFinancialResults";
 import { useSessionDispatch } from "@/hooks/useSessionDispatch";
 
@@ -29,8 +34,17 @@ export function ReportPage({ titleRef }: ReportPageProps) {
   // The date is never stored. It is the day on which the report is shown (OQ-29).
   const [creationDate] = useState(() => new Date());
 
+  // The charts get new data only when the results change, not whenever the page is rendered.
+  const charts = useMemo(
+    () =>
+      pricingInputs &&
+      pricing &&
+      createReportCharts(pricingInputs, pricing, evaluation),
+    [pricingInputs, pricing, evaluation],
+  );
+
   // The report opens only with valid inputs, so this is here for the types.
-  if (!pricingInputs || !pricing) {
+  if (!pricingInputs || !pricing || !charts) {
     return null;
   }
 
@@ -54,6 +68,7 @@ export function ReportPage({ titleRef }: ReportPageProps) {
         </ReportSection>
         <ReportSection title="Project price">
           <PriceBreakdown inputs={pricingInputs} pricing={pricing} />
+          <CompositionChart parts={charts.composition} pricing={pricing} />
           {pricing.isPriceBelowMinimumOffer && (
             <LowPriceWarning pricing={pricing} />
           )}
@@ -64,6 +79,11 @@ export function ReportPage({ titleRef }: ReportPageProps) {
           }
         >
           <OfferComparison pricing={pricing} evaluation={evaluation} />
+          <ComparisonChart
+            bars={charts.comparison}
+            pricing={pricing}
+            evaluation={evaluation}
+          />
         </ReportSection>
         {evaluation && (
           <ReportSection title="Earnings from this offer">
@@ -71,9 +91,21 @@ export function ReportPage({ titleRef }: ReportPageProps) {
               inputs={pricingInputs}
               results={evaluation.results}
             />
+            {charts.earnings && (
+              <EarningsChart
+                bars={charts.earnings}
+                inputs={pricingInputs}
+                results={evaluation.results}
+              />
+            )}
           </ReportSection>
         )}
       </div>
+      {evaluation && (
+        <ReportSection title="Target achievement">
+          <TargetAchievement pricing={pricing} results={evaluation.results} />
+        </ReportSection>
+      )}
       {evaluation && (
         <ReportSection title="Recommendation">
           <Recommendation evaluation={evaluation} pricing={pricing} />
