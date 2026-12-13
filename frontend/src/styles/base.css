@@ -1,0 +1,26 @@
+/* The font and the page defaults. */
+@font-face {
+  font-family: "Inter";
+  src: url("../assets/InterVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  html {
+    @apply bg-background font-sans text-body;
+  }
+
+  /* Text inherits its final color, not the token. Each part with its own theme therefore sets it again. */
+  html,
+  [data-theme] {
+    @apply text-foreground;
+  }
+
+  /* An outline, unlike a shadow, stays visible when the device replaces colors. */
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+  }
+}

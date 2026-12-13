@@ -45,7 +45,7 @@ src/
 │   └── class-names          Small utility required by shadcn/ui
 ├── schemas/                 Input and stored-session schemas
 ├── types/                   Inputs, results, session state, and theme
-├── constants/               Input limits, storage keys, format version
+├── constants/               Input limits, storage keys, format version, PDF layout
 ├── styles/                  Global styles and design tokens
 └── tests/
     ├── unit/                Helpers, schemas, and reducer

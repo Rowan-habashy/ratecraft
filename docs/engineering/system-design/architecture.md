@@ -102,4 +102,4 @@ Data moves in one direction. Results are always derived from validated inputs an
 - No history, synchronization, or recovery after a session ends.
 - PDF text is an image and cannot be selected or read by assistive technology.
 - The browser Back button leaves the application.
-- PDF quality depends on browser rendering and must be verified early ([TDR-08](../../TDRs/TDR-08-client-side-pdf-from-the-rendered-report.md)).
+- PDF quality depends on browser rendering and was verified early with a sample ([TDR-08](../../TDRs/TDR-08-client-side-pdf-from-the-rendered-report.md)).

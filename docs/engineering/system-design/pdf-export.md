@@ -25,14 +25,39 @@ sequenceDiagram
 
 | Topic | Design |
 | --- | --- |
-| Export version | The same report sections at a fixed desktop width, in the Light theme, with animation off. Details are in the [Design System](../design-system/themes-and-pdf.md#pdf-appearance) |
+| Export version | The same report sections, 800 px wide (OQ-32), in the Light theme, with animation off. Details are in the [Design System](../design-system/themes-and-pdf.md#pdf-appearance) |
 | Static values | Inputs shown as text; buttons, tooltips, and focus marks removed |
 | Blocks | Each card group, chart with its title, or table part is one block. Each must fit on one page; longer tables are divided between rows |
 | Order | Header, inputs, summary, recommendation, minimum offer, breakdowns, charts, then active simulation |
-| Pages | US Letter, portrait, equal margins, page numbers |
+| Pages | US Letter, portrait, 0.5 inch margins (OQ-32), page numbers |
 | Consistency | Report data is fixed when the export starts, so later changes do not mix into the file |
 | Simulation | Included only when active, in its own labeled blocks |
 | Privacy | Libraries, fonts, and images come from the application itself; the file is created in memory |
 | File name | `ratecraft-report-YYYY-MM-DD.pdf`, using the local date |
 
-**First step in implementation:** check a representative report, with cards, charts, and design tokens, exported from both themes, in all four browsers (TDR-08). The capture scale and compression are chosen then.
+## Capture settings
+
+Chosen in [T004](../tasks/T004-verify-pdf-capture.md) on 2026-12-13 from a sample of three pages.
+
+| Setting | Value | Reason |
+| --- | --- | --- |
+| Scale | 2 | Text is clearly sharper than at 1.5. Scale 3 adds little, and files are about 40 to 60% larger |
+| Image format | PNG with fast compression | Lossless. JPEG files were 3 to 4 times larger, and stronger compression saved 3% but took longer |
+| Window width during capture | 1280 px | Token sizes depend on the window, so a phone would otherwise give another layout |
+
+| Engine | Time | File size |
+| --- | --- | --- |
+| Chrome 158 | 1.2 s; 3.3 s with a processor slowed down 4 times | 403 KB |
+| Firefox 150 | 1.3 s | 360 KB |
+| WebKit of macOS, the engine of Safari | 1.2 to 1.3 s | 399 KB |
+
+Measured on an Apple M3 Pro. A tab in the background can take much longer, because browsers slow it down.
+
+The helper corrects two things that the capture library does not do itself, only in the copy that is captured:
+
+- **Chart labels** become page text. The library turns a chart into an image, which cannot use Inter.
+- **Tabular numbers** get a letter spacing that is too small to see. Without it, columns of amounts do not line up.
+
+Page numbers use a standard PDF font, because they are not captured from the page.
+
+The owner confirmed that the file looks correct in Safari 26.3.1. Its time there was not measured separately from its engine. Edge was not tested ([TDR-08](../../TDRs/TDR-08-client-side-pdf-from-the-rendered-report.md)).

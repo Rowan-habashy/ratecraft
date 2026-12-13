@@ -2,7 +2,7 @@
 
 [← TDR index](README.md)
 
-**Status:** Accepted, subject to early browser verification · **Requirements:** FR-09, NFR-04, NFR-05, NFR-07 · **Decisions:** UX-05, UX-06, OQ-08
+**Status:** Accepted, verified 2026-12-13; Edge accepted from Chrome's result · **Requirements:** FR-09, NFR-04, NFR-05, NFR-07 · **Decisions:** UX-05, UX-06, OQ-08
 
 **Context and problem.** The PDF must look like the report, include its charts, download directly, and be created on the device. Tailwind CSS v4 uses `oklch` colors by default, which the original `html2canvas` [cannot read](https://github.com/niklasvh/html2canvas/issues/3269).
 
@@ -26,5 +26,16 @@
 | Browser canvas size or memory limits, especially on phones | Small blocks, captured one at a time |
 | Missing fonts or unfinished charts | Use local fonts, wait for them, and turn off animation |
 | The test fails in a supported browser | Raise a new open question. `@react-pdf/renderer` is the fallback, but it needs approval because it changes TD-06 |
+
+**Verification.** [T004](../engineering/tasks/T004-verify-pdf-capture.md) exported a sample with cards, tables, a chart, and the design tokens.
+
+| Browser | Result |
+| --- | --- |
+| Chrome 158 | Correct |
+| Firefox 150 | Correct |
+| Safari 26.3.1 | Correct, as checked by the owner. The engine of Safari was also tested separately |
+| Edge | **Not tested.** The owner accepted Chrome's result, because both browsers use the same engine |
+
+The complete report is still checked in all four browsers before release (T014, T015).
 
 **Consequences and limitations.** The PDF does not meet WCAG; the app itself is the accessible version. The PDF libraries load only when needed, from the application's own files, so no external request is made.

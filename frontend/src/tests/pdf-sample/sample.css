@@ -1,0 +1,4 @@
+/* The same styles as the application, which leaves out the classes of this sample. */
+@import "tailwindcss" source("../../");
+@import "../../styles/tokens.css";
+@import "../../styles/base.css";
