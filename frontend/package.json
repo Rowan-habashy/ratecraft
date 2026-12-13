@@ -21,6 +21,7 @@
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "decimal.js": "^10.6.0",
     "html2canvas-pro": "^2.6.6",
     "jspdf": "^4.2.1",
     "lucide-react": "^1.91.0",

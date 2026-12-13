@@ -1,0 +1,54 @@
+import type { Decimal } from "decimal.js";
+
+import { roundToNearestCent } from "@/helpers/decimal";
+
+const MINUS_SIGN = "−";
+const CENT_PLACES = 2;
+const ACHIEVEMENT_DECIMAL_PLACES = 1;
+
+/**
+ * Works on text, so that very large amounts keep every digit and never use scientific notation.
+ * Without a number of decimal places, the value is shown as it is.
+ */
+function formatAbsolute(value: Decimal, decimalPlaces?: number): string {
+  const [whole = "", decimals] = (
+    decimalPlaces === undefined
+      ? value.abs().toFixed()
+      : value.abs().toFixed(decimalPlaces)
+  ).split(".");
+  const groupedWhole = whole.replace(/\B(?=(\d{3})+$)/g, ",");
+
+  return decimals ? `${groupedWhole}.${decimals}` : groupedWhole;
+}
+
+// Zero can carry a sign after rounding, for example −$0.00005.
+function getSign(value: Decimal): string {
+  return value.isNegative() && !value.isZero() ? MINUS_SIGN : "";
+}
+
+export function formatMoney(amount: Decimal): string {
+  const rounded = roundToNearestCent(amount);
+
+  return `${getSign(rounded)}$${formatAbsolute(rounded, CENT_PLACES)}`;
+}
+
+/** The target is never zero, so it is never shown as $0.00 (DD-03). Other amounts can be. */
+export function formatTargetHourlyEarnings(target: Decimal): string {
+  return roundToNearestCent(target).isZero()
+    ? "less than $0.01"
+    : formatMoney(target);
+}
+
+/** Expects a percentage that the calculation already rounded to one decimal (BR-14). */
+export function formatTargetAchievement(percent: Decimal): string {
+  return `${getSign(percent)}${formatAbsolute(percent, ACHIEVEMENT_DECIMAL_PLACES)}%`;
+}
+
+/** For a percentage that the user entered. */
+export function formatPercent(percent: Decimal): string {
+  return `${formatAbsolute(percent)}%`;
+}
+
+export function formatHours(hours: Decimal): string {
+  return `${formatAbsolute(hours)} ${hours.equals("1") ? "hour" : "hours"}`;
+}
