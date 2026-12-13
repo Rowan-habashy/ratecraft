@@ -5,30 +5,31 @@ import {
   StepForm,
   type StepProps,
 } from "@/components/wizard/StepForm";
+import { INPUT_LABELS } from "@/constants/input-labels";
 import type { RateResults } from "@/types/financial";
 
 const FIELDS: StepField[] = [
   {
     name: "monthlyIncome",
-    label: "Desired monthly income",
+    label: INPUT_LABELS.monthlyIncome,
     prefix: "$",
     help: "What you want to have each month after business expenses and before taxes.",
   },
   {
     name: "monthlyExpenses",
-    label: "Monthly business expenses",
+    label: INPUT_LABELS.monthlyExpenses,
     prefix: "$",
     help: "Regular costs of your business, such as software or insurance. Enter 0 if you have none. Costs of a single project come in step 2. Enter each cost in only one of the two places.",
   },
   {
     name: "billableHours",
-    label: "Monthly billable hours",
+    label: INPUT_LABELS.billableHours,
     suffix: "hours",
     help: "Hours each month that customers pay for. Leave out time for administration or finding work.",
   },
   {
     name: "commissionPercent",
-    label: "Platform commission",
+    label: INPUT_LABELS.commissionPercent,
     suffix: "%",
     help: "The share that a platform keeps from each payment. Enter 0 if you do not use one.",
   },

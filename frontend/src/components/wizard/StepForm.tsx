@@ -1,4 +1,9 @@
-import { type ReactNode, type SubmitEvent, useState } from "react";
+import {
+  type MouseEvent,
+  type ReactNode,
+  type SubmitEvent,
+  useState,
+} from "react";
 
 import { Button } from "@/components/ui/button";
 import { TextField } from "@/components/ui/text-field";
@@ -18,7 +23,10 @@ export interface StepProps {
   inputs: InputDrafts;
   errors: FieldError[];
   onInputChange: (name: InputName, text: string) => void;
-  onContinue: () => void;
+  /** Absent when "Update report" replaces it. */
+  onContinue?: () => void;
+  /** Only for a step that was opened from the report. It is then the main action (OQ-34). */
+  onUpdateReport?: () => void;
   /** Absent in the first step. */
   onBack?: () => void;
 }
@@ -31,6 +39,11 @@ interface StepFormProps extends StepProps {
   children: ReactNode;
 }
 
+/** Leaving a field can show an error, which moves the button away before the click is complete. */
+function keepFocus(event: MouseEvent) {
+  event.preventDefault();
+}
+
 /** The fields and actions of a step. It continues only without errors, and otherwise shows all of them. */
 export function StepForm({
   fields,
@@ -39,50 +52,64 @@ export function StepForm({
   errors,
   onInputChange,
   onContinue,
+  onUpdateReport,
   onBack,
   children,
 }: StepFormProps) {
-  const [isSubmitted, setIsSubmitted] = useState(false);
+  // The report had only valid values, so an error that is already here comes from an edit that the user left (AC-02.6).
+  const [isSubmitted, setIsSubmitted] = useState(
+    onUpdateReport !== undefined && errors.length > 0,
+  );
   const isWideScreen = useIsWideScreen();
 
-  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
-    event.preventDefault();
+  /** Leaves the step, or shows all errors and moves to the first one. */
+  function leave(form: HTMLFormElement | null, action?: () => void) {
     const [firstError] = errors;
 
     if (!firstError) {
-      onContinue();
+      action?.();
       return;
     }
 
     setIsSubmitted(true);
-    const field = event.currentTarget.elements.namedItem(firstError.name);
+    const field = form?.elements.namedItem(firstError.name);
 
     if (field instanceof HTMLElement) {
       field.focus();
     }
   }
 
-  const backButton = onBack && (
-    <Button
-      key="back"
-      variant="secondary"
-      onMouseDown={(event) => event.preventDefault()}
-      onClick={onBack}
-    >
-      Back
-    </Button>
-  );
-  const continueButton = (
-    <Button
-      key="continue"
-      type="submit"
-      // Leaving a field can show an error, which moves this button away before the click is complete.
-      onMouseDown={(event) => event.preventDefault()}
-      className="sm:ml-auto"
-    >
-      Continue
-    </Button>
-  );
+  function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
+    event.preventDefault();
+    leave(event.currentTarget, onUpdateReport ?? onContinue);
+  }
+
+  const actions = [
+    onBack && (
+      <Button
+        key="back"
+        variant="secondary"
+        onMouseDown={keepFocus}
+        onClick={onBack}
+        className="sm:mr-auto"
+      >
+        Back
+      </Button>
+    ),
+    onUpdateReport && onContinue && (
+      <Button
+        key="continue"
+        variant="secondary"
+        onMouseDown={keepFocus}
+        onClick={(event) => leave(event.currentTarget.form, onContinue)}
+      >
+        Continue
+      </Button>
+    ),
+    <Button key="main" type="submit" onMouseDown={keepFocus}>
+      {onUpdateReport ? "Update report" : "Continue"}
+    </Button>,
+  ];
 
   return (
     <form noValidate onSubmit={handleSubmit} className="flex flex-col gap-6">
@@ -100,10 +127,8 @@ export function StepForm({
       ))}
       {children}
       {/* Small screens show the main action first. The Tab key follows the order of the elements. */}
-      <div className="flex flex-col gap-3 sm:flex-row">
-        {isWideScreen
-          ? [backButton, continueButton]
-          : [continueButton, backButton]}
+      <div className="flex flex-col gap-3 sm:flex-row sm:justify-end">
+        {isWideScreen ? actions : actions.reverse()}
       </div>
     </form>
   );

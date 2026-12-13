@@ -60,6 +60,13 @@ export function formatPercent(percent: Decimal): string {
   return `${formatNumber(percent)}%`;
 }
 
+const DATE_FORMAT = new Intl.DateTimeFormat("en-US", { dateStyle: "long" });
+
+/** The day on this device, such as December 14, 2026. */
+export function formatDate(date: Date): string {
+  return DATE_FORMAT.format(date);
+}
+
 export function formatHours(hours: Decimal): string {
   return `${formatNumber(hours)} ${hours.equals("1") ? "hour" : "hours"}`;
 }

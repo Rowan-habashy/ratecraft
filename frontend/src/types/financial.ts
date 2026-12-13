@@ -61,6 +61,8 @@ export interface Recommendation {
 export interface OfferEvaluation {
   results: OfferResults;
   recommendation: Recommendation;
+  /** Undefined when the offer reaches the minimum acceptable offer. */
+  missingAmount: Decimal | undefined;
 }
 
 /** An existing rate that is below the minimum (BR-15). */

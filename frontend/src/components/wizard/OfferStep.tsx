@@ -6,6 +6,7 @@ import {
   type StepProps,
 } from "@/components/wizard/StepForm";
 import { StepResults } from "@/components/wizard/StepResults";
+import { INPUT_LABELS } from "@/constants/input-labels";
 import { RECOMMENDATION_TITLES } from "@/constants/recommendation-titles";
 import { formatHours, formatMoney } from "@/helpers/formatting";
 import type {
@@ -17,7 +18,7 @@ import type {
 const FIELDS: StepField[] = [
   {
     name: "offer",
-    label: "Customer offer (optional)",
+    label: `${INPUT_LABELS.offer} (optional)`,
     prefix: "$",
     help: "The total that the customer would pay, before commission. Leave it blank if you have no offer yet.",
   },

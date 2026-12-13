@@ -2,6 +2,7 @@ import { expect, test } from "vitest";
 
 import { createDecimal, divide } from "@/helpers/decimal";
 import {
+  formatDate,
   formatHours,
   formatMoney,
   formatNumber,
@@ -61,4 +62,11 @@ test.each([
 test("formats a number without a unit and without rounding", () => {
   expect(formatNumber(createDecimal("10000"))).toBe("10,000");
   expect(formatNumber(createDecimal("0.01"))).toBe("0.01");
+});
+
+test.each([
+  [new Date(2026, 11, 14, 0, 0), "December 14, 2026"],
+  [new Date(2027, 0, 5, 23, 59), "January 5, 2027"],
+])("formats the local day of %s as %s", (date, expected) => {
+  expect(formatDate(date)).toBe(expected);
 });

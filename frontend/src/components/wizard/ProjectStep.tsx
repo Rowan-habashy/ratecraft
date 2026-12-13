@@ -1,4 +1,4 @@
-import { Message } from "@/components/ui/message";
+import { LowRateWarning } from "@/components/report/LowRateWarning";
 import { MissingInputs } from "@/components/wizard/MissingInputs";
 import { ProjectSummary } from "@/components/wizard/ProjectSummary";
 import {
@@ -6,37 +6,36 @@ import {
   StepForm,
   type StepProps,
 } from "@/components/wizard/StepForm";
-import { formatMoney } from "@/helpers/formatting";
+import { INPUT_LABELS } from "@/constants/input-labels";
+import { LOW_RATE_TITLE } from "@/constants/warning-titles";
 import type { LowRate, PricingInputs, PricingResults } from "@/types/financial";
 
 const FIELDS: StepField[] = [
   {
     name: "existingRate",
-    label: "Existing hourly rate (optional)",
+    label: `${INPUT_LABELS.existingRate} (optional)`,
     prefix: "$",
     help: "The rate that customers already pay you, before platform commission. Leave it blank to use your minimum gross hourly rate.",
   },
   {
     name: "projectHours",
-    label: "Project hours",
+    label: INPUT_LABELS.projectHours,
     suffix: "hours",
     help: "The hours that you expect to work on this project.",
   },
   {
     name: "contingencyPercent",
-    label: "Contingency",
+    label: INPUT_LABELS.contingencyPercent,
     suffix: "%",
     help: "A share of labor that you add for unexpected work. Enter 0 for none.",
   },
   {
     name: "projectExpenses",
-    label: "Project expenses",
+    label: INPUT_LABELS.projectExpenses,
     prefix: "$",
     help: "Costs that you have only because of this project. Enter 0 if there are none. Leave out the monthly expenses from step 1.",
   },
 ];
-
-const RATE_WARNING = "Your existing rate is below your minimum";
 
 interface ProjectStepProps extends StepProps {
   pricingInputs: PricingInputs | undefined;
@@ -55,13 +54,9 @@ export function ProjectStep({
       fields={FIELDS}
       notes={{
         existingRate: lowRate && (
-          <Message variant="warning" title={RATE_WARNING} isAnnounced={false}>
-            <p>
-              Customers pay you {formatMoney(lowRate.existingRate)} per hour.
-              You need at least {formatMoney(lowRate.minimumHourlyRate)} to meet
-              your target. You can still continue.
-            </p>
-          </Message>
+          <LowRateWarning lowRate={lowRate}>
+            You can still continue.
+          </LowRateWarning>
         ),
       }}
       {...stepProps}
@@ -69,7 +64,7 @@ export function ProjectStep({
       <ProjectSummary
         pricingInputs={pricingInputs}
         pricing={pricing}
-        rateWarning={lowRate && RATE_WARNING}
+        rateWarning={lowRate && LOW_RATE_TITLE}
         hint={
           <MissingInputs
             result="your project price"

@@ -34,7 +34,7 @@ Technical decisions TD-01 to TD-07 are recorded in the [Technical Decision Recor
 
 ### Open questions
 
-OQ-01 to OQ-28 were approved by the product owner on 2026-12-13. **OQ-29 is still open.**
+OQ-01 to OQ-33 were approved by the product owner on 2026-12-13, except OQ-29. OQ-29 and OQ-34 were approved on 2026-12-14. No question is open.
 
 | ID | Question | Approved decision | Alternative not chosen |
 | --- | --- | --- | --- |
@@ -66,16 +66,12 @@ OQ-01 to OQ-28 were approved by the product owner on 2026-12-13. **OQ-29 is stil
 | OQ-26 | Which figures appear in each wizard step and in the summary cards? | [Key figures](workflows-and-report.md#key-figures) | Recommendation only in the report; more summary cards |
 | OQ-27 | May one component be a class? | Yes, only the application error boundary, because React offers no other way to catch rendering errors | A further dependency |
 | OQ-28 | What color is the text of a Destructive button on hover? | A Destructive Foreground token with existing colors: `#FFFFFF` in Light and `#101918` in Dark | Primary Foreground; another hover style |
+| OQ-29 | Which date is the report's creation date? | The device's current date when the report is shown or exported. Nothing is stored, so the date changes when the report is opened again on another day | The date when the report was first created, stored with the session |
 | OQ-30 | Where is the application in the repository? | In `frontend/`, separate from documentation and workflows, without monorepo tools | At the repository root |
 | OQ-31 | Is branch coverage alone enough for financial and validation files? | No. These files also need 100% of functions, because a formula without conditions has no branches and would pass untested. Extends OQ-20 | Branches only |
 | OQ-32 | How wide is the PDF layout, and how large are its margins? | 800 px wide, with 0.5 inch margins on every side. Normal text prints at about 10.8 pt and the smallest at about 8 pt. Extends OQ-08 | 720 px: larger text, more pages; 1024 px: text too small to read comfortably |
 | OQ-33 | What surrounds the wizard? | Only a close button at the top right, which is Cancel. The header with the wordmark and theme switch is hidden, so that nothing distracts. The theme still applies and, with System, follows the device | The header on every screen |
-
-#### Still open
-
-| ID | Question | Options | Recommendation |
-| --- | --- | --- | --- |
-| OQ-29 | Which date is the report's creation date? It must be shown, but no date is part of the stored session | The device's current date when the report is shown or exported, with nothing stored; the date when the report was first created, stored with the session | The current date |
+| OQ-34 | Which is the main action when a step was opened from the report? | "Update report", also for the Enter key. In steps 1 and 2, Continue is a secondary button beside it | Continue as the main action |
 
 ## Approved details
 

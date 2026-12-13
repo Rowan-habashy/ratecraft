@@ -2,6 +2,7 @@ import type { Decimal } from "decimal.js";
 import { useMemo } from "react";
 
 import {
+  calculateMissingAmount,
   calculateOfferResults,
   calculatePricingResults,
   calculateRateResults,
@@ -34,7 +35,14 @@ function evaluateOffer(
 ): OfferEvaluation {
   const results = calculateOfferResults(inputs, offer);
 
-  return { results, recommendation: getRecommendation(pricing, results) };
+  return {
+    results,
+    recommendation: getRecommendation(pricing, results),
+    missingAmount: calculateMissingAmount(
+      offer,
+      pricing.minimumAcceptableOffer,
+    ),
+  };
 }
 
 function findLowRate(

@@ -1,33 +1,84 @@
-import type { Ref } from "react";
+import { type Ref, useState } from "react";
 
-import { Button } from "@/components/ui/button";
+import { EarningsBreakdown } from "@/components/report/EarningsBreakdown";
+import { LowPriceWarning } from "@/components/report/LowPriceWarning";
+import { LowRateWarning } from "@/components/report/LowRateWarning";
+import { OfferComparison } from "@/components/report/OfferComparison";
+import { PriceBreakdown } from "@/components/report/PriceBreakdown";
+import { RateBreakdown } from "@/components/report/RateBreakdown";
+import { Recommendation } from "@/components/report/Recommendation";
+import { ReportHeader } from "@/components/report/ReportHeader";
+import { ReportInputs } from "@/components/report/ReportInputs";
+import { ReportSection } from "@/components/report/ReportSection";
+import { SummaryCards } from "@/components/report/SummaryCards";
+import { useFinancialResults } from "@/hooks/useFinancialResults";
 import { useSessionDispatch } from "@/hooks/useSessionDispatch";
 
-/** T010 replaces this with the report. */
-export function ReportPage({
-  titleRef,
-}: {
+interface ReportPageProps {
   titleRef: Ref<HTMLHeadingElement>;
-}) {
+}
+
+export function ReportPage({ titleRef }: ReportPageProps) {
   const { dispatch } = useSessionDispatch();
+  const {
+    pricingInputs,
+    pricing,
+    lowRate,
+    originalOffer: evaluation,
+  } = useFinancialResults();
+  // The date is never stored. It is the day on which the report is shown (OQ-29).
+  const [creationDate] = useState(() => new Date());
+
+  // The report opens only with valid inputs, so this is here for the types.
+  if (!pricingInputs || !pricing) {
+    return null;
+  }
 
   return (
-    <div className="flex flex-col items-start gap-6">
-      <div>
-        <h1 ref={titleRef} tabIndex={-1} className="text-page-title">
-          Your report
-        </h1>
-        <p className="mt-2 max-w-text">
-          The report is not available yet. Your figures are kept in this tab.
-        </p>
+    <div className="flex flex-col gap-section">
+      <ReportHeader titleRef={titleRef} creationDate={creationDate} />
+      <ReportSection title="Your inputs">
+        <ReportInputs
+          inputs={pricingInputs}
+          offer={evaluation?.results.offer}
+          onEdit={(step) => dispatch({ type: "edit-opened", step })}
+        />
+      </ReportSection>
+      <ReportSection title="Summary">
+        <SummaryCards pricing={pricing} evaluation={evaluation} />
+      </ReportSection>
+      <div className="grid grid-cols-1 gap-x-card gap-y-section lg:grid-cols-2">
+        <ReportSection title="Hourly rate">
+          <RateBreakdown pricing={pricing} />
+          {lowRate && <LowRateWarning lowRate={lowRate} />}
+        </ReportSection>
+        <ReportSection title="Project price">
+          <PriceBreakdown inputs={pricingInputs} pricing={pricing} />
+          {pricing.isPriceBelowMinimumOffer && (
+            <LowPriceWarning pricing={pricing} />
+          )}
+        </ReportSection>
+        <ReportSection
+          title={
+            evaluation ? "Price, offer, and minimum" : "Price and minimum offer"
+          }
+        >
+          <OfferComparison pricing={pricing} evaluation={evaluation} />
+        </ReportSection>
+        {evaluation && (
+          <ReportSection title="Earnings from this offer">
+            <EarningsBreakdown
+              inputs={pricingInputs}
+              results={evaluation.results}
+            />
+          </ReportSection>
+        )}
       </div>
-      <Button
-        variant="secondary"
-        onClick={() => dispatch({ type: "edit-opened", step: "step-3" })}
-        className="w-full sm:w-auto"
-      >
-        Back to the steps
-      </Button>
+      {evaluation && (
+        <ReportSection title="Recommendation">
+          <Recommendation evaluation={evaluation} pricing={pricing} />
+        </ReportSection>
+      )}
     </div>
   );
 }

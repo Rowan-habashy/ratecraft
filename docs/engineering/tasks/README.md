@@ -17,7 +17,7 @@ The planned work for RateCraft, its order, and which task satisfies each accepta
 | T007 | [Implement session state, results, and recovery](T007-session-state-and-recovery.md) | Hold the session, derive results from it, and restore it after a refresh | Completed | T005, T006, T003 |
 | T008 | [Build the home page and the first wizard step](T008-home-page-and-wizard-start.md) | Let a freelancer start and see a sustainable hourly rate | Completed | T003, T006, T007 |
 | T009 | [Build the project and offer steps](T009-project-and-offer-steps.md) | Price a project and evaluate an optional offer in steps 2 and 3 | Completed | T008 |
-| T010 | [Build the financial report and editing](T010-financial-report.md) | Show the complete result, with or without an offer, and let the user correct it | Blocked | T009 |
+| T010 | [Build the financial report and editing](T010-financial-report.md) | Show the complete result, with or without an offer, and let the user correct it | In Progress | T009 |
 | T011 | [Add charts and target achievement to the report](T011-report-charts.md) | Visualize price, offer, earnings, and progress toward the target | Planned | T010, T004 |
 | T012 | [Add cancel and start over with confirmation](T012-cancel-and-start-over.md) | Let users discard their work safely and completely | Planned | T010, T016 |
 | T013 | [Build the negotiation simulator](T013-negotiation-simulator.md) | Evaluate other offers beside the original without changing it | Planned | T011 |
@@ -61,11 +61,7 @@ Recommended order: the identifiers, one after another, with [T016](T016-full-scr
 
 ## Blocking decisions
 
-| Decision | Blocks | Recorded in |
-| --- | --- | --- |
-| OQ-29: creation date of the report | [T010](T010-financial-report.md) | [Decisions](../../PRDs/decisions.md#still-open) |
-
-Work up to [T009](T009-project-and-offer-steps.md) is not affected.
+No decision blocks a task. OQ-29, which blocked [T010](T010-financial-report.md), was decided on 2026-12-14.
 
 ## Requirements coverage
 
