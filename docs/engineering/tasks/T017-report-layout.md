@@ -1,6 +1,6 @@
 # T017 — Arrange the report as a dashboard
 
-**Status:** In Progress
+**Status:** Completed
 
 ## What
 
@@ -75,7 +75,7 @@ A freelancer should understand an offer at a glance (US-19). The layout comes fi
 - [x] **5.** A pricing-only report has no empty place and no figure that needs an offer (AC-08.3).
 - [x] **6.** The PDF has the same order. At the input limits, nothing is clipped, split, or missing (AC-15.7), and a phone gives the same layout as a desktop (AC-15.8).
 - [x] **7.** Every figure, text, and recommendation is the same as before.
-- [ ] **8.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
+- [x] **8.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
 
 ## Testing and Verification
 
@@ -168,6 +168,13 @@ There are no open questions.
 **Next action:** `finalize-task`.
 
 ## Finalization Record
+
+### 2026-12-14 — FINALIZED
+
+**Pull request:** [Rowan-habashy/ratecraft#30](https://github.com/Rowan-habashy/ratecraft/pull/30), merged with the owner's approval as `6b1ef27`
+**Production:** <https://ratecraft-one.vercel.app>, deployment of `6b1ef27` succeeded and serves the reviewed build. Section order, summary amounts, and the order for the keyboard are correct. "Edit inputs" opens step 1, and "Update report" returns with the simulated offer kept. A report with a simulation was exported in 3.6 s on a slow connection, including the download of the PDF library, and one without an offer in 0.8 s. No requests to other hosts, and no console errors
+**Definition of Done:** all checks passed
+**Story status:** US-19 stays Not implemented, because AC-19.5 to AC-19.9 belong to [T018](T018-report-chart-forms.md)
 
 ### 2026-12-14 — READY_TO_MERGE
 
