@@ -33,6 +33,11 @@ export function roundToNearestCent(value: LibraryDecimal): LibraryDecimal {
   return value.toDecimalPlaces(CENT_PLACES, LibraryDecimal.ROUND_HALF_UP);
 }
 
+/** Up to two significant digits: 3,694.73 becomes 3,700. Only for the ends of a range, never for a result (OQ-42). */
+export function roundUpToTwoDigits(value: LibraryDecimal): LibraryDecimal {
+  return value.toSignificantDigits(2, LibraryDecimal.ROUND_UP);
+}
+
 /** Toward the lower number, also below zero: −1.09 becomes −1.1 (BR-14, AC-13.6). For percentages, not money. */
 export function roundDownToTenth(value: LibraryDecimal): LibraryDecimal {
   return value.toDecimalPlaces(TENTH_PLACES, LibraryDecimal.ROUND_FLOOR);

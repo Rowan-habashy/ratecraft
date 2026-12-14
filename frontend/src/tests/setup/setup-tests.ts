@@ -5,7 +5,16 @@ import { afterEach, beforeEach, vi } from "vitest";
 
 import { stubDeviceTheme } from "./device-theme";
 
+/** The test environment has no layout, so a size never changes. */
+class UnchangingSize {
+  observe() {}
+  unobserve() {}
+  disconnect() {}
+}
+
 beforeEach(() => {
+  // Charts and the slider measure themselves with it.
+  vi.stubGlobal("ResizeObserver", UnchangingSize);
   stubDeviceTheme("light");
 });
 

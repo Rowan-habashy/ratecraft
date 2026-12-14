@@ -74,7 +74,7 @@ export function HorizontalBars({
             style={{ gridTemplateRows: `1fr ${BAR_THICKNESS}px 1fr` }}
           >
             {/* The background keeps the grid lines away from the text. */}
-            <div className="flex flex-wrap content-end items-end justify-between gap-x-4 pb-1 text-small">
+            <div className="flex flex-wrap content-end items-end justify-between pb-1 text-small">
               <span className="bg-surface pr-2">{name}</span>
               <ChartAmount>{amount}</ChartAmount>
             </div>

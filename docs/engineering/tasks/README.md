@@ -26,7 +26,7 @@ The planned work for RateCraft, its order, and which task satisfies each accepta
 | T016 | [Give the wizard its own full-screen layout](T016-full-screen-wizard.md) | Remove distractions from the wizard, and let users leave it safely | Completed | T008 |
 | T017 | [Arrange the report as a dashboard](T017-report-layout.md) | Put key figures and the recommendation first, on a wider page with two columns | Completed | T014 |
 | T018 | [Give each report chart its own form](T018-report-chart-forms.md) | Show price, earnings, and target as donut, waterfall, and gauge, with tooltips | Completed | T017 |
-| T019 | [Make the simulator visual and interactive](T019-visual-simulator.md) | Try offers with a slider, and compare them with the original in charts | Planned | T018 |
+| T019 | [Make the simulator visual and interactive](T019-visual-simulator.md) | Try offers with a slider, and compare them with the original in charts | In Progress | T018 |
 
 Statuses: Planned, Blocked, Ready, In Progress, Completed, Superseded.
 

@@ -18,7 +18,7 @@ export default defineConfig({
       // Only financial and schema files have a required percentage (OQ-20). Functions count as well,
       // because a formula without conditions has no branches and would pass untested (OQ-31).
       thresholds: {
-        "src/helpers/{decimal,calculations,recommendation}.ts": {
+        "src/helpers/{decimal,calculations,recommendation,slider-range}.ts": {
           branches: 100,
           functions: 100,
         },

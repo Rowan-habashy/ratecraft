@@ -16,6 +16,8 @@
 - Bars are at most 24 px thick, with 4 px rounding at the data end only. Touching parts have a 2 px Surface gap.
 - A waterfall starts at zero. Each step begins where the last one ended, joined by a thin line in Input Border. The last bar starts at zero again.
 - Lines are 2 px thick, and marks at least 8 px wide.
+- In the line chart, the target is a horizontal dashed line and the minimum acceptable offer a vertical dotted one, both in Foreground. The original offer is a circle, and the simulated offer a diamond.
+- A simulated bar has Information Tint inside a dashed Information edge, like the area with the simulated results.
 - Use one scale per chart, with thin solid grid lines in Border. Bars always start at zero. No 3D, gradients, or second axis.
 - The parts of a donut also have a 2 px gap. The larger neighbor makes room for it, so that a small part stays visible.
 - A donut is only for parts that add up to a whole and cannot be negative.

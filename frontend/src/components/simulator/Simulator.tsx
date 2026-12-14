@@ -1,5 +1,7 @@
 import { type SubmitEvent, useState } from "react";
 
+import { OfferSlider } from "@/components/simulator/OfferSlider";
+import { SimulationCharts } from "@/components/simulator/SimulationCharts";
 import { SimulationResults } from "@/components/simulator/SimulationResults";
 import { Announcement } from "@/components/ui/announcement";
 import { Button } from "@/components/ui/button";
@@ -13,6 +15,8 @@ import type {
   PricingInputs,
   PricingResults,
 } from "@/types/financial";
+
+const CENT_PLACES = 2;
 
 interface SimulatorProps {
   inputs: PricingInputs;
@@ -34,21 +38,29 @@ export function Simulator({
   const { text, error } = useSimulatedOffer();
   const [isSubmitted, setIsSubmitted] = useState(false);
 
+  function changeOffer(newText: string) {
+    dispatch({ type: "simulated-offer-changed", text: newText });
+  }
+
   /** Results appear while typing, so Enter only shows what is wrong. */
   function handleSubmit(event: SubmitEvent<HTMLFormElement>) {
     event.preventDefault();
     setIsSubmitted(true);
   }
 
+  const hint = !simulation && (
+    <p>
+      {original
+        ? `Enter an amount other than ${formatMoney(original.results.offer)} to compare it with the original offer.`
+        : "Enter an amount to see what you would earn and whether it meets your target."}
+    </p>
+  );
+
   return (
     <>
-      <Card>
-        <form
-          noValidate
-          onSubmit={handleSubmit}
-          className="flex max-w-form flex-col items-start gap-4"
-        >
-          <div className="w-full">
+      <Card className="flex flex-col items-start gap-4">
+        <div className="grid w-full grid-cols-1 gap-x-12 gap-y-4 lg:grid-cols-2">
+          <form noValidate onSubmit={handleSubmit}>
             <TextField
               name="simulatedOffer"
               label="Simulated offer"
@@ -57,34 +69,45 @@ export function Simulator({
               value={text}
               error={error}
               isSubmitted={isSubmitted}
-              onChange={(newText) =>
-                dispatch({ type: "simulated-offer-changed", text: newText })
-              }
+              onChange={changeOffer}
             />
-          </div>
-          <Button
-            variant="secondary"
-            // Leaving the field can show an error, which moves the button away before the click is complete.
-            onMouseDown={(event) => event.preventDefault()}
-            onClick={() => dispatch({ type: "simulation-reset" })}
-          >
-            Reset
-          </Button>
-        </form>
+          </form>
+          {/* Outside the form, where its hidden field would stop Enter from working. */}
+          <OfferSlider
+            pricing={pricing}
+            originalOffer={original?.results.offer}
+            simulatedOffer={simulation?.results.offer}
+            onChange={(offer) => changeOffer(offer.toFixed(CENT_PLACES))}
+          />
+        </div>
+        <Button
+          variant="secondary"
+          // Leaving the field can show an error, which moves the button away before the click is complete.
+          onMouseDown={(event) => event.preventDefault()}
+          onClick={() => dispatch({ type: "simulation-reset" })}
+        >
+          Reset
+        </Button>
       </Card>
-      {simulation ? (
+      {(original ?? simulation) ? (
+        <SimulationCharts
+          inputs={inputs}
+          pricing={pricing}
+          original={original}
+          simulation={simulation}
+        >
+          {hint}
+        </SimulationCharts>
+      ) : (
+        hint
+      )}
+      {simulation && (
         <SimulationResults
           inputs={inputs}
           pricing={pricing}
           original={original}
           simulation={simulation}
         />
-      ) : (
-        <p>
-          {original
-            ? `Enter an amount other than ${formatMoney(original.results.offer)} to compare it with the original offer.`
-            : "Enter an amount to see what you would earn and whether it meets your target."}
-        </p>
       )}
       <Announcement
         text={simulation ? `Simulated. ${describeOutcome(simulation)}` : ""}

@@ -15,6 +15,7 @@ import { ReportInputs } from "@/components/report/ReportInputs";
 import { ReportSection } from "@/components/report/ReportSection";
 import { SummaryCards } from "@/components/report/SummaryCards";
 import { TargetAchievement } from "@/components/report/TargetAchievement";
+import { SimulationCharts } from "@/components/simulator/SimulationCharts";
 import { SimulationResults } from "@/components/simulator/SimulationResults";
 import { PDF_CONTENT_WIDTH_REM } from "@/constants/pdf-layout";
 import type { ReportCharts } from "@/helpers/chart-data";
@@ -131,15 +132,24 @@ export function ReportDocument({
       ) : (
         hourlyRate
       )}
-      {simulation && (
+      {(original ?? simulation) && (
         <ReportSection title="Negotiation simulator">
-          <SimulationResults
+          <SimulationCharts
             inputs={inputs}
             pricing={pricing}
             original={original}
             simulation={simulation}
           />
         </ReportSection>
+      )}
+      {/* A block of its own, because together they can be taller than a page. */}
+      {simulation && (
+        <SimulationResults
+          inputs={inputs}
+          pricing={pricing}
+          original={original}
+          simulation={simulation}
+        />
       )}
       <ReportSection title="Your inputs">
         <ReportInputs inputs={inputs} offer={original?.results.offer} />

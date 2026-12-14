@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { memo, useMemo } from "react";
 import { Pie, PieChart } from "recharts";
 
 import { ChartTooltip } from "@/components/report/ChartTooltip";
@@ -17,7 +17,8 @@ interface TargetAchievementProps {
 }
 
 /** The arc stops at 0% and 100%. The text always has the true percentage (BR-14). */
-export function TargetAchievement({
+// It skips rendering while the simulator changes, because drawing a chart is slow (AC-20.8).
+export const TargetAchievement = memo(function TargetAchievement({
   pricing,
   results,
 }: TargetAchievementProps) {
@@ -71,4 +72,4 @@ export function TargetAchievement({
       </div>
     </Card>
   );
-}
+});
