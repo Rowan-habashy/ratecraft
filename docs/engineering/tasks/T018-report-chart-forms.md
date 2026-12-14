@@ -186,6 +186,13 @@ One change was made after the pictures and files of the implementation: a filter
 
 ## Finalization Record
 
+### 2026-12-14 — READY_TO_MERGE
+
+**Pull request:** [Rowan-habashy/ratecraft#32](https://github.com/Rowan-habashy/ratecraft/pull/32)
+**Preview:** <https://ratecraft-git-feat-t018-report-d282b8-rowans-projects-7a8d847a.vercel.app>, commit `368a7bc`: serves the reviewed build. In a report with a loss, the three new charts are drawn with the right amounts and −1.1%, with no console errors. Later commits change only this record
+**Definition of Done:** all checks before the merge passed
+**Still to verify:** merge and production
+
 ### 2026-12-14 — READY_FOR_PR
 
 **Review approval:** 2026-12-14. No file in `frontend/` changed after the review. CR-001 stays open; it does not block.
