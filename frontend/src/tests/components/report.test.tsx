@@ -67,7 +67,7 @@ function getButton(name: string) {
   return screen.getByRole("button", { name });
 }
 
-test("AC-09.3, AC-13.1: a valid step 3 opens the report with all its sections", async () => {
+test("AC-09.3, AC-13.1, AC-19.1: a valid step 3 opens the report with all its sections", async () => {
   const user = openStep("step-3");
 
   await user.click(getButton("Continue"));
@@ -78,15 +78,15 @@ test("AC-09.3, AC-13.1: a valid step 3 opens the report with all its sections", 
       .getAllByRole("heading", { level: 2 })
       .map((heading) => heading.textContent),
   ).toEqual([
-    "Your inputs",
     "Summary",
-    "Hourly rate",
+    "Recommendation",
     "Project price",
     "Price, offer, and minimum",
     "Earnings from this offer",
     "Target achievement",
-    "Recommendation",
+    "Hourly rate",
     "Negotiation simulator",
+    "Your inputs",
   ]);
   expect(
     getSection("Summary")
@@ -97,6 +97,48 @@ test("AC-09.3, AC-13.1: a valid step 3 opens the report with all its sections", 
     expect.stringMatching(/^Estimated project price\$2,463\.15/),
     expect.stringMatching(/^Minimum acceptable offer\$2,259\.26/),
     expect.stringMatching(/^Effective hourly earnings\$51\.25/),
+  ]);
+});
+
+test.each(["2500", ""])(
+  "AC-19.2: only the minimum acceptable offer is emphasized, with an offer of '%s'",
+  (offer) => {
+    openReport({ offer });
+
+    const emphasized = getSection("Summary")
+      .getAllByRole("group")
+      .filter((card) => card.classList.contains("border-2"));
+    expect(emphasized).toHaveLength(1);
+    expect(emphasized[0]).toHaveAccessibleName("Minimum acceptable offer");
+  },
+);
+
+test("AC-19.4: the actions start with the main one, and Edit inputs opens step 1 with everything kept", async () => {
+  const user = openReport({ offer: "2000" });
+  expect(
+    screen
+      .getAllByRole("button")
+      .slice(0, 3)
+      .map((button) => button.textContent),
+  ).toEqual([
+    expect.stringContaining("Export PDF"),
+    "Edit inputs",
+    "Start over",
+  ]);
+
+  await user.click(getButton("Edit inputs"));
+
+  expect(
+    screen.getByRole("heading", { level: 1, name: /Step 1 of 3/ }),
+  ).toHaveFocus();
+  expect(
+    screen.getByRole("textbox", { name: "Desired monthly income" }),
+  ).toHaveValue("5000");
+  await user.click(getButton("Update report"));
+  expectReport();
+  expect(getRows("Your inputs")).toContainEqual([
+    "Customer offer",
+    "$2,000.00",
   ]);
 });
 

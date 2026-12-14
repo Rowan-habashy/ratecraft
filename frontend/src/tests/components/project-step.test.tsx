@@ -149,7 +149,9 @@ test("AC-04.3, AC-04.4, and AC-04.6: a low rate warns without blocking, and clea
   expect(screen.getByText(RATE_WARNING)).toBeVisible();
   expect(screen.getByText(/You need at least \$50\.93/)).toBeVisible();
   expect(screen.getByText(PRICE_WARNING)).toBeVisible();
-  expect(screen.getByText(/you need at least \$2,259\.26/)).toBeVisible();
+  expect(screen.getByText(/^The estimated price is/)).toHaveTextContent(
+    "The estimated price is $2,202.23, but you need at least $2,259.26 to meet your target.",
+  );
   expect(getMinimumOffer().getByText("$2,259.26")).toBeVisible();
 
   await user.clear(getField("Existing hourly rate (optional)"));

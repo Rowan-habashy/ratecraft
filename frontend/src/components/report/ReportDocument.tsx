@@ -57,6 +57,12 @@ export function ReportDocument({
   creationDate,
 }: ReportDocumentProps) {
   const { inputs, pricing, lowRate, original, simulation, charts } = report;
+  const hourlyRate = (
+    <ReportSection title="Hourly rate">
+      <RateBreakdown pricing={pricing} />
+      {lowRate && <LowRateWarning lowRate={lowRate} />}
+    </ReportSection>
+  );
 
   return (
     <div
@@ -74,9 +80,6 @@ export function ReportDocument({
         <p className="text-section-title text-primary">RateCraft</p>
         <ReportHeader creationDate={creationDate} />
       </div>
-      <ReportSection title="Your inputs">
-        <ReportInputs inputs={inputs} offer={original?.results.offer} />
-      </ReportSection>
       <ReportSection title="Summary">
         <SummaryCards pricing={pricing} evaluation={original} />
       </ReportSection>
@@ -86,50 +89,47 @@ export function ReportDocument({
         </ReportSection>
       )}
       <SectionPair>
+        <ReportSection title="Project price">
+          <PriceBreakdown inputs={inputs} pricing={pricing} />
+          <CompositionChart parts={charts.composition} pricing={pricing} />
+          {pricing.isPriceBelowMinimumOffer && (
+            <LowPriceWarning pricing={pricing} />
+          )}
+        </ReportSection>
         <ReportSection
           title={
             original ? "Price, offer, and minimum" : "Price and minimum offer"
           }
         >
           <OfferComparison pricing={pricing} evaluation={original} />
-        </ReportSection>
-        <ReportSection title="Hourly rate">
-          <RateBreakdown pricing={pricing} />
-          {lowRate && <LowRateWarning lowRate={lowRate} />}
+          <ComparisonChart
+            bars={charts.comparison}
+            pricing={pricing}
+            evaluation={original}
+          />
         </ReportSection>
       </SectionPair>
-      <SectionPair>
-        <ReportSection title="Project price">
-          <PriceBreakdown inputs={inputs} pricing={pricing} />
-          {pricing.isPriceBelowMinimumOffer && (
-            <LowPriceWarning pricing={pricing} />
-          )}
-        </ReportSection>
-        {original && (
+      {original ? (
+        <SectionPair>
           <ReportSection title="Earnings from this offer">
             <EarningsBreakdown inputs={inputs} results={original.results} />
+            {charts.earnings && (
+              <EarningsChart
+                bars={charts.earnings}
+                inputs={inputs}
+                results={original.results}
+              />
+            )}
           </ReportSection>
-        )}
-      </SectionPair>
-      {original && (
-        <ReportSection title="Target achievement">
-          <TargetAchievement pricing={pricing} results={original.results} />
-        </ReportSection>
-      )}
-      <ReportSection title="Charts">
-        <CompositionChart parts={charts.composition} pricing={pricing} />
-      </ReportSection>
-      <ComparisonChart
-        bars={charts.comparison}
-        pricing={pricing}
-        evaluation={original}
-      />
-      {original && charts.earnings && (
-        <EarningsChart
-          bars={charts.earnings}
-          inputs={inputs}
-          results={original.results}
-        />
+          <div className="flex flex-col gap-section">
+            <ReportSection title="Target achievement">
+              <TargetAchievement pricing={pricing} results={original.results} />
+            </ReportSection>
+            {hourlyRate}
+          </div>
+        </SectionPair>
+      ) : (
+        hourlyRate
       )}
       {simulation && (
         <ReportSection title="Negotiation simulator">
@@ -141,6 +141,9 @@ export function ReportDocument({
           />
         </ReportSection>
       )}
+      <ReportSection title="Your inputs">
+        <ReportInputs inputs={inputs} offer={original?.results.offer} />
+      </ReportSection>
     </div>
   );
 }

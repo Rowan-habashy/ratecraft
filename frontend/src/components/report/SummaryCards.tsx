@@ -34,6 +34,7 @@ export function SummaryCards({ pricing, evaluation }: SummaryCardsProps) {
           label="Minimum acceptable offer"
           amount={formatMoney(pricing.minimumAcceptableOffer)}
           explanation="The lowest offer that meets your target."
+          isEmphasized
         />
         {evaluation && (
           <KeyAmount

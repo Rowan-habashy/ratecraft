@@ -1,3 +1,4 @@
+import { Pencil } from "lucide-react";
 import { type Ref, useMemo, useState } from "react";
 
 import { ComparisonChart } from "@/components/report/ComparisonChart";
@@ -23,10 +24,13 @@ import { StartOver } from "@/components/report/StartOver";
 import { SummaryCards } from "@/components/report/SummaryCards";
 import { TargetAchievement } from "@/components/report/TargetAchievement";
 import { Simulator } from "@/components/simulator/Simulator";
+import { Button } from "@/components/ui/button";
 import { createReportCharts } from "@/helpers/chart-data";
+import { cn } from "@/helpers/class-names";
 import { useFinancialResults } from "@/hooks/useFinancialResults";
 import { usePdfExport } from "@/hooks/usePdfExport";
 import { useSessionDispatch } from "@/hooks/useSessionDispatch";
+import type { WizardStep } from "@/types/session";
 
 interface ReportPageProps {
   titleRef: Ref<HTMLHeadingElement>;
@@ -56,6 +60,10 @@ export function ReportPage({ titleRef }: ReportPageProps) {
     [pricingInputs, pricing, evaluation],
   );
 
+  function editStep(step: WizardStep) {
+    dispatch({ type: "edit-opened", step });
+  }
+
   // The report opens only with valid inputs, so this is here for the types.
   if (!pricingInputs || !pricing || !charts) {
     return null;
@@ -64,7 +72,7 @@ export function ReportPage({ titleRef }: ReportPageProps) {
   return (
     <div className="flex flex-col gap-section">
       <div className="flex flex-col gap-4">
-        <div className="flex flex-col items-start gap-4 sm:flex-row sm:justify-between">
+        <div className="flex flex-col items-start gap-4 lg:flex-row lg:justify-between">
           <ReportHeader titleRef={titleRef} creationDate={creationDate} />
           <div className="flex w-full flex-col gap-3 sm:w-auto sm:shrink-0 sm:flex-row">
             <ExportButton
@@ -80,26 +88,24 @@ export function ReportPage({ titleRef }: ReportPageProps) {
                 })
               }
             />
+            <Button variant="secondary" onClick={() => editStep("step-1")}>
+              <Pencil aria-hidden="true" className="size-icon" />
+              Edit inputs
+            </Button>
             <StartOver />
           </div>
         </div>
         <ExportStatus isExporting={isExporting} outcome={outcome} />
       </div>
-      <ReportSection title="Your inputs">
-        <ReportInputs
-          inputs={pricingInputs}
-          offer={evaluation?.results.offer}
-          onEdit={(step) => dispatch({ type: "edit-opened", step })}
-        />
-      </ReportSection>
       <ReportSection title="Summary">
         <SummaryCards pricing={pricing} evaluation={evaluation} />
       </ReportSection>
-      <div className="grid grid-cols-1 gap-x-card gap-y-section lg:grid-cols-2">
-        <ReportSection title="Hourly rate">
-          <RateBreakdown pricing={pricing} />
-          {lowRate && <LowRateWarning lowRate={lowRate} />}
+      {evaluation && (
+        <ReportSection title="Recommendation">
+          <Recommendation evaluation={evaluation} pricing={pricing} />
         </ReportSection>
+      )}
+      <div className="grid grid-cols-1 gap-x-card gap-y-section lg:grid-cols-2">
         <ReportSection title="Project price">
           <PriceBreakdown inputs={pricingInputs} pricing={pricing} />
           <CompositionChart parts={charts.composition} pricing={pricing} />
@@ -134,23 +140,40 @@ export function ReportPage({ titleRef }: ReportPageProps) {
             )}
           </ReportSection>
         )}
+        {/* Without an offer, the hourly rate has the row for itself. */}
+        <div
+          className={cn(
+            "flex flex-col gap-section",
+            !evaluation && "lg:col-span-2",
+          )}
+        >
+          {evaluation && (
+            <ReportSection title="Target achievement">
+              <TargetAchievement
+                pricing={pricing}
+                results={evaluation.results}
+              />
+            </ReportSection>
+          )}
+          <ReportSection title="Hourly rate">
+            <RateBreakdown pricing={pricing} />
+            {lowRate && <LowRateWarning lowRate={lowRate} />}
+          </ReportSection>
+        </div>
       </div>
-      {evaluation && (
-        <ReportSection title="Target achievement">
-          <TargetAchievement pricing={pricing} results={evaluation.results} />
-        </ReportSection>
-      )}
-      {evaluation && (
-        <ReportSection title="Recommendation">
-          <Recommendation evaluation={evaluation} pricing={pricing} />
-        </ReportSection>
-      )}
       <ReportSection title="Negotiation simulator">
         <Simulator
           inputs={pricingInputs}
           pricing={pricing}
           original={evaluation}
           simulation={simulation}
+        />
+      </ReportSection>
+      <ReportSection title="Your inputs">
+        <ReportInputs
+          inputs={pricingInputs}
+          offer={evaluation?.results.offer}
+          onEdit={editStep}
         />
       </ReportSection>
       {content && <ReportDocument ref={contentRef} {...content} />}

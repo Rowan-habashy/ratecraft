@@ -13,13 +13,27 @@ interface KeyAmountProps {
   amount: string;
   /** One line about what the amount includes. */
   explanation: string;
+  /** For the one amount that matters most in a view. */
+  isEmphasized?: boolean;
 }
 
-export function KeyAmount({ label, amount, explanation }: KeyAmountProps) {
+export function KeyAmount({
+  label,
+  amount,
+  explanation,
+  isEmphasized = false,
+}: KeyAmountProps) {
   const labelId = useId();
 
   return (
-    <Card role="group" aria-labelledby={labelId} className="@container">
+    <Card
+      role="group"
+      aria-labelledby={labelId}
+      className={cn(
+        "@container",
+        isEmphasized && "border-2 border-primary bg-primary-tint",
+      )}
+    >
       <p id={labelId} className="text-card-title">
         {label}
       </p>
