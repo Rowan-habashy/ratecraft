@@ -24,7 +24,7 @@ The planned work for RateCraft, its order, and which task satisfies each accepta
 | T014 | [Export the report as a PDF](T014-pdf-export.md) | Download the complete report, created on the device | Completed | T004, T013 |
 | T015 | [Verify the complete application for release](T015-release-verification.md) | Prove privacy, browser support, accessibility, and speed on the finished product | Planned | T012, T014, T019 |
 | T016 | [Give the wizard its own full-screen layout](T016-full-screen-wizard.md) | Remove distractions from the wizard, and let users leave it safely | Completed | T008 |
-| T017 | [Arrange the report as a dashboard](T017-report-layout.md) | Put key figures and the recommendation first, on a wider page with two columns | In Progress | T014 |
+| T017 | [Arrange the report as a dashboard](T017-report-layout.md) | Put key figures and the recommendation first, on a wider page with two columns | Completed | T014 |
 | T018 | [Give each report chart its own form](T018-report-chart-forms.md) | Show price, earnings, and target as donut, waterfall, and gauge, with tooltips | Planned | T017 |
 | T019 | [Make the simulator visual and interactive](T019-visual-simulator.md) | Try offers with a slider, and compare them with the original in charts | Planned | T018 |
 
