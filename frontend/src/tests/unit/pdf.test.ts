@@ -1,6 +1,15 @@
-import { expect, test } from "vitest";
+import { expect, test, vi } from "vitest";
 
-import { placeBlock, type BlockPlacement } from "@/helpers/pdf";
+import {
+  type BlockPlacement,
+  createPdf,
+  createPdfFileName,
+  placeBlock,
+} from "@/helpers/pdf";
+
+const { capture } = vi.hoisted(() => ({ capture: vi.fn() }));
+// The test environment cannot draw.
+vi.mock("html2canvas-pro", () => ({ default: capture }));
 
 // US Letter is 792 points high. Margins of 36 points leave 720 points, from 36 to 756.
 const FULL_PAGE = 720;
@@ -52,4 +61,40 @@ test("AC-15.7 gives a block as high as the page a page of its own", () => {
 
 test("AC-15.7 refuses a block that is taller than a page instead of cutting it off", () => {
   expect(() => placeBlock(FULL_PAGE + 0.1)).toThrow();
+});
+
+test("AC-15.7, AC-15.8: larger text in the browser gives the same size in the PDF", async () => {
+  Object.defineProperty(document, "fonts", {
+    value: { ready: Promise.resolve() },
+    configurable: true,
+  });
+  capture.mockResolvedValue(document.createElement("canvas"));
+  const block = document.createElement("div");
+  const width = vi.spyOn(block, "offsetWidth", "get");
+
+  // The canvas has no image here, so only the capture settings can be checked.
+  width.mockReturnValue(800);
+  await createPdf([block]).catch(() => undefined);
+  width.mockReturnValue(1600);
+  await createPdf([block]).catch(() => undefined);
+
+  expect(capture).toHaveBeenNthCalledWith(
+    1,
+    block,
+    expect.objectContaining({ scale: 2, windowWidth: 1280 }),
+  );
+  expect(capture).toHaveBeenNthCalledWith(
+    2,
+    block,
+    expect.objectContaining({ scale: 1, windowWidth: 2560 }),
+  );
+});
+
+test("AC-15.1: the file name has the local day with two digits for month and day", () => {
+  expect(createPdfFileName(new Date(2026, 0, 5, 23, 59))).toBe(
+    "ratecraft-report-2026-01-05.pdf",
+  );
+  expect(createPdfFileName(new Date(2026, 11, 14, 0, 1))).toBe(
+    "ratecraft-report-2026-12-14.pdf",
+  );
 });

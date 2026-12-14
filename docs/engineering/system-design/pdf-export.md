@@ -56,7 +56,11 @@ Measured on an Apple M3 Pro. A tab in the background can take much longer, becau
 The helper corrects two things that the capture library does not do itself, only in the copy that is captured:
 
 - **Chart labels** become page text. The library turns a chart into an image, which cannot use Inter.
-- **Tabular numbers** get a letter spacing that is too small to see. Without it, columns of amounts do not line up.
+- **Digits in tabular numbers** are placed one by one, each in the middle of its space. Without it, columns of amounts do not line up, or narrow digits such as 1 leave a visible gap.
+
+The width of 800 px applies to the normal text size. If the browser has larger text, the export version grows with it and is made smaller again on the page. The layout stays the same, and no block becomes taller than a page.
+
+Charts only draw while the page is visible. If the user changes to another tab at the start, the export can wait until they return.
 
 Page numbers use a standard PDF font, because they are not captured from the page.
 

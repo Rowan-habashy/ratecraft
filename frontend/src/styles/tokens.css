@@ -117,6 +117,14 @@
   }
 }
 
+/* The PDF has the sizes of a wide screen on every device, and no shadows. */
+[data-pdf] {
+  --card-space: 1.5rem;
+  --page-title-size: 1.875rem;
+  --page-title-line: 2.25rem;
+  --elevation-card: 0 0 rgb(0 0 0 / 0%);
+}
+
 @media (prefers-reduced-motion: reduce) {
   :root {
     --motion-fast: 0ms;
