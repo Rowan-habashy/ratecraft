@@ -1,97 +1,108 @@
-import { useMemo } from "react";
-import { Bar, BarChart, type BarShapeProps, Rectangle } from "recharts";
+import { Pie, PieChart, type PieSectorShapeProps, Sector } from "recharts";
 
 import { ChartAmount } from "@/components/report/ChartAmount";
 import { ChartCard } from "@/components/report/ChartCard";
-import { ChartScale } from "@/components/report/ChartScale";
+import { ChartTooltip } from "@/components/report/ChartTooltip";
+import { PART_GAP } from "@/constants/chart-layout";
 import {
-  BAR_CORNER,
-  BAR_THICKNESS,
-  CHART_SCALE_HEIGHT,
-  PART_GAP,
-} from "@/constants/chart-layout";
-import {
-  type ChartBar,
+  type ChartShare,
   findPartGaps,
   type PartGaps,
 } from "@/helpers/chart-data";
-import { formatMoney } from "@/helpers/formatting";
+import { formatMoney, isLongAmount } from "@/helpers/formatting";
 import type { PricingResults } from "@/types/financial";
 
-const CHART_HEIGHT = BAR_THICKNESS + BAR_CORNER * 2 + CHART_SCALE_HEIGHT;
+const DEGREES_PER_RADIAN = 180 / Math.PI;
 
-/** A part without the space of its gaps. At least half of it stays visible. */
-function drawPart(shape: BarShapeProps, { before, after }: PartGaps) {
-  const x = Number(shape.x);
-  const width = Number(shape.width);
+/** A part without the space of its gaps. At least half of it stays visible. The parts go clockwise. */
+function drawPart(shape: PieSectorShapeProps, { before, after }: PartGaps) {
+  const { startAngle, endAngle, innerRadius, outerRadius } = shape;
   const gaps = Number(before) + Number(after);
-  const gap = gaps === 0 ? 0 : Math.min(PART_GAP, width / 2 / gaps);
+  const middleRadius = (innerRadius + outerRadius) / 2;
+  const gap =
+    gaps === 0
+      ? 0
+      : Math.min(
+          (PART_GAP / middleRadius) * DEGREES_PER_RADIAN,
+          (startAngle - endAngle) / 2 / gaps,
+        );
 
   return (
-    <Rectangle {...shape} x={before ? x + gap : x} width={width - gap * gaps} />
+    <Sector
+      {...shape}
+      startAngle={before ? startAngle - gap : startAngle}
+      endAngle={after ? endAngle + gap : endAngle}
+    />
   );
 }
 
 interface CompositionChartProps {
-  parts: ChartBar[];
+  parts: ChartShare[];
   pricing: PricingResults;
 }
 
-/** The parts of the estimated project price in one bar. Its legend has the amounts. */
+/** The parts of the estimated project price, which are never negative and add up to it. */
 export function CompositionChart({ parts, pricing }: CompositionChartProps) {
-  // The library needs one named row with all parts. It stays the same while the parts do.
-  const rows = useMemo(
-    () => [
-      {
-        name: "Estimated project price",
-        ...Object.fromEntries(parts.map(({ name, length }) => [name, length])),
-      },
-    ],
-    [parts],
-  );
-  const lastPart = parts.findLast(({ length }) => length > 0);
+  const price = formatMoney(pricing.estimatedProjectPrice);
+  const isPriceInCenter = !isLongAmount(price);
 
   return (
     <ChartCard
       title="What the price is made of"
-      summary={`Bar chart: labor, contingency, and expense recovery add up to the estimated project price of ${formatMoney(pricing.estimatedProjectPrice)}.`}
+      summary={`Donut chart: labor, contingency, and expense recovery add up to the estimated project price of ${price}.`}
     >
-      <ul className="mb-4 flex flex-col gap-2 text-small">
-        {parts.map(({ name, amount, fill }) => (
-          <li key={name} className="flex flex-wrap items-center gap-x-2">
-            <span
-              className="size-3 rounded-full"
-              style={{ backgroundColor: fill }}
+      <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
+        <div className="@container relative aspect-square w-round-chart max-w-full">
+          <PieChart
+            responsive
+            accessibilityLayer={false}
+            margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
+            style={{ width: "100%", height: "100%" }}
+          >
+            <Pie
+              data={parts}
+              dataKey="size"
+              innerRadius="72%"
+              outerRadius="100%"
+              startAngle={90}
+              endAngle={-270}
+              stroke="none"
+              rootTabIndex={-1}
+              shape={(shape: PieSectorShapeProps) =>
+                drawPart(
+                  shape,
+                  findPartGaps(parts, shape.payload as ChartShare),
+                )
+              }
+              isAnimationActive={false}
             />
-            {name}
-            <ChartAmount>{amount}</ChartAmount>
-          </li>
-        ))}
-      </ul>
-      <BarChart
-        layout="vertical"
-        data={rows}
-        margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
-        responsive
-        accessibilityLayer={false}
-        style={{ width: "100%", height: CHART_HEIGHT }}
-      >
-        <ChartScale />
-        {parts.map((part) => (
-          <Bar
-            key={part.name}
-            dataKey={part.name}
-            stackId="price"
-            barSize={BAR_THICKNESS}
-            fill={part.fill}
-            shape={(shape: BarShapeProps) =>
-              drawPart(shape, findPartGaps(parts, part))
-            }
-            radius={part === lastPart ? [0, BAR_CORNER, BAR_CORNER, 0] : 0}
-            isAnimationActive={false}
-          />
-        ))}
-      </BarChart>
+            <ChartTooltip />
+          </PieChart>
+          {isPriceInCenter && (
+            <p className="pointer-events-none absolute inset-0 flex items-center justify-center text-card-title tabular-nums @max-[10rem]:text-caption @max-[10rem]:font-semibold">
+              {price}
+            </p>
+          )}
+        </div>
+        <ul className="flex flex-1 basis-legend flex-col gap-2 text-small">
+          {parts.map(({ name, amount, fill }) => (
+            <li key={name} className="flex flex-wrap items-center gap-x-2">
+              <span
+                className="size-3 rounded-full"
+                style={{ backgroundColor: fill }}
+              />
+              {name}
+              <ChartAmount>{amount}</ChartAmount>
+            </li>
+          ))}
+          {!isPriceInCenter && (
+            <li className="flex flex-wrap items-center gap-x-2 border-t border-border pt-2 font-semibold">
+              Total
+              <ChartAmount>{price}</ChartAmount>
+            </li>
+          )}
+        </ul>
+      </div>
     </ChartCard>
   );
 }

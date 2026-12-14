@@ -1,4 +1,4 @@
-import { screen, within } from "@testing-library/react";
+import { fireEvent, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 
@@ -479,7 +479,7 @@ test("AC-13.8, OQ-29: the report states its date, currency, and taxes, and store
 });
 
 describe("charts", () => {
-  test("AC-13.1, AC-13.2: the price has a composition chart with all its parts", () => {
+  test("AC-13.1, AC-13.2, AC-19.5: the price has a donut with all its parts", () => {
     openReport();
 
     const section = getSection("Project price");
@@ -494,7 +494,9 @@ describe("charts", () => {
       "Contingency$203.72",
       "Expense recovery$222.23",
     ]);
-    expect(section.getByText(/^Bar chart/)).toHaveTextContent(
+    // In the price breakdown, and in the center of the donut.
+    expect(section.getAllByText("$2,463.15")).toHaveLength(2);
+    expect(section.getByText(/^Donut chart/)).toHaveTextContent(
       "add up to the estimated project price of $2,463.15.",
     );
   });
@@ -537,24 +539,33 @@ describe("charts", () => {
   });
 
   test.each([
-    ["AC-13.4", "2500", "$250.00", "$2,050.00"],
-    ["AC-13.5", "200", "$20.00", "−$20.00"],
-    ["nothing left", "222.22", "$22.22", "$0.00"],
+    ["AC-13.4, AC-19.6", "2500", "$2,500.00", "$250.00", "$2,050.00"],
+    ["AC-13.5, AC-19.6", "200", "$200.00", "$20.00", "−$20.00"],
+    ["nothing left", "222.22", "$222.22", "$22.22", "$0.00"],
   ])(
     "%s: the earnings chart of an offer of %s",
-    (_criterion, offer, commission, net) => {
+    (_criterion, offer, amount, commission, net) => {
       openReport({ offer });
 
       expect(getChartRows("Earnings from this offer")).toEqual([
-        `Platform commission${commission}`,
-        "Project expenses$200.00",
+        `Customer offer${amount}`,
+        `Platform commission−${commission}`,
+        "Project expenses−$200.00",
         `Net project earnings${net}`,
       ]);
       expect(
-        getSection("Earnings from this offer").getByText(/^Bar chart/),
-      ).toHaveTextContent(`net project earnings are ${net}.`);
+        getSection("Earnings from this offer").getByText(/^Waterfall chart/),
+      ).toHaveTextContent(
+        `Waterfall chart: from the offer of ${amount}, after platform commission of ${commission} and project expenses of $200.00, net project earnings are ${net}.`,
+      );
     },
   );
+
+  test("AC-19.5: a total that is too long for the donut is below its parts", () => {
+    openReport({ existingRate: "10000", projectHours: "10000" });
+
+    expect(getChartRows("Project price").at(-1)).toBe("Total$110,000,222.23");
+  });
 });
 
 test.each([
@@ -564,7 +575,7 @@ test.each([
   ["2500", "111.8%", "100"],
   ["200", "−1.1%", "0"],
 ])(
-  "AC-13.6: an offer of %s achieves %s, with a bar of %s percent",
+  "AC-13.6, AC-19.7: an offer of %s achieves %s, with an arc of %s percent",
   (offer, achievement, fill) => {
     openReport({ offer });
 
@@ -576,24 +587,39 @@ test.each([
   },
 );
 
-describe("drawn bars", () => {
+describe("drawn charts", () => {
   const CHART_WIDTH = 300;
 
   beforeEach(() => {
     stubChartSize(CHART_WIDTH, 248);
   });
 
-  test("AC-13.2, CR-002: a small part of the price stays visible, with a gap on both sides", () => {
-    openReport({ existingRate: "45", contingencyPercent: "1" });
+  /** The color tokens of the parts of a round chart. */
+  function getDrawnParts(section: string) {
+    const region = screen.getByRole("region", { name: section });
+    return [...region.querySelectorAll("path.recharts-sector")].map((part) =>
+      part.getAttribute("fill"),
+    );
+  }
 
-    // $1,800.00, $18.00, and $222.23 on a scale up to $3K: 180, 1.8, and 22.223 px, less the gaps.
-    const [labor, contingency, expenses] = getDrawnBars("Project price");
-    expect(labor).toMatchObject({ fill: "var(--chart-labor)", start: 0 });
-    expect(labor?.width).toBeCloseTo(178);
-    expect(contingency?.start).toBeCloseTo(180);
-    expect(contingency?.width).toBeCloseTo(1.8);
-    expect(expenses?.start).toBeCloseTo(183.8);
-    expect(expenses?.width).toBeCloseTo(20.223);
+  test("AC-19.5: the donut has a part for every amount above zero", () => {
+    openReport({ contingencyPercent: "0" });
+
+    expect(getDrawnParts("Project price")).toEqual([
+      "var(--chart-labor)",
+      "var(--chart-expenses)",
+    ]);
+    expect(getChartRows("Project price")).toContain("Contingency$0.00");
+  });
+
+  test.each([
+    ["2000", ["var(--primary)", "var(--primary-tint)"]],
+    ["2500", ["var(--primary)"]],
+    ["200", ["var(--primary-tint)"]],
+  ])("AC-19.7: the arc of an offer of %s", (offer, parts) => {
+    openReport({ offer });
+
+    expect(getDrawnParts("Target achievement")).toEqual(parts);
   });
 
   test("AC-13.3: the comparison has one scale that starts at zero", () => {
@@ -606,13 +632,14 @@ describe("drawn bars", () => {
     });
   });
 
-  test("AC-13.5: negative earnings are on the other side of the zero line", () => {
+  test("AC-13.5, AC-19.6: the steps of a loss end on the other side of the zero line", () => {
     openReport({ offer: "200" });
 
     // The scale goes from −$100 to $200, so zero is at 100 px.
     expect(getDrawnBars("Earnings from this offer")).toEqual([
-      { fill: "var(--chart-commission)", start: 100, width: 20 },
-      { fill: "var(--chart-expenses)", start: 100, width: 200 },
+      { fill: "var(--primary)", start: 100, width: 200 },
+      { fill: "var(--chart-commission)", start: 300, width: -20 },
+      { fill: "var(--chart-expenses)", start: 280, width: -200 },
       { fill: "var(--chart-net)", start: 100, width: -20 },
     ]);
   });
@@ -620,6 +647,49 @@ describe("drawn bars", () => {
   test("earnings of zero have no bar", () => {
     openReport({ offer: "222.22" });
 
-    expect(getDrawnBars("Earnings from this offer")).toHaveLength(2);
+    expect(getDrawnBars("Earnings from this offer")).toHaveLength(3);
+  });
+
+  test("AC-19.8: pointing at a part shows its name and amount, and leaving hides them", async () => {
+    const user = openReport({ offer: "2500" });
+    const region = screen.getByRole("region", { name: "Project price" });
+    const part = region.querySelector(
+      "path.recharts-sector[fill='var(--chart-contingency)']",
+    )!;
+    const getTooltip = () =>
+      region.querySelector(".recharts-tooltip-wrapper")?.textContent;
+    expect(getTooltip()).toBe("");
+
+    await user.hover(part);
+    expect(getTooltip()).toBe("Contingency$203.72");
+
+    await user.unhover(part);
+    expect(getTooltip()).toBe("");
+  });
+
+  test("AC-19.8: pointing at a row of bars shows its name and amount", async () => {
+    openReport({ offer: "2500" });
+    const region = screen.getByRole("region", {
+      name: "Earnings from this offer",
+    });
+
+    // The second of four rows.
+    fireEvent.mouseMove(region.querySelector(".recharts-wrapper")!, {
+      clientX: 50,
+      clientY: 80,
+    });
+    await waitFor(() =>
+      expect(
+        region.querySelector(".recharts-tooltip-wrapper"),
+      ).toHaveTextContent("Platform commission−$250.00"),
+    );
+  });
+
+  test("AC-19.8: no chart is a stop for the Tab key", () => {
+    openReport();
+
+    expect(
+      document.querySelectorAll("svg[tabindex='0'], svg [tabindex='0']"),
+    ).toHaveLength(0);
   });
 });

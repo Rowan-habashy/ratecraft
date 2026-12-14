@@ -5,19 +5,19 @@ import { formatMoney } from "@/helpers/formatting";
 import type { OfferResults, PricingInputs } from "@/types/financial";
 
 interface EarningsChartProps {
-  bars: ChartBar[];
+  steps: ChartBar[];
   inputs: PricingInputs;
   results: OfferResults;
 }
 
-/** A net loss is on the other side of the zero line (OQ-35). */
-export function EarningsChart({ bars, inputs, results }: EarningsChartProps) {
+/** A waterfall from the offer to the net earnings. A net loss is on the other side of the zero line (OQ-35). */
+export function EarningsChart({ steps, inputs, results }: EarningsChartProps) {
   return (
     <ChartCard
       title="Where the offer goes"
-      summary={`Bar chart: after platform commission of ${formatMoney(results.commission)} and project expenses of ${formatMoney(inputs.projectExpenses)}, net project earnings are ${formatMoney(results.netEarnings)}.`}
+      summary={`Waterfall chart: from the offer of ${formatMoney(results.offer)}, after platform commission of ${formatMoney(results.commission)} and project expenses of ${formatMoney(inputs.projectExpenses)}, net project earnings are ${formatMoney(results.netEarnings)}.`}
     >
-      <HorizontalBars bars={bars} />
+      <HorizontalBars bars={steps} areSteps />
     </ChartCard>
   );
 }
