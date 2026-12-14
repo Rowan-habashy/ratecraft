@@ -169,6 +169,13 @@ There are no open questions.
 
 ## Finalization Record
 
+### 2026-12-14 — READY_TO_MERGE
+
+**Pull request:** [Rowan-habashy/ratecraft#30](https://github.com/Rowan-habashy/ratecraft/pull/30)
+**Preview:** <https://ratecraft-git-feat-t017-report-layout-rowans-projects-7a8d847a.vercel.app>, commit `5e7a4cc`: serves the reviewed build. Section order, actions, and summary amounts of a report with a simulation are correct, with no console errors. Later commits change only this record
+**Definition of Done:** all checks before the merge passed
+**Still to verify:** merge and production
+
 ### 2026-12-14 — READY_FOR_PR
 
 **Review approval:** 2026-12-14. No file in `frontend/` changed after the review.
