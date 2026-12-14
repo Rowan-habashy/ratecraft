@@ -22,6 +22,7 @@ Inside `frontend/`. Other documents use short names such as `helpers/` for the f
 
 ```text
 index.html                   Page that loads the application and applies the theme before first paint
+vercel.json                  Hosting setting: how long browsers keep the built files
 src/
 ├── main.tsx                 Entry point: styles, error boundary, theme and session providers, App
 ├── App.tsx                  Shows the page for the current screen in state

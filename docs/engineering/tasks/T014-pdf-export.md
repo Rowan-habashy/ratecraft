@@ -70,7 +70,7 @@ The PDF is the only lasting record (JTBD-07). It must be complete and correctly 
 - [x] **5.** At the input limits, US Letter pages have no clipped, overlapping, missing, or split content (AC-15.7).
 - [x] **6.** Exports from 360 px and desktop have the same layout (AC-15.8). Exports from Light and Dark look the same, and the screen does not change (AC-15.12).
 - [x] **7.** During export, progress is shown and a second export cannot start (AC-15.9). After a failure, report and simulation are unchanged and a new try works (AC-15.10).
-- [x] **8.** A full report with a simulation is ready within 10 seconds on a typical laptop (AC-15.11).
+- [ ] **8.** A full report with a simulation is ready within 10 seconds on a typical laptop (AC-15.11).
 - [ ] **9.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
 
 ## Testing and Verification
@@ -266,6 +266,27 @@ Sixteen deliberate mistakes: 15 were caught at once. The other showed that a sec
 **Next action:** `implement-task` for CR-001.
 
 ## Finalization Record
+
+### 2026-12-14 — CHANGES_REQUIRED
+
+**Pull request:** [Rowan-habashy/ratecraft#27](https://github.com/Rowan-habashy/ratecraft/pull/27), open, commit `d282dd5`. Do not merge it yet.
+
+**Preview:** deployed, and serves the reviewed build. On a very slow connection (about 1.3 s for each round trip), an export took more than 25 s.
+
+#### CR-002 — Exports wait for the network, and fail without it
+- **Severity:** High · **Blocking:** Yes · **Type:** Confirmed defect · **Category:** Performance and reliability · **Status:** Open
+- **Cause:** Every captured block makes a copy of the page, which loads the stylesheet again. Vercel tells browsers to check files with the server before each use, so each of the 11 captures of a full report waits for the network. Production has the same setting. Earlier checks used a server on the same computer and could not show this.
+- **Evidence:** the same build in Chrome, with a simulated delay for each request:
+
+| Delay | Files checked each time, as now | Files kept by the browser |
+| --- | --- | --- |
+| 60 ms | 2.9 s | 1.9 s |
+| 800 ms | 26.5 s | 2.7 s |
+| Connection lost after an earlier export | Export fails | Export works |
+
+- **Source:** AC-15.11, NFR-05
+- **Recommended fix:** A `vercel.json` in `frontend/` that lets browsers keep the files in `assets/`. Their names change with their content, so a new version is never missed. This is deployment configuration and needs the owner's approval.
+- **Verify by:** Exporting from the new preview on a slow connection, and after the connection is lost.
 
 ### 2026-12-14 — READY_FOR_PR
 

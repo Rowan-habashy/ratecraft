@@ -25,6 +25,8 @@ The application is in `frontend/`, so the Vercel project uses these settings:
 | Output Directory | `dist`, inside the Root Directory |
 | Node.js Version | 24.x, matching `engines` in `frontend/package.json`. Vercel does not read the root `.nvmrc` |
 
+One setting is in `frontend/vercel.json`, approved on 2026-12-14: browsers keep the files in `assets/` for a year. The build names these files after their content, so a new version always has new names. Other files, such as `index.html`, are still checked on every visit. Without this setting, every block of a [PDF export](../engineering/system-design/pdf-export.md) waits for the network.
+
 The Vercel build is a deployment, not a quality gate. The one local check (OQ-22) still decides whether a change is ready.
 
 | Repository visibility | For | Against |

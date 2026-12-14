@@ -62,6 +62,8 @@ The width of 800 px applies to the normal text size. If the browser has larger t
 
 Charts only draw while the page is visible. If the user changes to another tab at the start, the export can wait until they return.
 
+For each block, the capture library makes a copy of the page, which loads the stylesheet again. Browsers must therefore keep the application's files ([TDR-11](../../TDRs/TDR-11-static-hosting-with-github-and-vercel.md)). Otherwise an export is slow on a slow connection, and fails without one.
+
 Page numbers use a standard PDF font, because they are not captured from the page.
 
 The owner confirmed that the file looks correct in Safari 26.3.1. Its time there was not measured separately from its engine. Edge was not tested ([TDR-08](../../TDRs/TDR-08-client-side-pdf-from-the-rendered-report.md)).
