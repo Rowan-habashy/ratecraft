@@ -53,30 +53,33 @@ export function Message({
         isAnnounced ? (variant === "error" ? "alert" : "status") : undefined
       }
       className={cn(
-        "flex items-start gap-2 rounded-control p-4 text-foreground",
+        "@container rounded-control p-4 text-foreground",
         background,
       )}
     >
-      <Icon
-        aria-hidden="true"
-        className={cn("size-icon-status shrink-0", iconColor)}
-      />
-      {/* With very large text, the button moves below the text, so that words stay whole. */}
-      <div className="flex flex-1 flex-wrap items-start justify-between gap-x-2">
-        <div className="max-w-text flex-1 basis-40">
-          <p className="text-card-title">{title}</p>
-          {children}
+      {/* With very large text the icon goes above, so that the text has the whole width. */}
+      <div className="flex items-start gap-2 @max-[12rem]:flex-col">
+        <Icon
+          aria-hidden="true"
+          className={cn("size-icon-status shrink-0", iconColor)}
+        />
+        {/* With very large text, the button moves below the text, so that words stay whole. */}
+        <div className="flex flex-1 flex-wrap items-start justify-between gap-x-2">
+          <div className="max-w-text flex-1 basis-40">
+            <p className="text-card-title">{title}</p>
+            {children}
+          </div>
+          {onDismiss && (
+            <Button
+              variant="quiet"
+              aria-label={`Dismiss: ${title}`}
+              onClick={onDismiss}
+              className="-my-2 -mr-2 size-control shrink-0 p-0"
+            >
+              <X aria-hidden="true" className="size-icon" />
+            </Button>
+          )}
         </div>
-        {onDismiss && (
-          <Button
-            variant="quiet"
-            aria-label={`Dismiss: ${title}`}
-            onClick={onDismiss}
-            className="-my-2 -mr-2 size-control shrink-0 p-0"
-          >
-            <X aria-hidden="true" className="size-icon" />
-          </Button>
-        )}
       </div>
     </div>
   );

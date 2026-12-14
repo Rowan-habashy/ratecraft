@@ -74,25 +74,30 @@ function getTitles() {
   );
 }
 
-const ORIGINAL_TITLES = [
-  "Your report",
+const INPUT_TITLES = [
   "Your inputs",
   "Goals and rate",
   "Project and price",
   "Customer offer",
+];
+
+/** Everything before the simulation and the inputs. */
+const RESULT_TITLES = [
+  "Your report",
   "Summary",
   "Recommendation",
   "Negotiate",
-  "Price, offer, and minimum",
-  "Hourly rate",
   "Project price",
-  "Earnings from this offer",
-  "Target achievement",
-  "Charts",
   "What the price is made of",
+  "Price, offer, and minimum",
   "How the amounts compare",
+  "Earnings from this offer",
   "Where the offer goes",
+  "Target achievement",
+  "Hourly rate",
 ];
+
+const ORIGINAL_TITLES = [...RESULT_TITLES, ...INPUT_TITLES];
 
 describe("the file", () => {
   test("AC-15.1: downloads directly and is named after the local day", async () => {
@@ -142,7 +147,6 @@ describe("the content", () => {
         (section) => section.querySelector("h2")?.textContent === name,
       )?.textContent;
     const onScreen = sections.map((name) =>
-      // The charts have a block of their own in the PDF.
       getAmounts(getText(document.querySelector("main")!, name)),
     );
 
@@ -164,17 +168,13 @@ describe("the content", () => {
 
     expect(getTitles()).toEqual([
       "Your report",
-      "Your inputs",
-      "Goals and rate",
-      "Project and price",
-      "Customer offer",
       "Summary",
-      "Price and minimum offer",
-      "Hourly rate",
       "Project price",
-      "Charts",
       "What the price is made of",
+      "Price and minimum offer",
       "How the amounts compare",
+      "Hourly rate",
+      ...INPUT_TITLES,
     ]);
     expect(blocks.join()).toContain("No offer was provided");
     expect(blocks.join()).not.toMatch(
@@ -185,21 +185,24 @@ describe("the content", () => {
   test("AC-15.3: an active simulation follows the original results with its label", async () => {
     await exportReport({ offer: "2000" }, "2400");
 
-    expect(getTitles().slice(0, ORIGINAL_TITLES.length)).toEqual(
-      ORIGINAL_TITLES,
-    );
-    const simulation = blocks.at(-1);
+    expect(getTitles().slice(0, RESULT_TITLES.length + 1)).toEqual([
+      ...RESULT_TITLES,
+      "Negotiation simulator",
+    ]);
+    const simulation = blocks.at(-2);
     expect(simulation).toMatch(/Simulated.*\$2,400\.00.*\$1,960\.00/);
     expect(simulation).toMatch(/Original.*\$2,000\.00.*\$1,600\.00/);
     expect(simulation).toContain("Consider accepting");
-    expect(blocks.slice(0, -1).join()).not.toContain("$2,400.00");
+    expect([...blocks.slice(0, -2), blocks.at(-1)].join()).not.toContain(
+      "$2,400.00",
+    );
   });
 
   test("AC-15.3: a pricing-only report can have a simulation", async () => {
     await exportReport({ offer: "" }, "2400");
 
-    expect(blocks.at(-1)).toMatch(/Simulated.*\$2,400\.00/);
-    expect(blocks.at(-1)).not.toContain("Original");
+    expect(blocks.at(-2)).toMatch(/Simulated.*\$2,400\.00/);
+    expect(blocks.at(-2)).not.toContain("Original");
   });
 
   test.each([
@@ -224,8 +227,8 @@ describe("the content", () => {
   test("AC-15.6: inputs are text, and nothing can be used or focused", async () => {
     await exportReport({ offer: "2000", existingRate: "60" }, "2400");
 
-    expect(blocks[1]).toContain("Desired monthly income$5,000.00");
-    expect(blocks[1]).toContain("Existing hourly rate$60.00");
+    expect(blocks.at(-1)).toContain("Desired monthly income$5,000.00");
+    expect(blocks.at(-1)).toContain("Existing hourly rate$60.00");
     expect(
       exported.querySelectorAll(
         "button, input, select, textarea, a, [tabindex='0'], [role='tooltip']",

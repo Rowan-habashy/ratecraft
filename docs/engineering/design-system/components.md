@@ -47,7 +47,7 @@ Default button styles: **Primary** is filled with Primary. **Secondary** is Surf
 | **Wizard screen** | Fills the window without the application header. A close button (X) at the top right is the Cancel action. Progress and content stay in one centered column (OQ-33) |
 | **Form step** | Title, short purpose, fields, live result, then actions. Back on the left, main action on the right; stacked on small screens. In a step opened from the report, "Update report" is the main action (OQ-34) |
 | **Amount with meaning** | Label, amount, then one line explaining what it includes |
-| **Recommendation** | Icon, title, reason with the exact gap, then the note that the freelancer decides |
+| **Recommendation** | Card with the tint and edge of its status. Icon, title, reason with the exact gap, then the note that the freelancer decides |
 | **Original and simulated** | Original stays in standard cards. Simulated uses Information Tint, a dashed Information edge, and a "Simulated" badge in text |
 | **Estimate, offer, minimum** | Always use these same names and order: estimated project price, customer offer, minimum acceptable offer |
 | **Confirm before loss** | Any action that discards input uses the confirmation dialog |

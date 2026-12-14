@@ -1,38 +1,33 @@
 import { CircleCheck, CircleX, Handshake } from "lucide-react";
 
+import { InlineAmount } from "@/components/report/InlineAmount";
 import { Card } from "@/components/ui/card";
 import { RECOMMENDATION_TITLES } from "@/constants/recommendation-titles";
 import { cn } from "@/helpers/class-names";
-import {
-  formatMoney,
-  formatTargetHourlyEarnings,
-  isLongAmount,
-} from "@/helpers/formatting";
+import { formatMoney, formatTargetHourlyEarnings } from "@/helpers/formatting";
 import type { OfferEvaluation, PricingResults } from "@/types/financial";
 
 const DECISION_STYLES = {
-  "consider-accepting": { Icon: CircleCheck, color: "text-success" },
-  negotiate: { Icon: Handshake, color: "text-warning" },
-  "consider-rejecting": { Icon: CircleX, color: "text-destructive" },
+  "consider-accepting": {
+    Icon: CircleCheck,
+    color: "text-success",
+    card: "border-success bg-success-tint",
+  },
+  negotiate: {
+    Icon: Handshake,
+    color: "text-warning",
+    card: "border-warning bg-warning-tint",
+  },
+  "consider-rejecting": {
+    Icon: CircleX,
+    color: "text-destructive",
+    card: "border-destructive bg-destructive-tint",
+  },
 };
 
 interface RecommendationProps {
   evaluation: OfferEvaluation;
   pricing: PricingResults;
-}
-
-/** Stays on one line, with a smaller size for a long amount when the text is very large. */
-function Amount({ children }: { children: string }) {
-  return (
-    <span
-      className={cn(
-        "whitespace-nowrap tabular-nums",
-        isLongAmount(children) && "@max-[12rem]:text-caption",
-      )}
-    >
-      {children}
-    </span>
-  );
 }
 
 /** Puts the facts of the recommendation into words. It contains no rule of its own. */
@@ -42,9 +37,10 @@ function Gap({ evaluation, pricing }: RecommendationProps) {
   if (threshold === "break-even-offer") {
     return (
       <p>
-        The offer is <Amount>{formatMoney(gap)}</Amount> below break-even, which
-        is <Amount>{formatMoney(pricing.expenseRecovery)}</Amount>. It does not
-        cover the costs of this project.
+        The offer is <InlineAmount>{formatMoney(gap)}</InlineAmount> below
+        break-even, which is{" "}
+        <InlineAmount>{formatMoney(pricing.expenseRecovery)}</InlineAmount>. It
+        does not cover the costs of this project.
       </p>
     );
   }
@@ -56,22 +52,23 @@ function Gap({ evaluation, pricing }: RecommendationProps) {
         "exactly"
       ) : (
         <>
-          <Amount>{formatMoney(gap)}</Amount>{" "}
+          <InlineAmount>{formatMoney(gap)}</InlineAmount>{" "}
           {decision === "negotiate" ? "below" : "above"}
         </>
       )}{" "}
       the minimum acceptable offer of{" "}
-      <Amount>{formatMoney(pricing.minimumAcceptableOffer)}</Amount>.
+      <InlineAmount>{formatMoney(pricing.minimumAcceptableOffer)}</InlineAmount>
+      .
     </p>
   );
 }
 
 export function Recommendation({ evaluation, pricing }: RecommendationProps) {
   const { decision } = evaluation.recommendation;
-  const { Icon, color } = DECISION_STYLES[decision];
+  const { Icon, color, card } = DECISION_STYLES[decision];
 
   return (
-    <Card className="@container">
+    <Card className={cn("@container", card)}>
       {/* With very large text the icon goes above, so that the text has the whole width. */}
       <div className="flex items-start gap-2 @max-[12rem]:flex-col">
         <Icon
@@ -79,22 +76,27 @@ export function Recommendation({ evaluation, pricing }: RecommendationProps) {
           className={cn("size-icon-status shrink-0", color)}
         />
         <div className="flex min-w-0 max-w-text flex-col gap-2">
-          <h3 className={cn("text-card-title", color)}>
+          <h3
+            className={cn(
+              "text-card-title @min-[40rem]:text-section-title",
+              color,
+            )}
+          >
             {RECOMMENDATION_TITLES[decision]}
           </h3>
           <p>
             Your effective hourly earnings would be{" "}
-            <Amount>
+            <InlineAmount>
               {formatMoney(evaluation.results.effectiveHourlyEarnings)}
-            </Amount>
+            </InlineAmount>
             . Your target is{" "}
-            <Amount>
+            <InlineAmount>
               {formatTargetHourlyEarnings(pricing.targetHourlyEarnings)}
-            </Amount>
+            </InlineAmount>
             .
           </p>
           <Gap evaluation={evaluation} pricing={pricing} />
-          <p className="text-small text-muted-foreground">
+          <p className="text-small">
             This is guidance based on your figures. The final decision is yours.
           </p>
         </div>

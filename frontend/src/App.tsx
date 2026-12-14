@@ -46,12 +46,14 @@ export function App() {
           <CloseWizard />
         </header>
       ) : (
-        <Header />
+        <Header isWide={screen === "report"} />
       )}
       <main
         className={cn(
           "mx-auto px-page-edge pb-section",
-          isWizard ? "max-w-form pt-4" : "max-w-content pt-section",
+          isWizard ? "max-w-form pt-4" : "pt-section",
+          screen === "home" && "max-w-content",
+          screen === "report" && "max-w-report",
         )}
       >
         <SessionNotices
