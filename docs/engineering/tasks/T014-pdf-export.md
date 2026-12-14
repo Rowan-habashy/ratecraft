@@ -70,7 +70,7 @@ The PDF is the only lasting record (JTBD-07). It must be complete and correctly 
 - [x] **5.** At the input limits, US Letter pages have no clipped, overlapping, missing, or split content (AC-15.7).
 - [x] **6.** Exports from 360 px and desktop have the same layout (AC-15.8). Exports from Light and Dark look the same, and the screen does not change (AC-15.12).
 - [x] **7.** During export, progress is shown and a second export cannot start (AC-15.9). After a failure, report and simulation are unchanged and a new try works (AC-15.10).
-- [ ] **8.** A full report with a simulation is ready within 10 seconds on a typical laptop (AC-15.11).
+- [x] **8.** A full report with a simulation is ready within 10 seconds on a typical laptop (AC-15.11).
 - [ ] **9.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
 
 ## Testing and Verification
@@ -94,6 +94,12 @@ Follow the [testing standards](../engineering-standards/testing.md).
 There are no open questions.
 
 ## Implementation Record
+
+### 2026-12-14 — READY_FOR_REVIEW (CR-002 fixed)
+
+**Summary:** Added `frontend/vercel.json`, approved by the owner on 2026-12-14. Browsers now keep the files in `assets/`. No application code changed. TDR-11, PDF export, and source structure describe it.
+
+**Checks:** `npm --prefix frontend run check` exit 0 with 554 tests.
 
 ### 2026-12-14 — READY_FOR_REVIEW
 
@@ -195,6 +201,24 @@ Sixteen deliberate mistakes: 15 were caught at once. The other showed that a sec
 
 ## Code Review Record
 
+### 2026-12-14 — APPROVED (CR-002)
+
+**Scope:** commit `6073d77`: the hosting setting and three documents. The same session wrote it, so the review is not fully independent.
+
+| Finding | Status | Evidence |
+| --- | --- | --- |
+| CR-002 | Resolved | On the preview of `6073d77`, with 0.6 s for each round trip, a full report with a simulation was exported in 2.0 s, and again in 2.2 s. All 11 captures loaded the stylesheet and font from the browser, with 0 bytes from the network. `index.html` is still checked on every visit |
+
+**Acceptance criteria:** 8 is Passed again. The others are not affected.
+
+**Not executed on the preview:** an export after the connection is lost. It worked with the same setting on a local server, and the preview uses no network during captures.
+
+**Remaining risks:** Without a connection, the first export after opening the application still fails with the normal message, because the PDF library is loaded then. A missing file in `assets/` is also remembered as missing. This has no effect while names depend on content.
+
+**Approval checklist:** A1 to A16 passed.
+
+**Next action:** `finalize-task`.
+
 ### 2026-12-14 — APPROVED
 
 **Scope:** re-review of the changes since the entry below: the actions in `ReportPage.tsx` and one test. The same session implemented and reviewed the task, so the review is not fully independent.
@@ -266,6 +290,13 @@ Sixteen deliberate mistakes: 15 were caught at once. The other showed that a sec
 **Next action:** `implement-task` for CR-001.
 
 ## Finalization Record
+
+### 2026-12-14 — READY_TO_MERGE
+
+**Pull request:** [Rowan-habashy/ratecraft#27](https://github.com/Rowan-habashy/ratecraft/pull/27)
+**Preview:** <https://ratecraft-git-feat-t014-pdf-export-rowans-projects-7a8d847a.vercel.app>, commit `6073d77`: export correct and fast in Dark, no console errors from the application. Later commits change only this record
+**Definition of Done:** all checks before the merge passed
+**Still to verify:** merge and production
 
 ### 2026-12-14 — CHANGES_REQUIRED
 
