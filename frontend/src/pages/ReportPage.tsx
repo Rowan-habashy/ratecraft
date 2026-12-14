@@ -4,12 +4,18 @@ import { ComparisonChart } from "@/components/report/ComparisonChart";
 import { CompositionChart } from "@/components/report/CompositionChart";
 import { EarningsBreakdown } from "@/components/report/EarningsBreakdown";
 import { EarningsChart } from "@/components/report/EarningsChart";
+import { ExportButton } from "@/components/report/ExportButton";
+import { ExportStatus } from "@/components/report/ExportStatus";
 import { LowPriceWarning } from "@/components/report/LowPriceWarning";
 import { LowRateWarning } from "@/components/report/LowRateWarning";
 import { OfferComparison } from "@/components/report/OfferComparison";
 import { PriceBreakdown } from "@/components/report/PriceBreakdown";
 import { RateBreakdown } from "@/components/report/RateBreakdown";
 import { Recommendation } from "@/components/report/Recommendation";
+import {
+  type ReportContent,
+  ReportDocument,
+} from "@/components/report/ReportDocument";
 import { ReportHeader } from "@/components/report/ReportHeader";
 import { ReportInputs } from "@/components/report/ReportInputs";
 import { ReportSection } from "@/components/report/ReportSection";
@@ -19,6 +25,7 @@ import { TargetAchievement } from "@/components/report/TargetAchievement";
 import { Simulator } from "@/components/simulator/Simulator";
 import { createReportCharts } from "@/helpers/chart-data";
 import { useFinancialResults } from "@/hooks/useFinancialResults";
+import { usePdfExport } from "@/hooks/usePdfExport";
 import { useSessionDispatch } from "@/hooks/useSessionDispatch";
 
 interface ReportPageProps {
@@ -34,6 +41,9 @@ export function ReportPage({ titleRef }: ReportPageProps) {
     originalOffer: evaluation,
     simulatedOffer: simulation,
   } = useFinancialResults();
+  const { content, contentRef, outcome, startExport } =
+    usePdfExport<ReportContent>();
+  const isExporting = content !== undefined;
   // The date is never stored. It is the day on which the report is shown (OQ-29).
   const [creationDate] = useState(() => new Date());
 
@@ -53,9 +63,27 @@ export function ReportPage({ titleRef }: ReportPageProps) {
 
   return (
     <div className="flex flex-col gap-section">
-      <div className="flex flex-col items-start gap-4 sm:flex-row sm:justify-between">
-        <ReportHeader titleRef={titleRef} creationDate={creationDate} />
-        <StartOver />
+      <div className="flex flex-col gap-4">
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:justify-between">
+          <ReportHeader titleRef={titleRef} creationDate={creationDate} />
+          <div className="flex w-full flex-col gap-3 sm:w-auto sm:shrink-0 sm:flex-row">
+            <ExportButton
+              isExporting={isExporting}
+              onExport={() =>
+                startExport({
+                  inputs: pricingInputs,
+                  pricing,
+                  lowRate,
+                  original: evaluation,
+                  simulation,
+                  charts,
+                })
+              }
+            />
+            <StartOver />
+          </div>
+        </div>
+        <ExportStatus isExporting={isExporting} outcome={outcome} />
       </div>
       <ReportSection title="Your inputs">
         <ReportInputs
@@ -125,6 +153,7 @@ export function ReportPage({ titleRef }: ReportPageProps) {
           simulation={simulation}
         />
       </ReportSection>
+      {content && <ReportDocument ref={contentRef} {...content} />}
     </div>
   );
 }
