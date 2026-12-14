@@ -10,14 +10,15 @@ Built with shadcn/ui and customized with tokens.
 | --- | --- | --- |
 | **Button** | Primary, Secondary, Quiet, Destructive | One Primary per view. Labels are verbs: "Export PDF". Icon-only buttons need an accessible name |
 | **Text field** | Standard, with unit | Visible label above, unit such as `$`, `%`, or `hours` beside the value, help below. Optional fields say "(optional)". Never use a placeholder as a label |
-| **Card** | Standard, Key amount | Surface, Border, Radius Card. Key amount shows label, value, and short explanation |
+| **Card** | Standard, Key amount, Emphasized key amount | Surface, Border, Radius Card. Key amount shows label, value, and short explanation. The emphasized one has a Primary Tint background and a 2 px Primary edge; only one per view (OQ-38) |
 | **Message** | Information, Success, Warning, Error | Status tint, status icon, title, and text in Foreground. Appears in place, near its cause |
 | **Badge** | Neutral, Success, Warning, Error, Information | Always contains text |
 | **Step progress** | — | Step number and name, with current and completed states shown by icon and text |
 | **Table** | Breakdown, Comparison | Numbers align right. Totals are semibold with a line above |
 | **Dialog** | Confirmation | Says what will be lost. The safe action is focused first |
-| **Tooltip** | — | Extra explanation only, never required information |
-| **Meter** | — | Target achievement: Primary on Primary Tint, with the true percentage as text |
+| **Tooltip** | — | Extra explanation, or the name and amount of a chart part (OQ-40). Never required information. Surface, Border, Radius Control, Shadow Raised |
+| **Gauge** | — | Target achievement: half circle, Primary on Primary Tint, with the true percentage as text. Replaces the meter (OQ-39) |
+| **Slider** | — | For trying amounts, always beside a text field with the same value. Track in Input Border, filled part and handle in Primary, at least 44 px high to touch. Arrow keys move one step, and its value is read as an amount |
 | **Theme switch** | — | System, Light, Dark, with icon and text; see [Themes](themes-and-pdf.md#themes) |
 
 There are no pop-up notifications that disappear by themselves: they are easy to miss and would need another dependency.
@@ -88,7 +89,7 @@ Success and Primary are similar greens, and Negotiate shares its color with warn
 | Token | Value | Use |
 | --- | --- | --- |
 | Fast | 150 ms, ease-out | Hover, focus, small changes |
-| Standard | 200 ms, ease-out | Dialogs, step changes, meter |
+| Standard | 200 ms, ease-out | Dialogs, step changes, gauge |
 
 - Motion explains a change; it never decorates or delays. Amounts change instantly and do not count up.
 - Changing the theme is instant.

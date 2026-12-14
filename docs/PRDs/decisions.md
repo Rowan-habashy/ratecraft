@@ -34,7 +34,7 @@ Technical decisions TD-01 to TD-07 are recorded in the [Technical Decision Recor
 
 ### Open questions
 
-OQ-01 to OQ-33 were approved by the product owner on 2026-12-13, except OQ-29. OQ-29 and OQ-34 to OQ-37 were approved on 2026-12-14. No question is open.
+OQ-01 to OQ-33 were approved by the product owner on 2026-12-13, except OQ-29. OQ-29 and OQ-34 to OQ-43 were approved on 2026-12-14. No question is open. OQ-38 to OQ-43 belong to the redesign of the report (US-19 and US-20), and describe the application once its tasks are completed.
 
 | ID | Question | Approved decision | Alternative not chosen |
 | --- | --- | --- | --- |
@@ -74,7 +74,13 @@ OQ-01 to OQ-33 were approved by the product owner on 2026-12-13, except OQ-29. O
 | OQ-34 | Which is the main action when a step was opened from the report? | "Update report", also for the Enter key. In steps 1 and 2, Continue is a secondary button beside it | Continue as the main action |
 | OQ-35 | Which direction do the bars of the earnings chart have? | Horizontal, like the other charts. A negative amount is on the other side of the zero line. AC-13.5 is worded accordingly | Vertical bars, with a negative amount below the line. Large values would not fit on a phone |
 | OQ-36 | Where are the name and value of a bar? | On a line directly above the bar, at every width | Beside the bar on wide screens, and above it on small ones |
-| OQ-37 | Do the charts have tooltips? | No. Every value is always visible | Tooltips that repeat the values, also on keyboard focus |
+| OQ-37 | Do the charts have tooltips? | **Replaced by OQ-40 on 2026-12-14.** No. Every value is always visible | Tooltips that repeat the values, also on keyboard focus |
+| OQ-38 | How is the report arranged? | Results first, up to 1280 px wide: summary cards with the minimum acceptable offer emphasized, recommendation, charts in two columns, simulator, then hourly rate and inputs. "Edit inputs" at the top opens step 1 | Inputs stay below the title, so that results start further down; 1120 px as on other pages |
+| OQ-39 | Which chart forms are used? | Price: donut. Offer to net earnings: waterfall with horizontal steps. Target: gauge. Price, offer, and minimum: horizontal bars, as before. Simulator: paired bars for original and simulated, and a line for hourly earnings by offer. OQ-35 and OQ-36 still apply to all bars | Vertical waterfall: large amounts do not fit on a phone. The earlier stacked bar, separate bars, and progress bar |
+| OQ-40 | Do the charts have tooltips? | Yes, as a convenience. Everything in them is also available without them. Replaces OQ-37 | No tooltips |
+| OQ-41 | Which charts follow the simulator? | Only its own. The charts of the report never change (AC-14.2) | Simulated values in the report's charts too |
+| OQ-42 | Which range has the simulator's slider? | [Slider range](workflows-and-report.md#slider-range). The field accepts every valid offer | From break-even to the estimated price |
+| OQ-43 | What is `P` called? | Estimated project price, as everywhere | Recommended project price, which could be confused with the recommendation |
 
 ## Approved details
 
