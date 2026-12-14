@@ -2,7 +2,7 @@
 
 These stories turn the [Jobs To Be Done](jobs-to-be-done.md) of the [App Roles](app-roles.md) into testable capabilities. Rule and decision identifiers (BR, BD, UX, OQ, INV) are defined in the [PRD](PRDs/README.md). Both roles can use every capability; each story names the role that needs it most.
 
-**US-01 to US-15 are implemented. Every other story is currently: Not implemented.**
+**US-01 to US-15 and US-19 are implemented. Every other story is currently: Not implemented.**
 
 ## Reference example
 
@@ -41,7 +41,7 @@ Unless a criterion says otherwise, it uses these inputs and results.
 | US-16 | Keep financial information private | ROLE-01 | JTBD-07 | FR-06, FR-09 | Not implemented |
 | US-17 | Use RateCraft on any supported device | ROLE-01 | JTBD-01, JTBD-04 | FR-06, FR-07 | Not implemented |
 | US-18 | Choose a light or dark appearance | ROLE-02 | JTBD-04, JTBD-06 | FR-06, FR-07, FR-08 | Not implemented |
-| US-19 | See the result at a glance | ROLE-02 | JTBD-04 | FR-07, FR-09 | Not implemented |
+| US-19 | See the result at a glance | ROLE-02 | JTBD-04 | FR-07, FR-09 | Implemented |
 | US-20 | Explore offers visually | ROLE-02 | JTBD-05, JTBD-06 | FR-08, FR-09 | Not implemented |
 
 ---
@@ -325,7 +325,7 @@ Appearance is defined in the [Design System](engineering/design-system/themes-an
 
 As an Established Freelancer, I want the most important results first and every chart in the form that suits it, so that I understand an offer before I read the details.
 
-**Role:** ROLE-02 · **Job:** JTBD-04 · **Requirements:** FR-07, FR-09 · **Rules:** BR-07, BR-09, BR-14, BR-16 · **Decisions:** OQ-26, OQ-38 to OQ-40, OQ-43 · **Status:** Not implemented
+**Role:** ROLE-02 · **Job:** JTBD-04 · **Requirements:** FR-07, FR-09 · **Rules:** BR-07, BR-09, BR-14, BR-16 · **Decisions:** OQ-26, OQ-38 to OQ-40, OQ-43 · **Status:** Implemented
 
 - **AC-19.1 (order):** Given a report with an offer, when it opens, then the summary cards come first and the recommendation second, before charts, breakdowns, simulator, and inputs. The order is the same for the eye, the keyboard, and a screen reader.
 - **AC-19.2 (minimum stands out):** Given any report, when the summary cards are shown, then the minimum acceptable offer is the only emphasized card, and the emphasis does not depend on color alone.

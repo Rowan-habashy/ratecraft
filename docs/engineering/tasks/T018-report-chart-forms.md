@@ -1,6 +1,6 @@
 # T018 — Give each report chart its own form
 
-**Status:** In Progress
+**Status:** Completed
 
 ## What
 
@@ -78,7 +78,7 @@ A form that suits its question is understood faster (US-19). A waterfall shows w
 - [x] **6.** Every chart has a title, a text summary, and all its values as text. No meaning depends on color, and shapes have at least 3:1 contrast in both themes (AC-13.7, AC-18.7).
 - [x] **7.** At the input limits, charts are readable without overlap at 360 px and with 200% text (AC-13.9).
 - [x] **8.** The PDF contains the new charts with the same values, always Light, within 10 seconds, and without a split or clipped block (AC-19.9).
-- [ ] **9.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
+- [x] **9.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
 
 ## Testing and Verification
 
@@ -185,6 +185,13 @@ One change was made after the pictures and files of the implementation: a filter
 **Next action:** `finalize-task`.
 
 ## Finalization Record
+
+### 2026-12-14 — FINALIZED
+
+**Pull request:** [Rowan-habashy/ratecraft#32](https://github.com/Rowan-habashy/ratecraft/pull/32), merged by the owner as `d6c7dad`
+**Production:** <https://ratecraft-one.vercel.app>, deployment of `d6c7dad` succeeded and serves the reviewed build. A report with a loss was exported there in 3.5 s on a slow connection, including the download of the PDF library, with no requests to other hosts and no console errors. The drawing of the charts was checked on the preview, which has the same files
+**Definition of Done:** all checks passed
+**Story status:** US-19 is Implemented. AC-19.1 to AC-19.4 belong to [T017](T017-report-layout.md), and AC-19.5 to AC-19.9 to this task; all are in production
 
 ### 2026-12-14 — READY_TO_MERGE
 
