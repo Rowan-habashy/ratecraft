@@ -1,6 +1,6 @@
 # T014 — Export the report as a PDF
 
-**Status:** In Progress
+**Status:** Completed
 
 ## What
 
@@ -71,7 +71,7 @@ The PDF is the only lasting record (JTBD-07). It must be complete and correctly 
 - [x] **6.** Exports from 360 px and desktop have the same layout (AC-15.8). Exports from Light and Dark look the same, and the screen does not change (AC-15.12).
 - [x] **7.** During export, progress is shown and a second export cannot start (AC-15.9). After a failure, report and simulation are unchanged and a new try works (AC-15.10).
 - [x] **8.** A full report with a simulation is ready within 10 seconds on a typical laptop (AC-15.11).
-- [ ] **9.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
+- [x] **9.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
 
 ## Testing and Verification
 
@@ -290,6 +290,15 @@ Sixteen deliberate mistakes: 15 were caught at once. The other showed that a sec
 **Next action:** `implement-task` for CR-001.
 
 ## Finalization Record
+
+### 2026-12-14 — FINALIZED
+
+**Pull request:** [Rowan-habashy/ratecraft#27](https://github.com/Rowan-habashy/ratecraft/pull/27), merged with the owner's approval as `ac80eb9`
+**Preview:** checked, as described below
+**Production:** <https://ratecraft-one.vercel.app>, deployment of `ac80eb9` succeeded. It serves the same files as the reviewed build and lets browsers keep them. A report with an offer of $2,000.00 and a simulation of $2,400.00 was exported in 2.4 s, with the expected amounts and "Simulated" in the exported content. A report without an offer was exported in 1.1 s, with no simulated section. No requests to other hosts, and no console errors
+**Definition of Done:** all checks passed
+**Story status:** US-15 changed to Implemented: this task covers all its criteria, and they are verified and in production
+**Follow-ups:** divide the simulator section of the PDF into smaller blocks when it changes, because it nearly fills a page
 
 ### 2026-12-14 — READY_TO_MERGE
 

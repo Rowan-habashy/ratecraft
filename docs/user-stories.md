@@ -2,7 +2,7 @@
 
 These stories turn the [Jobs To Be Done](jobs-to-be-done.md) of the [App Roles](app-roles.md) into testable capabilities. Rule and decision identifiers (BR, BD, UX, OQ, INV) are defined in the [PRD](PRDs/README.md). Both roles can use every capability; each story names the role that needs it most.
 
-**US-01 to US-14 are implemented. Every other story is currently: Not implemented.**
+**US-01 to US-15 are implemented. Every other story is currently: Not implemented.**
 
 ## Reference example
 
@@ -37,7 +37,7 @@ Unless a criterion says otherwise, it uses these inputs and results.
 | US-12 | Cancel or start over safely | ROLE-01 | JTBD-07 | FR-06 | Implemented |
 | US-13 | Understand the full financial picture | ROLE-02 | JTBD-04 | FR-07 | Implemented |
 | US-14 | Simulate alternative offers | ROLE-02 | JTBD-05, JTBD-06 | FR-08 | Implemented |
-| US-15 | Export the report as a PDF | ROLE-02 | JTBD-07 | FR-09 | Not implemented |
+| US-15 | Export the report as a PDF | ROLE-02 | JTBD-07 | FR-09 | Implemented |
 | US-16 | Keep financial information private | ROLE-01 | JTBD-07 | FR-06, FR-09 | Not implemented |
 | US-17 | Use RateCraft on any supported device | ROLE-01 | JTBD-01, JTBD-04 | FR-06, FR-07 | Not implemented |
 | US-18 | Choose a light or dark appearance | ROLE-02 | JTBD-04, JTBD-06 | FR-06, FR-07, FR-08 | Not implemented |
@@ -261,7 +261,7 @@ As an Established Freelancer, I want to try other offer amounts, so that I know 
 
 As an Established Freelancer, I want to download my report as a PDF, so that I can keep a record of my reasoning.
 
-**Role:** ROLE-02 · **Job:** JTBD-07 · **Requirements:** FR-09 · **Decisions:** UX-05, UX-06, OQ-06, OQ-08 · **Status:** Not implemented
+**Role:** ROLE-02 · **Job:** JTBD-07 · **Requirements:** FR-09 · **Decisions:** UX-05, UX-06, OQ-06, OQ-08 · **Status:** Implemented
 
 - **AC-15.1 (direct download):** Given a report, when the user selects "Export PDF", then a PDF file downloads without the browser print dialog.
 - **AC-15.2 (complete):** Given an offer evaluation report, when it is exported, then the PDF contains everything in AC-13.1, with the same values and labels, and the visual identity of the Light theme.
