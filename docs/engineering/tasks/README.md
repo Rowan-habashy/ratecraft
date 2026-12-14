@@ -22,8 +22,11 @@ The planned work for RateCraft, its order, and which task satisfies each accepta
 | T012 | [Add cancel and start over with confirmation](T012-cancel-and-start-over.md) | Let users discard their work safely and completely | Completed | T010, T016 |
 | T013 | [Build the negotiation simulator](T013-negotiation-simulator.md) | Evaluate other offers beside the original without changing it | Completed | T011 |
 | T014 | [Export the report as a PDF](T014-pdf-export.md) | Download the complete report, created on the device | Completed | T004, T013 |
-| T015 | [Verify the complete application for release](T015-release-verification.md) | Prove privacy, browser support, accessibility, and speed on the finished product | Planned | T012, T014 |
+| T015 | [Verify the complete application for release](T015-release-verification.md) | Prove privacy, browser support, accessibility, and speed on the finished product | Planned | T012, T014, T019 |
 | T016 | [Give the wizard its own full-screen layout](T016-full-screen-wizard.md) | Remove distractions from the wizard, and let users leave it safely | Completed | T008 |
+| T017 | [Arrange the report as a dashboard](T017-report-layout.md) | Put key figures and the recommendation first, on a wider page with two columns | Planned | T014 |
+| T018 | [Give each report chart its own form](T018-report-chart-forms.md) | Show price, earnings, and target as donut, waterfall, and gauge, with tooltips | Planned | T017 |
+| T019 | [Make the simulator visual and interactive](T019-visual-simulator.md) | Try offers with a slider, and compare them with the original in charts | Planned | T018 |
 
 Statuses: Planned, Blocked, Ready, In Progress, Completed, Superseded.
 
@@ -50,10 +53,13 @@ flowchart TB
   T013 --> T014[T014 PDF export]
   T004 --> T014
   T012 --> T015[T015 Release verification]
-  T014 --> T015
+  T014 --> T017[T017 Report layout]
+  T017 --> T018[T018 Chart forms]
+  T018 --> T019[T019 Visual simulator]
+  T019 --> T015
 ```
 
-Recommended order: the identifiers, one after another, with [T016](T016-full-screen-wizard.md) before [T009](T009-project-and-offer-steps.md). Some dependencies that follow from others are left out of the diagram.
+Recommended order: the identifiers, one after another, with [T016](T016-full-screen-wizard.md) before [T009](T009-project-and-offer-steps.md), and [T017](T017-report-layout.md) to [T019](T019-visual-simulator.md) before [T015](T015-release-verification.md), so that the final version is verified. Some dependencies that follow from others are left out of the diagram.
 
 - [T004](T004-verify-pdf-capture.md) comes early on purpose: it tests the riskiest decision before the report is built on it.
 - [T003](T003-design-foundation-and-themes.md) and [T005](T005-financial-calculations.md) do not depend on each other and could be done at the same time. So could [T011](T011-report-charts.md) and [T012](T012-cancel-and-start-over.md).
@@ -65,7 +71,7 @@ No decision blocks a task. OQ-29, which blocked [T010](T010-financial-report.md)
 
 ## Requirements coverage
 
-Each of the 137 acceptance criteria belongs to exactly one task, the one after which it can be fully proven. Earlier tasks often prepare it, as their references state. For example, all amounts are first proven by [T005](T005-financial-calculations.md).
+Each of the 156 acceptance criteria belongs to exactly one task, the one after which it can be fully proven. Earlier tasks often prepare it, as their references state. For example, all amounts are first proven by [T005](T005-financial-calculations.md).
 
 | Story | Criteria by task | Complete after |
 | --- | --- | --- |
@@ -87,6 +93,8 @@ Each of the 137 acceptance criteria belongs to exactly one task, the one after w
 | US-16 Keep financial information private | [T008](T008-home-page-and-wizard-start.md): .4; [T015](T015-release-verification.md): .1 to .3, .5 | T015 |
 | US-17 Use RateCraft on any supported device | [T005](T005-financial-calculations.md): .6; [T015](T015-release-verification.md): .1 to .5 | T015 |
 | US-18 Choose a light or dark appearance | [T003](T003-design-foundation-and-themes.md): .1, .2, .4, .5, .8; [T012](T012-cancel-and-start-over.md): .9; [T013](T013-negotiation-simulator.md): .6; [T015](T015-release-verification.md): .3, .7 | T015 |
+| US-19 See the result at a glance | [T017](T017-report-layout.md): .1 to .4; [T018](T018-report-chart-forms.md): .5 to .9 | T018 |
+| US-20 Explore offers visually | [T019](T019-visual-simulator.md): .1 to .10 | T019 |
 
 A story becomes "Implemented" only after all of its criteria are verified.
 
@@ -98,9 +106,9 @@ A story becomes "Implemented" only after all of its criteria are verified.
 | FR-04 Recommendation | [T005](T005-financial-calculations.md), [T009](T009-project-and-offer-steps.md) |
 | FR-05 Minimum counteroffer | [T005](T005-financial-calculations.md), [T009](T009-project-and-offer-steps.md), [T010](T010-financial-report.md) |
 | FR-06 Guided experience | [T003](T003-design-foundation-and-themes.md), [T006](T006-input-validation.md), [T007](T007-session-state-and-recovery.md), [T008](T008-home-page-and-wizard-start.md), [T009](T009-project-and-offer-steps.md), [T010](T010-financial-report.md), [T012](T012-cancel-and-start-over.md), [T016](T016-full-screen-wizard.md) |
-| FR-07 Report | [T010](T010-financial-report.md), [T011](T011-report-charts.md) |
-| FR-08 Simulator | [T007](T007-session-state-and-recovery.md), [T013](T013-negotiation-simulator.md) |
-| FR-09 PDF export | [T004](T004-verify-pdf-capture.md), [T014](T014-pdf-export.md) |
+| FR-07 Report | [T010](T010-financial-report.md), [T011](T011-report-charts.md), [T017](T017-report-layout.md), [T018](T018-report-chart-forms.md) |
+| FR-08 Simulator | [T007](T007-session-state-and-recovery.md), [T013](T013-negotiation-simulator.md), [T019](T019-visual-simulator.md) |
+| FR-09 PDF export | [T004](T004-verify-pdf-capture.md), [T014](T014-pdf-export.md), [T017](T017-report-layout.md) to [T019](T019-visual-simulator.md) |
 | NFR-01 Financial accuracy | [T005](T005-financial-calculations.md) |
 | NFR-02 Scalability | [T005](T005-financial-calculations.md); a result of the approved structure |
 | NFR-03 Reliability | [T005](T005-financial-calculations.md), [T006](T006-input-validation.md), [T007](T007-session-state-and-recovery.md) |

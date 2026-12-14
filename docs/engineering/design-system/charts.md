@@ -2,17 +2,35 @@
 
 [← Design System index](README.md)
 
-| Data | Form | Colors |
+| Data | Form (OQ-39) | Colors |
 | --- | --- | --- |
-| Price composition | Horizontal stacked bar | Labor, Contingency, Expenses |
+| Price composition | Donut, with the total as text | Labor, Contingency, Expenses |
 | Price and offer comparison | Horizontal bars from zero | Offer in Primary; price and minimum in Muted Foreground |
-| Earnings breakdown | Horizontal bars around a zero line | Commission, Expenses, Net |
-| Target achievement | Meter | Primary |
+| Offer to net earnings | Waterfall with horizontal steps | Offer in Primary; Commission, Expenses, Net |
+| Target achievement | Gauge, a half circle | Primary on Primary Tint |
+| Hourly earnings by offer | Line | Line in Muted Foreground; target as a dashed line; original offer in Primary; simulated offer in Information |
+| Original and simulated | Paired horizontal bars from zero | Original in Primary; simulated in Information |
 
-- Bars are at most 24 px thick, with 4 px rounding at the data end only and a 2 px Surface gap between touching parts.
-- Every bar has its name and value on a line directly above it, at every width (OQ-36). The parts of a stacked bar have them in the legend. Text is never placed inside a colored bar, because some chart colors do not give enough contrast for it.
-- Stacked charts have a legend in the same order as the parts. All text uses Foreground or Muted Foreground.
-- Use one scale per chart, starting at zero, with thin solid grid lines in Border. No 3D, gradients, pie charts, or second axis.
-- Axes may shorten large values, such as `$40B`; labels and tables never do.
-- Every chart has a title, a short text summary for screen readers, and a table with the same values.
-- Charts have no tooltips, because every value is always visible (OQ-37).
+## Shapes
+
+- Bars are at most 24 px thick, with 4 px rounding at the data end only. Touching parts have a 2 px Surface gap.
+- A waterfall starts at zero. Each step begins where the last one ended, joined by a thin line in Input Border. The last bar starts at zero again.
+- Lines are 2 px thick, and marks at least 8 px wide.
+- Use one scale per chart, with thin solid grid lines in Border. Bars always start at zero. No 3D, gradients, or second axis.
+- A donut is only for parts that add up to a whole and cannot be negative.
+
+## Text
+
+- Every bar has its name and value on a line directly above it, at every width (OQ-36). Text is never placed inside a colored shape, because some chart colors do not give enough contrast for it.
+- A donut has a legend with names and amounts, in the order of the parts. If the total does not fit in its center, it is directly beside the donut.
+- The marks of a line chart are explained by a legend with their names and amounts. Simulated ones include the word "Simulated".
+- All text uses Foreground or Muted Foreground. Axes may shorten large values, such as `$40B`; labels, tooltips, and tables never do.
+- Every chart has a title, a short text summary for screen readers, and a table or list with the same values.
+
+## Tooltips
+
+Tooltips show the name and exact amount of the part under the pointer or finger (OQ-40). They are a convenience: every named value is also visible or in a table without them. On the line, they show the hourly earnings for other offers too, which the simulator gives for any amount. The drawing itself is not a stop for the Tab key.
+
+## Simulated values
+
+Only the simulator's own charts contain simulated values (OQ-41). Original and simulated always differ in text and shape, such as a dashed edge, and not only in color.

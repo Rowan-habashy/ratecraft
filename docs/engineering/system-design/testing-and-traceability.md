@@ -29,6 +29,6 @@ The [Design System](../design-system/README.md) applies to every requirement wit
 | FR-04 | JTBD-03, JTBD-04 | US-06, US-08 | BR-12, BR-13, BR-16 | TDR-03, TDR-06 | [Financial calculations](data-and-calculations.md#financial-calculations) |
 | FR-05 | JTBD-05 | US-07 | BR-11 | TDR-03, TDR-06 | [Financial calculations](data-and-calculations.md#financial-calculations) |
 | FR-06 | JTBD-01 to JTBD-04, JTBD-06, JTBD-07 | US-02, US-09 to US-12, US-16 to US-18 | BR-17 (reset) | TDR-04, TDR-05, TDR-10 | [Validation and errors](validation-and-state.md#validation-and-errors), [State and navigation](validation-and-state.md#state-and-navigation), [Session lifecycle](validation-and-state.md#session-lifecycle) |
-| FR-07 | JTBD-01, JTBD-03, JTBD-04, JTBD-06 | US-08, US-13, US-17, US-18 | BR-14, BR-16, BR-18 | TDR-07, TDR-10 | [Report and charts](report-and-simulator.md#report-and-charts) |
-| FR-08 | JTBD-04 to JTBD-06 | US-14, US-18 | BR-17 | TDR-04, TDR-06, TDR-10 | [Negotiation simulator](report-and-simulator.md#negotiation-simulator) |
+| FR-07 | JTBD-01, JTBD-03, JTBD-04, JTBD-06 | US-08, US-13, US-17 to US-19 | BR-14, BR-16, BR-18 | TDR-07, TDR-10 | [Report and charts](report-and-simulator.md#report-and-charts) |
+| FR-08 | JTBD-04 to JTBD-06 | US-14, US-18, US-20 | BR-17 | TDR-04, TDR-06, TDR-10 | [Negotiation simulator](report-and-simulator.md#negotiation-simulator) |
 | FR-09 | JTBD-07 | US-15, US-16 | BR-16 to BR-18 | TDR-08 | [PDF export](pdf-export.md) |

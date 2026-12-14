@@ -26,7 +26,8 @@
 | Five chart colors (OQ-15) | Parts are easy to tell apart | More color than a single-hue chart |
 | Inter file in `assets/` (OQ-16) | No new dependency or external request | Updated by hand |
 | Borders with light shadows (OQ-17) | Works in both themes and in the PDF | Less sense of depth |
+| Different chart forms for different questions (OQ-39) | Each chart answers its question at a glance | More forms to build and check than bars alone |
 | Text wordmark (OQ-18) | Sharp everywhere, no logo to maintain | Less distinctive |
 | Tokens only, no theme-specific styles | Both themes stay correct automatically | shadcn/ui components need adjusting when added |
 
-OQ-11 to OQ-18, OQ-28, and OQ-33 were approved by the product owner on 2026-12-13, and OQ-34, OQ-36, and OQ-37 on 2026-12-14.
+OQ-11 to OQ-18, OQ-28, and OQ-33 were approved by the product owner on 2026-12-13, and OQ-34, OQ-36, and OQ-37 to OQ-43 on 2026-12-14. OQ-40 replaced OQ-37.

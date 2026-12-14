@@ -28,7 +28,7 @@ sequenceDiagram
 | Export version | The same report sections, 800 px wide (OQ-32), in the Light theme, with animation off. Details are in the [Design System](../design-system/themes-and-pdf.md#pdf-appearance) |
 | Static values | Inputs shown as text; buttons, tooltips, and focus marks removed |
 | Blocks | Each card group, chart with its title, or table part is one block. Each must fit on one page; longer tables are divided between rows |
-| Order | Header, inputs, summary, recommendation, minimum offer, breakdowns, charts, then active simulation |
+| Order | The same as on the page: header, summary, recommendation, charts with their breakdowns, simulator, hourly rate, inputs. The simulator consists of several blocks, because together they can be taller than a page |
 | Pages | US Letter, portrait, 0.5 inch margins (OQ-32), page numbers |
 | Consistency | Report data is fixed when the export starts, so later changes do not mix into the file |
 | Simulation | Included only when active, in its own labeled blocks |

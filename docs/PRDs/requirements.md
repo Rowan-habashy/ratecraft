@@ -12,9 +12,9 @@
 | FR-04 Recommendation | Give one of three recommendations with its reasons, only when there is an offer | BR-12, BR-13, BR-16 | US-06, US-08 |
 | FR-05 Minimum counteroffer | Show the minimum acceptable offer, distinct from the estimated price and current offer | BR-11 | US-07 |
 | FR-06 Guided experience | Provide the home page and three-step wizard with progress, validation, back, cancel, recovery, and recalculation | [Inputs and limits](terminology-and-inputs.md#inputs-and-limits), [Session behavior](workflows-and-report.md#session-behavior) | US-02, US-09 to US-12, US-16 to US-18 |
-| FR-07 Report | Show summary cards, inputs, breakdowns, charts, target achievement, recommendation, and minimum acceptable offer | BR-14, BR-16 | US-08, US-13, US-17, US-18 |
-| FR-08 Simulator | Evaluate other offers without changing original data, with a reset | BR-17 | US-14, US-18 |
-| FR-09 PDF export | Download the complete report, and any active simulation, generated on the device | [Report and PDF content](workflows-and-report.md#report-and-pdf-content) | US-15, US-16 |
+| FR-07 Report | Show summary cards, inputs, breakdowns, charts, target achievement, recommendation, and minimum acceptable offer | BR-14, BR-16 | US-08, US-13, US-17 to US-19 |
+| FR-08 Simulator | Evaluate other offers without changing original data, with a reset | BR-17 | US-14, US-18, US-20 |
+| FR-09 PDF export | Download the complete report, and any active simulation, generated on the device | [Report and PDF content](workflows-and-report.md#report-and-pdf-content) | US-15, US-16, US-19, US-20 |
 
 ## Non-functional requirements
 

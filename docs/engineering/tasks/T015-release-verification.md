@@ -45,7 +45,7 @@ Privacy is the main promise of RateCraft (US-16), and a missed browser or keyboa
 
 **Approved changes made:** None. The existing approved documentation supports this task.
 
-**Source revision:** Git history not available; reviewed on 2026-12-13.
+**Source revision:** Git history not available; reviewed on 2026-12-13. Dependencies and the number of criteria updated on 2026-12-14 from `6ea4f0b`, for the redesign of the report.
 
 ## References
 
@@ -61,6 +61,7 @@ Privacy is the main promise of RateCraft (US-16), and a missed browser or keyboa
 
 - [T012](T012-cancel-and-start-over.md): completes discarding, which is part of the journey
 - [T014](T014-pdf-export.md): completes the journey up to the PDF
+- [T019](T019-visual-simulator.md): completes the redesign of the report, so that the final version is verified
 - Access to the latest two major versions of Chrome, Edge, Firefox, and Safari, a screen reader, and a narrow device or its simulation.
 
 ## Acceptance Criteria
@@ -74,7 +75,7 @@ Privacy is the main promise of RateCraft (US-16), and a missed browser or keyboa
 - [ ] **7.** Results update within 100 ms after a valid input change (AC-17.5).
 - [ ] **8.** Changing the theme updates every part of every screen at once, including charts, dialogs, and messages (AC-18.3).
 - [ ] **9.** No unresolved security finding affects released code.
-- [ ] **10.** All 137 acceptance criteria have a passing test or recorded check, or are reported as a gap.
+- [ ] **10.** All 156 acceptance criteria have a passing test or recorded check, or are reported as a gap.
 - [ ] **11.** The [Definition of Done](../engineering-standards/quality-gates.md#definition-of-done) is met.
 
 ## Testing and Verification

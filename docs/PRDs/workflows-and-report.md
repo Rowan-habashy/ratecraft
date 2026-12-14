@@ -61,6 +61,18 @@ Approved as OQ-26. A figure appears only when every input it needs is valid (INV
 
 All other results appear in the report sections below the cards.
 
+## Slider range
+
+The simulator's slider covers the amounts around the user's own figures (OQ-42). It only helps to enter an offer: every valid offer can be typed.
+
+| Part | Rule | Reference example, offer $2,000.00 |
+| --- | --- | --- |
+| Start | $0.01, the smallest offer | $0.01 |
+| End | 1.5 times the largest of `P`, `M`, and `O`, rounded up to two significant digits, in whole cents, and at most the largest valid offer | 1.5 × 2,463.15 = 3,694.73 → **$3,700.00** |
+| Step | A tenth of the unit of the second digit, at least $0.01 | **$10.00** |
+
+After the start, the positions are multiples of the step. With an original offer, the range does not change while simulating.
+
 ## Report and PDF content
 
 The creation date is the device's current date when the report is shown or exported (OQ-29).
@@ -74,10 +86,12 @@ The creation date is the device's current date when the report is shown or expor
 | Price breakdown and composition chart | Yes | Yes | Yes |
 | Price and offer comparison chart | Price, offer, minimum | Price, minimum | Yes |
 | Earnings breakdown and chart | Yes | No | Yes, when shown |
+| Line chart of hourly earnings by offer, in the simulator | Yes | When active | Yes, when shown |
 | Target achievement | Yes | No | Yes, when shown |
 | Recommendation and reasons | Yes | No | Yes, when shown |
 | Minimum acceptable offer | Yes | Yes | Yes |
 | Simulated offer, results, and recommendation | When active | When active | When active, labeled "Simulated" |
+| Comparison of original and simulated | When active | No | When active |
 | Buttons, editable fields, tooltips | Yes | Yes | No |
 
 The PDF uses US Letter pages, keeps the report's visual identity in the Light theme whichever theme is active (OQ-14), and never splits a card, chart, or table row. "Private" means it is generated on the device; the file is not password-protected, so the user is responsible for where it is kept.

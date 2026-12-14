@@ -41,6 +41,8 @@ Unless a criterion says otherwise, it uses these inputs and results.
 | US-16 | Keep financial information private | ROLE-01 | JTBD-07 | FR-06, FR-09 | Not implemented |
 | US-17 | Use RateCraft on any supported device | ROLE-01 | JTBD-01, JTBD-04 | FR-06, FR-07 | Not implemented |
 | US-18 | Choose a light or dark appearance | ROLE-02 | JTBD-04, JTBD-06 | FR-06, FR-07, FR-08 | Not implemented |
+| US-19 | See the result at a glance | ROLE-02 | JTBD-04 | FR-07, FR-09 | Not implemented |
+| US-20 | Explore offers visually | ROLE-02 | JTBD-05, JTBD-06 | FR-08, FR-09 | Not implemented |
 
 ---
 
@@ -318,3 +320,36 @@ Appearance is defined in the [Design System](engineering/design-system/themes-an
 - **AC-18.7 (contrast):** Given either theme, when colors are checked, then text has at least 4.5:1 contrast, and field edges, focus rings, and chart shapes have at least 3:1. Disabled controls are exempt.
 - **AC-18.8 (storage problems):** Given Local Storage is blocked or contains an unknown value, when RateCraft opens, then System is used, and a new choice works at least until the page is closed.
 - **AC-18.9 (kept on discard):** Given Dark was selected, when the user confirms Cancel or Start over, then the theme stays Dark.
+
+## US-19 — See the result at a glance
+
+As an Established Freelancer, I want the most important results first and every chart in the form that suits it, so that I understand an offer before I read the details.
+
+**Role:** ROLE-02 · **Job:** JTBD-04 · **Requirements:** FR-07, FR-09 · **Rules:** BR-07, BR-09, BR-14, BR-16 · **Decisions:** OQ-26, OQ-38 to OQ-40, OQ-43 · **Status:** Not implemented
+
+- **AC-19.1 (order):** Given a report with an offer, when it opens, then the summary cards come first and the recommendation second, before charts, breakdowns, simulator, and inputs. The order is the same for the eye, the keyboard, and a screen reader.
+- **AC-19.2 (minimum stands out):** Given any report, when the summary cards are shown, then the minimum acceptable offer is the only emphasized card, and the emphasis does not depend on color alone.
+- **AC-19.3 (columns):** Given a window of 1280 px, when the report is shown, then charts are in two columns. At 360 px, they are in one column and the page does not scroll sideways.
+- **AC-19.4 (actions):** Given any report, when it opens, then "Export PDF", "Edit inputs", and "Start over" are beside the title. "Edit inputs" opens step 1 with all inputs kept, and each group of inputs still has its own edit button.
+- **AC-19.5 (price):** Given the reference inputs, when the price chart is shown, then a donut has the parts labor $2,037.20, contingency $203.72, and expense recovery $222.23, and the total $2,463.15 is in its center or directly beside it. A part of $0.00 is not drawn and stays in the legend.
+- **AC-19.6 (waterfall):** Given an offer of $2,500.00, when the earnings chart is shown, then it starts with $2,500.00, takes away commission $250.00 and project expenses $200.00, each from where the last step ended, and ends with net project earnings $2,050.00. For an offer of $200.00, the last bar is −$20.00, on the negative side of the zero line.
+- **AC-19.7 (gauge):** Given offers of $2,000.00, $2,500.00, and $200.00, when the gauge is shown, then its text is 87.2%, 111.8%, and −1.1%, while the arc is filled to 87.2%, completely, and not at all.
+- **AC-19.8 (tooltips):** Given any chart, when the user points at or touches a part of it, then a tooltip shows its name and exact amount. Everything in a tooltip is also available without it.
+- **AC-19.9 (PDF):** Given a redesigned report, when it is exported, then the PDF contains the new charts with the same values, and AC-15.2 to AC-15.12 still hold.
+
+## US-20 — Explore offers visually
+
+As an Established Freelancer, I want to move through possible offers and see what changes, so that I find the amount to negotiate for.
+
+**Role:** ROLE-02 · **Job:** JTBD-05, JTBD-06 · **Requirements:** FR-08, FR-09 · **Rules:** BR-10, BR-16, BR-17 · **Decisions:** UX-04, OQ-06, OQ-39 to OQ-42 · **Status:** Not implemented
+
+- **AC-20.1 (range):** Given the reference inputs and an offer of $2,000.00, when the slider is shown, then it goes from $0.01 to $3,700.00 in steps of $10.00.
+- **AC-20.2 (slider and field):** Given that slider, when it is moved to $2,400.00, then the field contains that amount and the simulated results are those of AC-14.1. When $2,259.26 is typed, the results are for exactly $2,259.26, and the handle is at the nearest step.
+- **AC-20.3 (beyond the range):** Given that slider, when $5,000.00 is typed, then it is evaluated normally, with effective hourly earnings of $107.50, and the handle is at the end.
+- **AC-20.4 (keyboard):** Given the slider has focus, when an arrow key is pressed, then the offer changes by one step. Home and End go to the ends, and a screen reader hears the amount in dollars.
+- **AC-20.5 (no valid amount):** Given the field is empty or invalid, when the slider is shown, then no simulated result or mark appears, and the handle is at the original offer, or at the start if there is none.
+- **AC-20.6 (comparison):** Given an offer of $2,000.00 and a simulation of $2,400.00, when the comparison is shown, then it has an original and a simulated bar for the offer ($2,000.00 and $2,400.00) and for net project earnings ($1,600.00 and $1,960.00), distinguished by text and not only by color.
+- **AC-20.7 (line chart):** Given that simulation, when the line chart is shown, then it marks the target of $45.83, the minimum acceptable offer of $2,259.26, the original offer with $40.00, and the simulated offer with $49.00.
+- **AC-20.8 (report unchanged):** Given the slider is moving, when the rest of the report is watched, then none of its figures, charts, or its recommendation changes. The simulator follows within 100 ms.
+- **AC-20.9 (no original offer):** Given a pricing-only report, when the simulator is empty, then neither chart appears. When $2,400.00 is simulated, the line chart appears without a mark for an original offer, and there is no comparison.
+- **AC-20.10 (PDF):** Given an active simulation, when the report is exported, then the PDF contains the line chart and, with an original offer, the comparison, with simulated values labeled "Simulated". With an original offer and no active simulation, it contains the line chart without a simulated mark.
