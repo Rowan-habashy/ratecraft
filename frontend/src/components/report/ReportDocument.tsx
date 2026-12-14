@@ -115,7 +115,7 @@ export function ReportDocument({
             <EarningsBreakdown inputs={inputs} results={original.results} />
             {charts.earnings && (
               <EarningsChart
-                bars={charts.earnings}
+                steps={charts.earnings}
                 inputs={inputs}
                 results={original.results}
               />

@@ -1,5 +1,9 @@
+import { useMemo } from "react";
+import { Pie, PieChart } from "recharts";
+
+import { ChartTooltip } from "@/components/report/ChartTooltip";
 import { Card } from "@/components/ui/card";
-import { getMeterFill } from "@/helpers/chart-data";
+import { createGaugeShares, getGaugeFill } from "@/helpers/chart-data";
 import {
   formatMoney,
   formatTargetAchievement,
@@ -12,38 +16,59 @@ interface TargetAchievementProps {
   results: OfferResults;
 }
 
-/** The bar stops at 0% and 100%. The text always has the true percentage (BR-14). */
+/** The arc stops at 0% and 100%. The text always has the true percentage (BR-14). */
 export function TargetAchievement({
   pricing,
   results,
 }: TargetAchievementProps) {
   const achievement = formatTargetAchievement(results.targetAchievementPercent);
-  const fill = getMeterFill(results.targetAchievementPercent);
+  const parts = useMemo(
+    () => createGaugeShares(results.targetAchievementPercent),
+    [results.targetAchievementPercent],
+  );
 
   return (
-    <Card className="flex flex-col gap-3">
-      <p className="text-key-amount wrap-anywhere tabular-nums">
-        {achievement}
-      </p>
+    <Card className="flex flex-wrap items-center gap-x-6 gap-y-4">
       <div
         role="meter"
         aria-label="Target achievement"
         aria-valuemin={0}
         aria-valuemax={100}
-        aria-valuenow={fill}
+        aria-valuenow={getGaugeFill(results.targetAchievementPercent)}
         aria-valuetext={achievement}
-        className="h-3 overflow-hidden rounded-full bg-primary-tint"
+        className="mx-auto aspect-2/1 w-round-chart max-w-full"
       >
-        <div
-          className="h-full rounded-full bg-primary"
-          style={{ width: `${fill}%` }}
-        />
+        <PieChart
+          responsive
+          accessibilityLayer={false}
+          margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
+          style={{ width: "100%", height: "100%" }}
+        >
+          <Pie
+            data={parts}
+            dataKey="size"
+            cy="100%"
+            innerRadius="144%"
+            outerRadius="200%"
+            startAngle={180}
+            endAngle={0}
+            stroke="none"
+            rootTabIndex={-1}
+            isAnimationActive={false}
+          />
+          <ChartTooltip />
+        </PieChart>
       </div>
-      <p className="text-small text-muted-foreground">
-        Your effective hourly earnings of{" "}
-        {formatMoney(results.effectiveHourlyEarnings)}, compared with your
-        target of {formatTargetHourlyEarnings(pricing.targetHourlyEarnings)}.
-      </p>
+      <div className="flex flex-1 basis-legend flex-col gap-2">
+        <p className="text-key-amount wrap-anywhere tabular-nums">
+          {achievement}
+        </p>
+        <p className="text-small text-muted-foreground">
+          Your effective hourly earnings of{" "}
+          {formatMoney(results.effectiveHourlyEarnings)}, compared with your
+          target of {formatTargetHourlyEarnings(pricing.targetHourlyEarnings)}.
+        </p>
+      </div>
     </Card>
   );
 }

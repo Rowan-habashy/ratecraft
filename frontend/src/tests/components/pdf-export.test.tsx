@@ -127,7 +127,7 @@ describe("the content", () => {
     expect(getTitles()).toEqual(ORIGINAL_TITLES);
     expect(
       document.querySelectorAll("[data-pdf] svg.recharts-surface"),
-    ).toHaveLength(3);
+    ).toHaveLength(4);
     expect(blocks[0]).toContain("RateCraft");
     expect(blocks[0]).toContain("US dollars (USD) and before taxes");
   });

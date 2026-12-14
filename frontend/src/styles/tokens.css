@@ -233,6 +233,8 @@
   --spacing-icon-small: 1rem;
   --spacing-icon: 1.25rem;
   --spacing-icon-status: 1.5rem;
+  --spacing-round-chart: 12rem;
+  --spacing-legend: 11rem;
   --spacing-page-edge: var(--page-edge);
   --spacing-card: var(--card-space);
   --spacing-section: var(--section-space);

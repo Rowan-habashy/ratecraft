@@ -133,7 +133,7 @@ export function ReportPage({ titleRef }: ReportPageProps) {
             />
             {charts.earnings && (
               <EarningsChart
-                bars={charts.earnings}
+                steps={charts.earnings}
                 inputs={pricingInputs}
                 results={evaluation.results}
               />

@@ -47,14 +47,19 @@ function ScaleTick({
   );
 }
 
+interface ChartScaleProps {
+  /** Zero, or the lowest negative amount. The library misses it in bars that go to the left. */
+  lowestAmount: number;
+}
+
 /** One scale for amounts that always includes zero, with grid lines and a visible zero line. */
-export function ChartScale() {
+export function ChartScale({ lowestAmount }: ChartScaleProps) {
   return (
     <>
       <CartesianGrid horizontal={false} stroke="var(--border)" />
       <XAxis
         type="number"
-        domain={[0, "auto"]}
+        domain={[lowestAmount, "auto"]}
         tickCount={SCALE_AMOUNTS}
         niceTicks="snap125"
         interval={0}
