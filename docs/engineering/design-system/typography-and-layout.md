@@ -55,6 +55,7 @@ A negative amount is recognized by its sign and label. Color may support it but 
 | Icons | 16 px beside small text, 20 px in controls, 24 px for status |
 | Page content | Up to 1120 px wide, centered |
 | Donut and gauge | 192 px wide. They grow with the text size, up to the width of their card |
+| Line chart | 240 px high, and as wide as its card. It grows with the text size |
 | Report, and the header above it | Up to 1280 px wide, centered (OQ-38) |
 | Wizard and form content | Up to 640 px wide |
 | Page edge | 16 px, 24 px from 640 px, 32 px from 1024 px |

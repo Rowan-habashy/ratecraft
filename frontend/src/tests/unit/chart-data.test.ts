@@ -11,9 +11,13 @@ import {
   createCompositionShares,
   createEarningsSteps,
   createGaugeShares,
+  createOfferLine,
+  createOfferMarks,
   createReportCharts,
+  createSimulationBars,
   findPartGaps,
   getGaugeFill,
+  mergeMarks,
 } from "@/helpers/chart-data";
 import { createDecimal } from "@/helpers/decimal";
 import { getRecommendation } from "@/helpers/recommendation";
@@ -218,5 +222,144 @@ describe("CR-002: the larger neighbor makes room for the gap", () => {
     expect(
       getGaps({ contingencyPercent: "0", projectExpenses: "0" })[0],
     ).toEqual([false, false]);
+  });
+});
+
+describe("the charts of the simulator", () => {
+  test("AC-20.6: compares offer and net earnings in pairs", () => {
+    const bars = createSimulationBars(
+      evaluate("2000").results,
+      evaluate("2400").results,
+    );
+
+    expect(summarizeBars(bars)).toEqual([
+      ["Original offer", "$2,000.00", [0, 2000]],
+      ["Simulated offer", "$2,400.00", [0, 2400]],
+      ["Original net project earnings", "$1,600.00", [0, 1600]],
+      ["Simulated net project earnings", "$1,960.00", [0, 1960]],
+    ]);
+    // Only the simulated ones have a dashed edge.
+    expect(bars.map((bar) => bar.strokeDasharray !== undefined)).toEqual([
+      false,
+      true,
+      false,
+      true,
+    ]);
+  });
+
+  test("AC-20.6: a simulated loss is below zero", () => {
+    const bars = createSimulationBars(
+      evaluate("2000").results,
+      evaluate("200").results,
+    );
+
+    expect(summarizeBars(bars).at(-1)).toEqual([
+      "Simulated net project earnings",
+      "−$20.00",
+      [0, -20],
+    ]);
+  });
+
+  test("AC-20.7: the line has the hourly earnings of round offers up to its end", () => {
+    const line = createOfferLine(createInputs(), createDecimal("3700"));
+
+    // 0.009 of income and 200 of expenses, for 40 hours.
+    expect(line[0]).toEqual({
+      name: "Offer of $0.01",
+      amount: "−$5.00 an hour",
+      offer: 0.01,
+      earnings: -4.999775,
+    });
+    expect(line[1]?.offer).toBe(20);
+    expect(line.find(({ offer }) => offer === 2000)?.amount).toBe(
+      "$40.00 an hour",
+    );
+    expect(line.at(-1)).toMatchObject({
+      name: "Offer of $3,700.00",
+      amount: "$78.25 an hour",
+    });
+    expect(line).toHaveLength(186);
+  });
+
+  test.each([
+    ["5000.55", 5000.55],
+    ["99999999.99", 99999999.99],
+    ["0.02", 0.02],
+  ])(
+    "AC-20.3: the line ends exactly at %s, with at most 201 points",
+    (end, last) => {
+      const offers = createOfferLine(createInputs(), createDecimal(end)).map(
+        ({ offer }) => offer,
+      );
+
+      expect(offers[0]).toBe(0.01);
+      expect(offers.at(-1)).toBe(last);
+      expect(offers.length).toBeLessThanOrEqual(201);
+      expect(offers).toEqual([...new Set(offers)].sort((a, b) => a - b));
+    },
+  );
+
+  test("AC-20.7: marks the minimum, the original, and the simulated offer", () => {
+    const { inputs, pricing, results } = evaluate("2000");
+    const marks = createOfferMarks(
+      inputs,
+      pricing,
+      results,
+      evaluate("2400").results,
+    );
+
+    expect(marks.minimum?.offer).toBe(2259.26);
+    expect(marks.original).toMatchObject({
+      name: "Original offer of $2,000.00",
+      amount: "$40.00 an hour",
+      offer: 2000,
+      earnings: 40,
+    });
+    expect(marks.simulated).toMatchObject({
+      name: "Simulated offer of $2,400.00",
+      amount: "$49.00 an hour",
+      offer: 2400,
+      earnings: 49,
+    });
+  });
+
+  test("AC-20.9: there is no mark for a missing offer", () => {
+    const { inputs, pricing } = evaluate("2000");
+
+    expect(
+      createOfferMarks(inputs, pricing, undefined, undefined),
+    ).toMatchObject({ original: undefined, simulated: undefined });
+  });
+
+  test("a minimum that no valid offer reaches has no mark", () => {
+    const { inputs, pricing } = evaluate("2000", {
+      monthlyIncome: "1000000",
+      billableHours: "1",
+      projectHours: "10000",
+    });
+
+    expect(
+      createOfferMarks(inputs, pricing, undefined, undefined).minimum,
+    ).toBeUndefined();
+  });
+
+  test("a mark replaces the point of the line at the same offer, and the rest stays in order", () => {
+    const { inputs, pricing, results } = evaluate("2259.26");
+    const line = createOfferLine(inputs, createDecimal("3700"));
+    const points = mergeMarks(
+      line,
+      createOfferMarks(inputs, pricing, results, evaluate("2400").results),
+    );
+
+    // 2,400 was already in the line. The original offer equals the minimum, so both are one point.
+    expect(points).toHaveLength(line.length + 1);
+    expect(points.find(({ offer }) => offer === 2400)?.name).toBe(
+      "Simulated offer of $2,400.00",
+    );
+    expect(points.find(({ offer }) => offer === 2259.26)?.name).toBe(
+      "Original offer of $2,259.26",
+    );
+    const offers = points.map(({ offer }) => offer);
+    expect(offers).toEqual([...offers].sort((a, b) => a - b));
   });
 });

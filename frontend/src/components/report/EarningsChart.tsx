@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { ChartCard } from "@/components/report/ChartCard";
 import { HorizontalBars } from "@/components/report/HorizontalBars";
 import type { ChartBar } from "@/helpers/chart-data";
@@ -11,7 +12,12 @@ interface EarningsChartProps {
 }
 
 /** A waterfall from the offer to the net earnings. A net loss is on the other side of the zero line (OQ-35). */
-export function EarningsChart({ steps, inputs, results }: EarningsChartProps) {
+// It skips rendering while the simulator changes, because drawing a chart is slow (AC-20.8).
+export const EarningsChart = memo(function EarningsChart({
+  steps,
+  inputs,
+  results,
+}: EarningsChartProps) {
   return (
     <ChartCard
       title="Where the offer goes"
@@ -20,4 +26,4 @@ export function EarningsChart({ steps, inputs, results }: EarningsChartProps) {
       <HorizontalBars bars={steps} areSteps />
     </ChartCard>
   );
-}
+});

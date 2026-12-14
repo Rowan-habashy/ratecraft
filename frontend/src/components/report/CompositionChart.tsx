@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { Pie, PieChart, type PieSectorShapeProps, Sector } from "recharts";
 
 import { ChartAmount } from "@/components/report/ChartAmount";
@@ -42,7 +43,11 @@ interface CompositionChartProps {
 }
 
 /** The parts of the estimated project price, which are never negative and add up to it. */
-export function CompositionChart({ parts, pricing }: CompositionChartProps) {
+// It skips rendering while the simulator changes, because drawing a chart is slow (AC-20.8).
+export const CompositionChart = memo(function CompositionChart({
+  parts,
+  pricing,
+}: CompositionChartProps) {
   const price = formatMoney(pricing.estimatedProjectPrice);
   const isPriceInCenter = !isLongAmount(price);
 
@@ -105,4 +110,4 @@ export function CompositionChart({ parts, pricing }: CompositionChartProps) {
       </div>
     </ChartCard>
   );
-}
+});

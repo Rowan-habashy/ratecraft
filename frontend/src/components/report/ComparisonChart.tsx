@@ -1,3 +1,4 @@
+import { memo } from "react";
 import { ChartCard } from "@/components/report/ChartCard";
 import { HorizontalBars } from "@/components/report/HorizontalBars";
 import type { ChartBar } from "@/helpers/chart-data";
@@ -28,7 +29,8 @@ function describeComparison({ pricing, evaluation }: ComparedAmounts): string {
   return `Bar chart: the customer offer of ${offer} ${relation} the minimum acceptable offer of ${minimum}. The estimated project price is ${price}.`;
 }
 
-export function ComparisonChart({
+// It skips rendering while the simulator changes, because drawing a chart is slow (AC-20.8).
+export const ComparisonChart = memo(function ComparisonChart({
   bars,
   pricing,
   evaluation,
@@ -41,4 +43,4 @@ export function ComparisonChart({
       <HorizontalBars bars={bars} />
     </ChartCard>
   );
-}
+});

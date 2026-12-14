@@ -20,7 +20,8 @@ function getTickAnchor(index: number, tickCount: number) {
   return index === tickCount - 1 ? "end" : "middle";
 }
 
-function ScaleTick({
+/** An amount below a chart. */
+export function ScaleTick({
   x,
   y,
   index,

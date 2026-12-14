@@ -4,12 +4,4 @@ import { vi } from "vitest";
 export function stubChartSize(width: number, height: number) {
   vi.spyOn(Element.prototype, "clientWidth", "get").mockReturnValue(width);
   vi.spyOn(Element.prototype, "clientHeight", "get").mockReturnValue(height);
-  // The chart library measures only when this exists. The size never changes here.
-  vi.stubGlobal(
-    "ResizeObserver",
-    class {
-      observe() {}
-      disconnect() {}
-    },
-  );
 }

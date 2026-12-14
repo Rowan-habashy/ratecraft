@@ -18,7 +18,7 @@ interface OfferOutcomeProps {
   offerLabel?: string;
 }
 
-/** Everything that follows from one offer, in the same order for the original and the simulated one. */
+/** Everything that follows from one offer, the decision first, in the same order for the original and the simulated one. */
 export function OfferOutcome({
   inputs,
   pricing,
@@ -29,17 +29,17 @@ export function OfferOutcome({
 
   return (
     <>
-      <EarningsBreakdown
-        inputs={inputs}
-        results={results}
-        offerLabel={offerLabel}
-      />
+      <Recommendation evaluation={evaluation} pricing={pricing} />
       <KeyAmount
         label="Target achievement"
         amount={formatTargetAchievement(results.targetAchievementPercent)}
         explanation={`Effective hourly earnings, compared with your target of ${formatTargetHourlyEarnings(pricing.targetHourlyEarnings)}.`}
       />
-      <Recommendation evaluation={evaluation} pricing={pricing} />
+      <EarningsBreakdown
+        inputs={inputs}
+        results={results}
+        offerLabel={offerLabel}
+      />
     </>
   );
 }

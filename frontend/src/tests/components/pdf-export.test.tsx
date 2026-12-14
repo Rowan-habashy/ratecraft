@@ -97,7 +97,13 @@ const RESULT_TITLES = [
   "Hourly rate",
 ];
 
-const ORIGINAL_TITLES = [...RESULT_TITLES, ...INPUT_TITLES];
+/** The line of offers belongs to the simulator, but has no simulated values yet. */
+const ORIGINAL_TITLES = [
+  ...RESULT_TITLES,
+  "Negotiation simulator",
+  "Hourly earnings by offer",
+  ...INPUT_TITLES,
+];
 
 describe("the file", () => {
   test("AC-15.1: downloads directly and is named after the local day", async () => {
@@ -127,7 +133,7 @@ describe("the content", () => {
     expect(getTitles()).toEqual(ORIGINAL_TITLES);
     expect(
       document.querySelectorAll("[data-pdf] svg.recharts-surface"),
-    ).toHaveLength(4);
+    ).toHaveLength(5);
     expect(blocks[0]).toContain("RateCraft");
     expect(blocks[0]).toContain("US dollars (USD) and before taxes");
   });
@@ -182,18 +188,24 @@ describe("the content", () => {
     );
   });
 
-  test("AC-15.3: an active simulation follows the original results with its label", async () => {
+  test("AC-15.3, AC-20.10: an active simulation follows the original results with its label", async () => {
     await exportReport({ offer: "2000" }, "2400");
 
-    expect(getTitles().slice(0, RESULT_TITLES.length + 1)).toEqual([
+    expect(getTitles().slice(0, RESULT_TITLES.length + 3)).toEqual([
       ...RESULT_TITLES,
       "Negotiation simulator",
+      "Hourly earnings by offer",
+      "Original and simulated",
     ]);
+    const charts = blocks.at(-3);
+    expect(charts).toContain("Simulated offer of $2,400.00$49.00 an hour");
+    expect(charts).toContain("Original net project earnings$1,600.00");
+    expect(charts).toContain("Simulated net project earnings$1,960.00");
     const simulation = blocks.at(-2);
     expect(simulation).toMatch(/Simulated.*\$2,400\.00.*\$1,960\.00/);
     expect(simulation).toMatch(/Original.*\$2,000\.00.*\$1,600\.00/);
     expect(simulation).toContain("Consider accepting");
-    expect([...blocks.slice(0, -2), blocks.at(-1)].join()).not.toContain(
+    expect([...blocks.slice(0, -3), blocks.at(-1)].join()).not.toContain(
       "$2,400.00",
     );
   });
@@ -203,18 +215,23 @@ describe("the content", () => {
 
     expect(blocks.at(-2)).toMatch(/Simulated.*\$2,400\.00/);
     expect(blocks.at(-2)).not.toContain("Original");
+    expect(blocks.at(-3)).toContain("Simulated offer of $2,400.00");
+    expect(blocks.at(-3)).not.toContain("Original");
   });
 
   test.each([
     ["empty", ""],
     ["invalid", "abc"],
     ["equal to the offer", "2000.00"],
-  ])("AC-15.4: no simulated section when it is %s", async (_, simulated) => {
-    await exportReport({ offer: "2000" }, simulated);
+  ])(
+    "AC-15.4, AC-20.10: no simulated value when it is %s",
+    async (_, simulated) => {
+      await exportReport({ offer: "2000" }, simulated);
 
-    expect(getTitles()).toEqual(ORIGINAL_TITLES);
-    expect(blocks.join()).not.toContain("Simulated");
-  });
+      expect(getTitles()).toEqual(ORIGINAL_TITLES);
+      expect(blocks.join()).not.toContain("Simulated");
+    },
+  );
 
   test("AC-15.4: no simulated section after a reset", async () => {
     const { user } = openReport({ offer: "2000" }, "2400");

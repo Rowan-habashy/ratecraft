@@ -24,6 +24,7 @@ const mergeClassNames = extendTailwindMerge({
         "icon-status",
         "round-chart",
         "legend",
+        "line-chart",
         "page-edge",
         "card",
         "section",
